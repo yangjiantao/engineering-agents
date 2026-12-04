@@ -1,0 +1,6 @@
+interface:
+  display_name: "既有代码重构"
+  short_description: "在行为约束下以可验证的小步改善代码结构"
+  default_prompt: "请使用 $se-refactor-existing-code 改善当前任务涉及的代码结构，并验证相关行为。"
+policy:
+  allow_implicit_invocation: true

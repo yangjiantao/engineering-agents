@@ -1,0 +1,6 @@
+interface:
+  display_name: "故障定位与修复"
+  short_description: "用复现、原因证据和回归验证处理软件故障"
+  default_prompt: "请使用 $se-diagnose-and-fix 定位当前问题，并完成已授权的修复与验证。"
+policy:
+  allow_implicit_invocation: true

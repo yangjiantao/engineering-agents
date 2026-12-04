@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "version": "0.1.0",
+  "entries": [
+    {
+      "name": "se-technical-lead",
+      "kind": "role",
+      "path": "roles/technical-lead",
+      "requires": ["se-diagnose-and-fix", "se-refactor-existing-code"]
+    },
+    {
+      "name": "se-diagnose-and-fix",
+      "kind": "skill",
+      "path": "skills/diagnose-and-fix",
+      "requires": []
+    },
+    {
+      "name": "se-refactor-existing-code",
+      "kind": "skill",
+      "path": "skills/refactor-existing-code",
+      "requires": []
+    }
+  ]
+}
