@@ -7,7 +7,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import sys
 
 if __package__:
@@ -150,11 +149,16 @@ def _restore(backup, manifest, root):
         if name not in ALIASES or record["after"] != _bundle_digest(alias_files(name)):
             raise ConfigurationError("备份清单包含未知兼容入口")
         original, current = backup / "originals" / name, target / name
+        discarded = backup / "discarded" / name
+        if os.path.lexists(discarded) and fingerprint(discarded) != record["after"]:
+            raise ConfigurationError("恢复暂存内容已变化，拒绝覆盖")
         if original.exists():
             if fingerprint(original) != record["before"]:
                 raise ConfigurationError("原始备份已变化，拒绝恢复")
             if os.path.lexists(current) and fingerprint(current) != record["after"]:
                 raise ConfigurationError(f"安装后内容已变化，未覆盖：{name}")
+            if current.exists() and discarded.exists():
+                raise ConfigurationError("恢复暂存与当前兼容入口同时存在，请核对事务")
         elif not current.exists() or fingerprint(current) != record["before"]:
             raise ConfigurationError(f"原始内容或备份缺失：{name}")
     for name in manifest["plan"]["create_links"]:
@@ -163,11 +167,12 @@ def _restore(backup, manifest, root):
         path = target / name
         if os.path.lexists(path) and not owned_link(path, entries[name].source):
             raise ConfigurationError(f"安装链接已被其他内容替换：{name}")
+    (backup / "discarded").mkdir(mode=0o700, exist_ok=True)
     for record in reversed(aliases):
         original, current = backup / "originals" / record["name"], target / record["name"]
         if original.exists():
             if current.exists():
-                shutil.rmtree(current)
+                current.rename(backup / "discarded" / record["name"])
             original.rename(current)
     for name in reversed(manifest["plan"]["create_links"]):
         path = target / name
@@ -249,11 +254,15 @@ def main(argv=None):
     try:
         if args.command == "plan":
             result = plan(ROOT, args.target_dir)
-            with args.output.open("x", encoding="utf-8") as handle:
+            output = args.output.expanduser().absolute()
+            if any(output.resolve().is_relative_to(directory.resolve())
+                   for directory in (ROOT, Path(result["target"]))):
+                raise ConfigurationError("计划输出必须位于技能目录和维护源之外，保持只读盘点")
+            with output.open("x", encoding="utf-8") as handle:
                 json.dump(result, handle, ensure_ascii=False, indent=2)
                 handle.write("\n")
-            args.output.chmod(0o600)
-            print(f"计划已保存：{args.output}；新链接 {len(result['create_links'])}，旧入口 {len(result['aliases'])}")
+            output.chmod(0o600)
+            print(f"计划已保存：{output}；新链接 {len(result['create_links'])}，旧入口 {len(result['aliases'])}")
         elif args.command == "apply":
             result = apply(json.loads(args.plan.read_text()), args.backup_dir)
             print(f"迁移状态：{result['status']}；备份：{args.backup_dir}")

@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -37,6 +39,17 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(migrate.fingerprint(self.target), before)
         self.assertEqual([a["name"] for a in result["aliases"]], ["product-lead"])
         self.assertFalse(self.backup.exists())
+
+    def test_cli_plan_cannot_write_inside_skill_directory(self):
+        before = migrate.fingerprint(self.old)
+        result = subprocess.run(
+            [sys.executable, str(installer.ROOT / "adapters/codex/migrate.py"),
+             "plan", "--target-dir", str(self.target),
+             "--output", str(self.old / "plan.json")],
+            capture_output=True, text=True, timeout=15,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(migrate.fingerprint(self.old), before)
 
     def test_apply_links_alias_backup_and_rollback(self):
         original = migrate.fingerprint(self.old)
@@ -111,6 +124,39 @@ class MigrationTests(unittest.TestCase):
             migrate.rollback(self.backup, self.root)
         self.assertEqual((self.old / "SKILL.md").read_text(), "later edit")
         self.assertTrue((self.backup / "originals/product-lead/SKILL.md").exists())
+
+    def test_interrupted_rollback_can_resume(self):
+        original = migrate.fingerprint(self.old)
+        migrate.apply(self.plan(), self.backup, self.root)
+        actual_rename = Path.rename
+        def interrupt_after_alias_move(path, target):
+            result = actual_rename(path, target)
+            if path == self.old:
+                raise KeyboardInterrupt("interrupted after atomic alias move")
+            return result
+        with patch.object(Path, "rename", interrupt_after_alias_move):
+            with self.assertRaises(KeyboardInterrupt):
+                migrate.rollback(self.backup, self.root)
+        migrate.rollback(self.backup, self.root)
+        self.assertEqual(migrate.fingerprint(self.old), original)
+        self.assertFalse((self.target / "se-product-owner").exists())
+
+    def test_rollback_does_not_leave_a_partially_deleted_live_alias(self):
+        original = migrate.fingerprint(self.old)
+        migrate.apply(self.plan(), self.backup, self.root)
+        actual_rmtree = shutil.rmtree
+        def partial_delete_then_interrupt(path, *args, **kwargs):
+            if Path(path) == self.old:
+                (self.old / "SKILL.md").unlink()
+                raise KeyboardInterrupt("interrupted directory deletion")
+            return actual_rmtree(path, *args, **kwargs)
+        with patch.object(shutil, "rmtree", partial_delete_then_interrupt):
+            try:
+                migrate.rollback(self.backup, self.root)
+            except KeyboardInterrupt:
+                pass
+        migrate.rollback(self.backup, self.root)
+        self.assertEqual(migrate.fingerprint(self.old), original)
 
     def test_replanning_after_apply_is_noop(self):
         migrate.apply(self.plan(), self.backup, self.root)

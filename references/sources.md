@@ -200,7 +200,7 @@ Betsy Beyer、Chris Jones、Jennifer Petoff、Niall Richard Murphy 等编著；2
 
 实际读取六个自定义技能及相关参考；合并角色、游戏策划、资产和测试经验。属于工程转化，不是书籍或平台统一规范；本机原件哈希与迁移范围见迁移记录。
 
-- [迁移范围与来源记录](https://github.com/yangjiantao/engineering-agents/blob/codex/feature-unify-local-skills/docs/local-migration.md)：旧新映射、来源身份与保留边界；不公开私有配置及原始日志
+- [迁移范围与来源记录](https://github.com/yangjiantao/engineering-agents/blob/a8e961258d2b276c6596de4f703af74538899bec/docs/local-migration.md)：旧新映射、来源身份与保留边界；不公开私有配置及原始日志
 
 <a id="e02"></a>
 

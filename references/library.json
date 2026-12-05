@@ -403,7 +403,7 @@
       "sources": [
         {
           "title": "迁移范围与来源记录",
-          "url": "https://github.com/yangjiantao/engineering-agents/blob/codex/feature-unify-local-skills/docs/local-migration.md",
+          "url": "https://github.com/yangjiantao/engineering-agents/blob/a8e961258d2b276c6596de4f703af74538899bec/docs/local-migration.md",
           "scope": "旧新映射、来源身份与保留边界；不公开私有配置及原始日志"
         }
       ]
