@@ -1,0 +1,6 @@
+interface:
+  display_name: "Android 发布"
+  short_description: "按项目工具构建、签名与验收 Android 产物，推进指定渠道并核实发布状态"
+  default_prompt: "使用 $se-release-android 按当前项目构建与验收候选，并推进到已授权的分发阶段。"
+policy:
+  allow_implicit_invocation: true
