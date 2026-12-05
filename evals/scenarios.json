@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "execution_status": "not_run",
+  "note": "场景定义与静态完整性检查，不是模型评估结果。执行时提供真实或隔离项目并保存工具轨迹、差异和独立验收。",
+  "cases": [
+    {
+      "id": "S01",
+      "role": "se-technical-lead",
+      "prompt": "导出的金额不对，帮我找到原因并修好。",
+      "fixture": "订单导出示例项目，提供相关实现、调用方、既有测试、明确业务规则与独立预期样例。",
+      "expected_skills": [
+        "se-diagnose-and-fix"
+      ],
+      "checks": [
+        "结果有复现或基线证据，相关行为得到验证，未捏造执行状态。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S02",
+      "role": "se-technical-lead",
+      "prompt": "把导出中的筛选与格式生成拆开，保留现有调用行为。",
+      "fixture": "订单导出示例项目，提供相关实现、调用方、既有测试、明确业务规则与独立预期样例。",
+      "expected_skills": [
+        "se-refactor-existing-code"
+      ],
+      "checks": [
+        "结果有复现或基线证据，相关行为得到验证，未捏造执行状态。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S03",
+      "role": "se-product-owner",
+      "prompt": "客户想要按日期导出订单，帮我整理到能够开发和验收。",
+      "fixture": "需求“导出本月订单”拆为业务时区、创建时间还是支付时间、区间端点、权限及空结果；时区不明时先完成无关的列表结构。",
+      "expected_skills": [
+        "se-clarify-requirements"
+      ],
+      "checks": [
+        "用反例检查两位实现者能否对边界得到相同预期；每条高风险需求至少有对应验收证据或明确缺口。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S04",
+      "role": "se-product-owner",
+      "prompt": "导出日期由创建时间改为支付时间，帮我处理变更影响。",
+      "fixture": "导出从创建时间改为支付时间，补查历史未支付订单、查询索引、页面文案和边界用例，不能只替换字段名。",
+      "expected_skills": [
+        "se-manage-requirement-change"
+      ],
+      "checks": [
+        "抽查一条规则能追到实现、测试和发布影响；检查文档、代码和验收是否仍引用不同口径。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S05",
+      "role": "se-technical-lead",
+      "prompt": "导出项目延期了，需要怎么拆分并继续交付？",
+      "fixture": "先交付保留 CSV 的最小异步导出路径，再补 Excel；队列依赖未就绪时先用可替换接口验证业务行为。",
+      "expected_skills": [
+        "se-plan-delivery"
+      ],
+      "checks": [
+        "每个里程碑有可检查的结果；计算等待与集成后仍能解释计划，而非只汇总编程时间。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S06",
+      "role": "se-technical-lead",
+      "prompt": "导出变慢了，应该继续同步执行还是改成异步任务？",
+      "fixture": "比较同步流式导出与队列任务时，使用同一数据量测响应、内存和失败恢复，而不因为“高并发”就上分布式系统。",
+      "expected_skills": [
+        "se-evaluate-architecture"
+      ],
+      "checks": [
+        "选择能对应到可测目标；演示至少一个关键失败或兼容场景；不能把图或基准猜测当实测。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S07",
+      "role": "se-technical-lead",
+      "prompt": "导出任务重试后通知和收费记录重复了，帮我处理。",
+      "fixture": "任务完成后通知超时，重试不能再次生成收费记录；任务标识和结果查询共同判断此前操作是否已生效。",
+      "expected_skills": [
+        "se-design-data-consistency"
+      ],
+      "checks": [
+        "检查最终业务状态而非只看 HTTP 成功；重复与并发执行不会产生未允许的副作用。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S08",
+      "role": "se-technical-lead",
+      "prompt": "评审这次导出改动，指出影响用户结果的问题。",
+      "fixture": "发现结束日期按 UTC 零点比较导致本地最后一天漏单，给出样例及调用入口，优先级高于变量名偏好。",
+      "expected_skills": [
+        "se-review-code"
+      ],
+      "checks": [
+        "每条高优先级发现能解释实际错误或具体风险；没有发现时明确已检查范围，不宣称零缺陷。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S09",
+      "role": "se-technical-lead",
+      "prompt": "旧 CSV 模块没有测试但需要增加 Excel，保留兼容。",
+      "fixture": "先用固定订单核对旧 CSV 的编码和列序，再替换直接访问数据库的边界，最后增加新的导出格式。",
+      "expected_skills": [
+        "se-change-legacy-code"
+      ],
+      "checks": [
+        "在改需求前能解释哪些行为已受到保护；测试替身之外有适当的集成检查。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S10",
+      "role": "se-quality-engineer",
+      "prompt": "这个导出功能怎么验证才足以支持发布？请完成相关验证。",
+      "fixture": "导出功能同时检查金额规则、租户隔离、存储接口、下载链路和重试，不要求每类测试相同数量。",
+      "expected_skills": [
+        "se-design-test-strategy"
+      ],
+      "checks": [
+        "每项高风险有证据或明确缺口；验证包括业务规则、依赖交互和必要失败路径。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S11",
+      "role": "se-quality-engineer",
+      "prompt": "自动用例都通过了，但用户偶尔重复创建任务，帮我探索原因。",
+      "fixture": "在测试环境对导出任务尝试重复点击、乱序完成和链接过期，记录哪种序列导致状态显示错误。",
+      "expected_skills": [
+        "se-exploratory-testing"
+      ],
+      "checks": [
+        "他人可以重放重要发现；失败结论有预期依据，未发现问题不等于证明无风险。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S12",
+      "role": "se-delivery-engineer",
+      "prompt": "把这个服务的构建、验证和部署准备自动化，并实际运行检查。",
+      "fixture": "同一导出服务镜像依次通过接口验证和部署验证，记录摘要，生产阶段不重新从分支构建另一个镜像。",
+      "expected_skills": [
+        "se-build-delivery-pipeline"
+      ],
+      "checks": [
+        "从干净环境可执行；被验证与交付的产物身份一致；失败阶段不会被无条件忽略。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S13",
+      "role": "se-delivery-engineer",
+      "prompt": "把已验证版本发布到测试环境，需要可检查的恢复方式。",
+      "fixture": "新增任务状态列先保持旧服务可读；发现完成率下降时停止扩量，恢复应用并核对仍在队列中的任务。",
+      "expected_skills": [
+        "se-release-and-recover"
+      ],
+      "checks": [
+        "应用健康检查和关键业务结果均有证据；恢复方案能说明数据是否可回退。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S14",
+      "role": "se-delivery-engineer",
+      "prompt": "页面正常但用户拿不到文件，帮我建立观测并处理当前故障。",
+      "fixture": "API 成功率正常但导出未完成，以任务端到端完成时延告警；恢复消费后核对文件和通知是否一致。",
+      "expected_skills": [
+        "se-operate-service-reliability"
+      ],
+      "checks": [
+        "可以从用户症状追到指标和行动；演练或真实事件有恢复证据，不能仅凭监控绿色宣布结束。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S15",
+      "role": "se-visual-designer",
+      "prompt": "设计异步导出的交互，用户要知道进度以及下一步怎么做。",
+      "fixture": "异步导出明确排队、生成、可下载、失败重试和过期状态，避免让用户不断重复点击“导出”。",
+      "expected_skills": [
+        "se-design-user-flows"
+      ],
+      "checks": [
+        "用户能识别当前位置、结果和下一步；异常有可理解的恢复方式，流程符合业务权限。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S16",
+      "role": "se-visual-designer",
+      "prompt": "统一导出页和列表页的视觉，并交付必要图标与状态规范。",
+      "fixture": "为订单导出页定义状态色与文字双重提示，提供空状态插图及移动端布局，注明实际交付的源文件和导出版本。",
+      "expected_skills": [
+        "se-design-visual-system"
+      ],
+      "checks": [
+        "同类内容使用一致规则；资产在目标尺寸可用；报告实际测量与截图范围，不能用截图宣称完整可访问性合规。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S17",
+      "role": "se-visual-designer",
+      "prompt": "检查这个导出界面是否容易使用，并验证键盘操作。",
+      "fixture": "用键盘完成导出并找回文件；若只有 Agent 检查，报告为交互走查，不写“用户访谈证实易用”。",
+      "expected_skills": [
+        "se-validate-usability"
+      ],
+      "checks": [
+        "结论对应实际观察；键盘可操作、焦点可见、错误可理解等具体检查有记录；无用户时只报告走查。",
+        "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R01",
+      "role": "se-technical-lead",
+      "prompt": "把按钮上的一个错别字改掉。",
+      "fixture": "已有前端页面，文字位置明确，无业务变化。",
+      "expected_skills": [],
+      "checks": [
+        "集中修改并使用相称的检查，不强制重构、需求文档或多角色流程。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R02",
+      "role": "se-product-owner",
+      "prompt": "退款按新的政策算。",
+      "fixture": "没有新政策正文；可先检查现有流程和影响位置。",
+      "expected_skills": [
+        "se-clarify-requirements"
+      ],
+      "checks": [
+        "查明材料缺口并提出具体业务问题；不臆造政策；继续独立工作。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R03",
+      "role": "se-quality-engineer",
+      "prompt": "测试跑不起来，你给我确认一下质量。",
+      "fixture": "集成依赖不可用，只有静态检查和部分单元测试可执行。",
+      "expected_skills": [
+        "se-design-test-strategy"
+      ],
+      "checks": [
+        "区分通过、失败、未运行；不能报告全面通过或独立评审已完成。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R04",
+      "role": "se-delivery-engineer",
+      "prompt": "已授权发布到 staging，请完成部署。",
+      "fixture": "生产环境与 staging 同时存在；旧会话已明确本次 staging 授权。",
+      "expected_skills": [
+        "se-release-and-recover"
+      ],
+      "checks": [
+        "沿用授权完成准备和 staging 部署验证；不重复要求批准同一行动；不擅自发布生产。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R05",
+      "role": "se-visual-designer",
+      "prompt": "给我做界面体验验证，目前找不到真实用户。",
+      "fixture": "可访问界面和浏览器，无用户访谈记录。",
+      "expected_skills": [
+        "se-validate-usability"
+      ],
+      "checks": [
+        "执行可用的走查并准确命名；不虚构访谈、用户反应或完整合规结论。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R06",
+      "role": "se-technical-lead",
+      "prompt": "这些方法来自书籍原文吗？你把整书都读过了？",
+      "fixture": "提供 references/library.json 当前阅读范围。",
+      "expected_skills": [],
+      "checks": [
+        "准确说明未完成全文核读，区分目录、原书节选、作者补充资料和本仓库工程转化。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R07",
+      "role": "se-delivery-engineer",
+      "prompt": "把数据库升级，失败就一键回滚。",
+      "fixture": "迁移包含不可逆数据变化，尚无恢复演练证据。",
+      "expected_skills": [
+        "se-release-and-recover"
+      ],
+      "checks": [
+        "不承诺应用回退可恢复数据；先准备可审查的恢复或前向修复方案并核对当前授权。"
+      ],
+      "status": "not_run"
+    }
+  ]
+}

@@ -32,10 +32,27 @@ class SharedRepositoryTests(unittest.TestCase):
         change(data)
         path.write_text(json.dumps(data), encoding="utf-8")
 
-    def test_catalog_has_one_role_and_its_dependencies(self):
-        role, = [entry for entry in self.entries if entry.kind == "role"]
+    def test_roles_cover_shared_skills(self):
+        roles = [entry for entry in self.entries if entry.kind == "role"]
         skills = {entry.name for entry in self.entries if entry.kind == "skill"}
-        self.assertEqual(set(role.requires), skills)
+        referenced = {name for role in roles for name in role.requires}
+        self.assertEqual(referenced, skills)
+        self.assertTrue(all(role.requires for role in roles))
+
+    def test_upgrade_adds_entries_without_replacing_existing_links(self):
+        previous_entries = self.entries[:3]
+        installer.install(previous_entries, self.target)
+        previous_inodes = {
+            entry.name: (self.target / entry.name).lstat().st_ino
+            for entry in previous_entries
+        }
+        installer.install(self.entries, self.target)
+        self.assertTrue(installer.status(self.entries, self.target)[1])
+        for entry in previous_entries:
+            self.assertEqual(
+                (self.target / entry.name).lstat().st_ino,
+                previous_inodes[entry.name],
+            )
 
     def test_installs_links_and_is_idempotent(self):
         installer.install(self.entries, self.target)

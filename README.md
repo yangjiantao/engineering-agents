@@ -1,24 +1,30 @@
 # engineering-agents
 
-面向小团队的共享软件工程角色与技能。用户向「技术负责人／程序员」说明业务目标或代码问题，角色负责理解、实现、验证与交付，自主决定何时使用内部技能。
+面向小团队的共享软件工程角色与技能。当前版本 **0.2.0**，配置 **5 个角色、17 项共享技能**。用户选择负责目标的角色，直接描述需求；角色按实际问题读取内部技能并完成实现、设计、验证或交付。
 
-首版提供技术负责人角色，以及故障定位与修复、既有代码重构两项技能。通用定义集中维护，业务项目保留自己的业务规则和工程命令。
+## 角色与技能
 
-## 当前配置
+| 用户入口 | 主要能力 |
+| --- | --- |
+| [产品负责人](roles/product-owner/SKILL.md) | 需求澄清、验收、优先级、变更与影响追踪 |
+| [技术负责人（兼程序员）](roles/technical-lead/SKILL.md) | 架构、编码、旧系统改动、重构、故障修复、数据一致性与评审 |
+| [质量工程师](roles/quality-engineer/SKILL.md) | 风险驱动测试、探索、质量证据与验收建议 |
+| [交付工程师](roles/delivery-engineer/SKILL.md) | 构建流水线、环境、发布、数据迁移、恢复与运行可靠性 |
+| [美术设计师（含 UI／交互）](roles/visual-designer/SKILL.md) | 用户流程、视觉体系、组件、美术资产与体验验证 |
 
-| 层次 | 名称 | 定义 |
-| --- | --- | --- |
-| 用户入口 | 技术负责人（兼程序员） | [角色职责与工作流程](roles/technical-lead/SKILL.md) |
-| 内部技能 | 故障定位与修复 | [从复现、假设到修复及验证](skills/diagnose-and-fix/SKILL.md) |
-| 内部技能 | 既有代码重构 | [在行为约束下分步改善结构](skills/refactor-existing-code/SKILL.md) |
+查看[角色职责](docs/roles.md)、[17 项技能分配](docs/skill-matrix.md)和[贯穿生命周期的案例](docs/lifecycle-example.md)。同一技能可被多个角色使用，定义只维护一份。
 
-[小团队角色规划](docs/roles.md)还包括产品负责人、UI／美术设计师、质量工程师和交付运维工程师。后续逐项配置和验证。
+## 书籍依据与阅读状态
+
+[逐书拆解表](references/book-notes.md)覆盖《人月神话》及本轮列出的 7 本书，保留此前 2 本，另补充质量、设计与可靠性方向 5 本，共 15 本。
+
+**尚未完成这些书的逐章全文通读。** 本版依据作者、出版社的目录、介绍及可访问片段；每本书的实际范围、访问失败与缺口见[来源记录](references/sources.md)和[阅读覆盖](docs/reading-coverage.md)。目录只证明主题存在。技能步骤、角色分工和案例是本仓库的工程转化，不能当作作者原文。
 
 ## 在 Codex 中使用
 
-当前适配支持 Linux、macOS，以及 WSL 中运行的 Codex，需要 Git 与 Python 3.10+。安装器仅使用 Python 标准库。使用能够发现 `~/.agents/skills` 中技能目录链接的 Codex 客户端，具体加载规则见[官方文档](https://learn.chatgpt.com/docs/build-skills)。
+当前适配支持 Linux、macOS，以及 WSL 中运行的 Codex，需要 Git 与 Python 3.10+。安装器只使用 Python 标准库。客户端需支持发现 `~/.agents/skills` 中的技能目录链接，加载规则见[官方文档](https://learn.chatgpt.com/docs/build-skills)。
 
-先把仓库克隆到一个长期保留的位置。私有仓库需要当前机器已获 GitHub 访问权限。
+将仓库克隆到长期保留的位置，再安装：
 
 ```bash
 git clone https://github.com/yangjiantao/engineering-agents.git
@@ -28,23 +34,23 @@ python3 adapters/codex/install.py install
 python3 adapters/codex/install.py status
 ```
 
-安装器在 `~/.agents/skills/` 创建三个 `se-` 前缀的目录链接，指向此仓库内的定义，保留其他技能。遇到同名内容会停止并列出冲突；先自行检查冲突内容和来源，再决定如何处理。安装与卸载通过目标目录内的 `.engineering-agents.lock` 串行执行，该文件会保留。
+安装器在 `~/.agents/skills/` 创建 22 个 `se-` 前缀的目录链接，指向本仓库，保留其他技能。遇到同名内容会停止并列出冲突，请先检查其内容和来源。安装与卸载使用目标目录中的 `.engineering-agents.lock` 串行执行，该文件会保留。
 
-在需要开发的业务项目中新开 Codex 会话，选择「技术负责人（程序员）」技能，或首次明确指定角色。
+在业务项目新开 Codex 会话，选择角色，或首次明确指定：
 
 ```text
-请使用 $se-technical-lead 作为技术负责人，帮我给订单列表增加日期筛选，完成实现和验证。
+请使用 $se-technical-lead 作为程序员，给订单列表增加日期筛选，完成实现和验证。
 ```
 
-后续直接描述需求或问题即可，例如「导出金额不对，帮我修复」。用户无需选择内部技能。宿主负责发现和调用技能，角色定义负责指导处理方式；无法读取技能时应报告缺口，实际执行质量仍需验证。
+其他入口为 `$se-product-owner`、`$se-quality-engineer`、`$se-delivery-engineer`、`$se-visual-designer`。用户无需决定内部技能。角色是当前 Agent 的工作方法，并不自动启动五个 Agent，也不自动获得生产权限或外发消息权限。
 
-将[项目上下文示例](docs/project-context.example.md)中的适用内容合并到业务项目的 `AGENTS.md`，填写真实业务规则、入口、验证命令及环境约定。安装器不会写入业务项目。
+把[项目上下文示例](docs/project-context.example.md)中的适用内容合并到业务项目的 `AGENTS.md`，填写真实业务规则、入口、验证命令和环境约定。安装器不会写入业务项目。
 
 ## 一处更新，多个项目复用
 
-同一台机器、同一用户、共享这个技能目录的各项目使用同一份仓库定义。已安装的角色或技能文件更新后，链接会指向更新后的内容；客户端可能缓存技能，应在任务结束后更新并新开会话。
+同一机器、同一用户、共享该技能目录的项目读取同一份本地定义。更新文件后链接即指向新内容；客户端可能缓存已加载文本，应在任务结束后更新并新开会话。
 
-在共享仓库中，确认工作区没有未提交改动，再执行：
+在共享仓库中确认工作区没有未提交改动，再执行：
 
 ```bash
 git pull --ff-only
@@ -52,52 +58,52 @@ python3 adapters/codex/install.py check
 python3 adapters/codex/install.py install
 ```
 
-重新执行安装是幂等操作，也会安装新版目录中新增的条目。新增或删除角色时，在版本说明中记录迁移方式；当前安装器只管理当前 `catalog.json` 列出的条目，不会自动删除已退出目录的旧链接。
+从 v0.1.0 更新时，已有技术负责人和两项技能保留稳定标识，重新安装会添加其余条目。安装是幂等操作。
 
-GitHub 集中保存版本；每台机器仍需同步自己的本地仓库。此方案没有后台自动更新服务。其他编码工具需要按其加载协议另加适配器。项目若已有同名技能，应先处理加载冲突。
+GitHub 集中保存版本，每台机器仍需同步各自的本地仓库；此方案没有后台自动更新服务。其他编码工具需要按其协议添加适配器。项目已有同名技能时先处理加载冲突。
 
-需要固定首版时，可在干净工作区切换到版本标签并重开会话：
+## 固定版本、回退与卸载
+
+固定当前版可在干净工作区切换到 `v0.2.0`，再检查、安装并新开会话。**回退到条目更少的版本前，应先用当前版卸载**，避免留下新版本新增的链接。例如：
 
 ```bash
+python3 adapters/codex/install.py uninstall
 git switch --detach v0.1.0
 python3 adapters/codex/install.py check
+python3 adapters/codex/install.py install
 ```
 
 恢复跟随主分支时执行 `git switch main`，再执行上述更新命令。
-
-## 状态与卸载
 
 ```bash
 python3 adapters/codex/install.py status
 python3 adapters/codex/install.py uninstall
 ```
 
-卸载仅移除指向当前仓库的已登记链接，保留其他来源的同名文件或链接。要移动或删除共享仓库，先在原位置卸载，再从新位置安装。已经失效的旧链接需要确认其目标后手动清理。
+卸载只移除指向当前仓库且在当前 `catalog.json` 登记的链接，保留其他来源的同名内容。移动或删除共享仓库前，在原位置卸载，再从新位置安装。已失效的旧链接需确认目标后清理。删除目录条目时应记录迁移步骤。
 
-可通过 `--target-dir /absolute/path/to/skills` 给 `install`、`status`、`uninstall` 指定其他目录。该目录需要由使用的客户端配置为技能加载位置，脚本不会替客户端配置加载路径。
+`install`、`status`、`uninstall` 支持 `--target-dir /absolute/path/to/skills`。该目录须由客户端配置为加载位置，安装器不会代为修改客户端配置。
 
-## 维护与验证
+## 验证
 
 ```bash
 python3 adapters/codex/install.py check
 python3 -m unittest discover -s tests -v
 ```
 
-目录检查覆盖条目、名称、文件和依赖；安装器测试覆盖幂等安装、冲突保护、失败回滚、并发、共享内容更新和卸载边界。CI 在 Linux、macOS 上运行检查。安装器检查采用本仓库的单行 `name`／`description` 元数据约定，不承担完整 YAML 解析或模型行为验证。
+检查覆盖目录、安装边界、升级、角色技能引用、来源与验收场景关联、相对文件链接；CI 在 Linux、macOS 和 Python 3.10、3.12 上运行。安装器采用本仓库的单行 `name`／`description` 元数据约定，不承担完整 YAML 解析。
 
-[角色验收场景](evals/scenarios.md)提供真实模型评估输入与通过条件。首版尚未执行这些模型评估，应在具体项目试用后记录效果和缺口。
+[24 个角色行为场景](evals/scenarios.md)均处于 **未运行** 状态。静态检查和安装测试通过，只能证明这些相应检查通过，不能证明模型已经会正确选择技能或真实项目交付质量达标。
 
-## 来源与目录
-
-书籍原则及一手来源见[来源说明](references/sources.md)。角色路由、安装方式和执行流程是本仓库的工程设计，引用依据来自作者公开资料、出版社目录及试读。
+## 目录
 
 ```text
-roles/        用户入口、职责与协作方式
-skills/       可复用的具体工作方法
-adapters/     各编码工具的安装适配
-docs/         团队规划与业务项目上下文示例
-references/   可核查来源与转化说明
-evals/        角色行为验收场景
-tests/        安装器回归测试
-catalog.json  版本、条目及依赖
+roles/         五个用户入口、职责与协作方式
+skills/        17 项按任务组织的共享方法
+adapters/      编码工具安装适配
+references/    书籍拆解、来源与实际阅读记录
+docs/          角色矩阵、交接案例、项目上下文
+evals/         待执行的真实模型验收场景
+tests/         安装器和跨文件契约检查
+catalog.json   版本、角色、技能、主责与来源登记
 ```

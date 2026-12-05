@@ -1,0 +1,395 @@
+{
+  "review_policy": "以已实际访问的一手资料为依据；目录只证明主题覆盖。全文未核读不得声称通读。任务流程及案例为本仓库原创工程转化。",
+  "records": [
+    {
+      "id": "B01",
+      "type": "book",
+      "title": "人月神话",
+      "authors": "Frederick P. Brooks, Jr.",
+      "edition": "20 周年纪念版，1995",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "出版社全书目录与介绍；作者 No Silver Bullet 技术报告摘要。未核读全书正文，第 2 章原文访问失败。",
+      "sources": [
+        {
+          "title": "出版社目录与介绍",
+          "url": "https://www.informit.com/store/mythical-man-month-anniversary-edition-essays-on-software-9780132119160",
+          "scope": "目录、分工与概念一致性"
+        },
+        {
+          "title": "作者技术报告",
+          "url": "https://www.cs.unc.edu/techreports/86-020.pdf",
+          "scope": "摘要，PDF 第 4 页；复杂性、原型与渐进构建"
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "type": "book",
+      "title": "代码大全",
+      "authors": "Steve McConnell",
+      "edition": "第 2 版，2004",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "出版社介绍、试读 PDF 目录、公开第 5 章设计片段。其他章节正文未逐章核读。",
+      "sources": [
+        {
+          "title": "出版社介绍",
+          "url": "https://www.microsoftpressstore.com/store/code-complete-a-practical-handbook-of-software-construction-9780735619678",
+          "scope": "构建、复杂度、防御式编程与反馈"
+        },
+        {
+          "title": "官方试读 PDF",
+          "url": "https://ptgmedia.pearsoncmg.com/images/9780735619678/samplepages/9780735619678a.pdf",
+          "scope": "已查阅目录；未声称通读全部 113 页试读"
+        },
+        {
+          "title": "第 5.2 节公开试读",
+          "url": "https://www.microsoftpressstore.com/articles/article.aspx?p=2222451&seqNum=2",
+          "scope": "设计复杂度、设计性质与层次"
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "type": "book",
+      "title": "修改代码的艺术",
+      "authors": "Michael Feathers",
+      "edition": "Working Effectively with Legacy Code，第 1 版，2004／版权 2005",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "出版社完整目录、内容介绍、Seams 与 Seam Types 公开试读片段。",
+      "sources": [
+        {
+          "title": "出版社目录与介绍",
+          "url": "https://www.informit.com/store/working-effectively-with-legacy-code-9780132931779",
+          "scope": "改动、反馈、依赖拆解"
+        },
+        {
+          "title": "Seams 原书试读",
+          "url": "https://www.informit.com/articles/article.aspx?p=359417&seqNum=2",
+          "scope": "接缝与测试隔离"
+        },
+        {
+          "title": "Seam Types 原书试读",
+          "url": "https://www.informit.com/articles/article.aspx?p=359417&seqNum=3",
+          "scope": "不同接缝的替换机制"
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "type": "book",
+      "title": "软件需求",
+      "authors": "Karl Wiegers、Joy Beatty",
+      "edition": "第 3 版，2013",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "出版社完整目录和介绍；第 21 章增强与替换项目公开片段。官方整包试读 PDF 未成功访问。",
+      "sources": [
+        {
+          "title": "出版社完整目录",
+          "url": "https://www.microsoftpressstore.com/store/software-requirements-9780735679665",
+          "scope": "需求开发、管理、验证与追踪的主题范围"
+        },
+        {
+          "title": "第 21 章试读",
+          "url": "https://www.microsoftpressstore.com/articles/article.aspx?p=2222437",
+          "scope": "增强与替换项目的挑战"
+        },
+        {
+          "title": "既有系统需求技术",
+          "url": "https://www.microsoftpressstore.com/articles/article.aspx?p=2222437&seqNum=2",
+          "scope": "既有系统与新需求"
+        },
+        {
+          "title": "按业务目标排序",
+          "url": "https://www.microsoftpressstore.com/articles/article.aspx?p=2222437&seqNum=3",
+          "scope": "改造项目中的目标与优先级"
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "type": "book",
+      "title": "设计模式",
+      "authors": "Erich Gamma、Richard Helm、Ralph Johnson、John Vlissides",
+      "edition": "第 1 版，1994／版权 1995",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "出版社介绍与章节目录；未逐一核读 23 个模式的原书正文。",
+      "sources": [
+        {
+          "title": "出版社目录与内容说明",
+          "url": "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780321700698",
+          "scope": "模式适用情境、后果与取舍；章节分类"
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "type": "book",
+      "title": "持续交付",
+      "authors": "Jez Humble、David Farley",
+      "edition": "第 1 版，2010／版权 2011",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "出版社全书目录；第 5 章部署流水线的介绍、实践和发布准备公开片段。",
+      "sources": [
+        {
+          "title": "出版社完整目录",
+          "url": "https://www.informit.com/store/continuous-delivery-reliable-software-releases-through-build-9780321601919",
+          "scope": "构建到交付及生态主题"
+        },
+        {
+          "title": "部署流水线介绍",
+          "url": "https://www.informit.com/articles/article.aspx?p=1621865",
+          "scope": "持续反馈与跨职能协作"
+        },
+        {
+          "title": "流水线实践",
+          "url": "https://www.informit.com/articles/article.aspx?p=1621865&seqNum=3",
+          "scope": "单次构建、产物流转"
+        },
+        {
+          "title": "发布准备",
+          "url": "https://www.informit.com/articles/article.aspx?p=1621865&seqNum=7",
+          "scope": "环境、部署及恢复准备"
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "type": "book",
+      "title": "软件架构实践",
+      "authors": "Len Bass、Paul Clements、Rick Kazman",
+      "edition": "第 4 版，2021",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "出版社介绍和目录主题；未逐章核读第四版正文，不能将其他版本页码混用。",
+      "sources": [
+        {
+          "title": "出版社第四版目录与介绍",
+          "url": "https://www.informit.com/store/software-architecture-in-practice-9780136885887",
+          "scope": "质量属性场景、架构策略、评估和文档主题"
+        },
+        {
+          "title": "作者所在 SEI 的书籍介绍",
+          "url": "https://www.sei.cmu.edu/library/software-architecture-in-practice-fourth-edition/",
+          "scope": "版本及架构全生命周期范围"
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "type": "book",
+      "title": "数据密集型应用系统设计",
+      "authors": "Martin Kleppmann",
+      "edition": "第 1 版，2017",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "作者书站、出版社完整目录与作者 CAP 文章；未核读全书正文。作者文章单独标注，不作为书籍原文。",
+      "sources": [
+        {
+          "title": "作者书站",
+          "url": "https://dataintensive.net/",
+          "scope": "理解工具机制和取舍"
+        },
+        {
+          "title": "出版社第一版目录",
+          "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/",
+          "scope": "2017 版章节及子主题"
+        },
+        {
+          "title": "作者补充文章",
+          "url": "https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html",
+          "scope": "CAP 定义的局限；不是原书摘录"
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "type": "book",
+      "title": "程序员修炼之道",
+      "authors": "David Thomas、Andrew Hunt",
+      "edition": "第 2 版／20 周年版，2019",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "沿用 v0.1.0 已核查的作者提示汇总与第二版前言；未核读全书正文。",
+      "sources": [
+        {
+          "title": "作者提示汇总",
+          "url": "https://pragprog.com/tips/",
+          "scope": "反馈、假设与可修改性"
+        },
+        {
+          "title": "第二版前言",
+          "url": "https://media.pragprog.com/titles/tpp20/preface2.pdf",
+          "scope": "实践与选择性使用建议"
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "type": "book",
+      "title": "重构",
+      "authors": "Martin Fowler",
+      "edition": "第 2 版，2018",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "沿用 v0.1.0 作者定义、工作流程、重构名录及自测试代码文章；未核读全书正文。",
+      "sources": [
+        {
+          "title": "作者重构定义",
+          "url": "https://martinfowler.com/bliki/DefinitionOfRefactoring.html",
+          "scope": "可观察行为约束"
+        },
+        {
+          "title": "作者重构工作流",
+          "url": "https://martinfowler.com/articles/workflowsOfRefactoring/fallback.html",
+          "scope": "小步重构与开发交替"
+        },
+        {
+          "title": "作者重构名录",
+          "url": "https://refactoring.com/catalog/",
+          "scope": "手法索引"
+        },
+        {
+          "title": "Self Testing Code",
+          "url": "https://martinfowler.com/bliki/SelfTestingCode.html",
+          "scope": "自动化反馈与缺陷回归"
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "type": "book",
+      "title": "Agile Testing",
+      "authors": "Lisa Crispin、Janet Gregory",
+      "edition": "第 1 版，2009；质量角色补充",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "出版社介绍与测试四象限、自动化、迭代相关目录；未核读全书正文。",
+      "sources": [
+        {
+          "title": "出版社介绍与目录",
+          "url": "https://www.informit.com/store/agile-testing-a-practical-guide-for-testers-and-agile-9780321770394",
+          "scope": "Whole-Team、四象限及自动化主题"
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "type": "book",
+      "title": "Explore It!",
+      "authors": "Elisabeth Hendrickson",
+      "edition": "2013；质量角色补充",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "出版社目录与 Charter Your Explorations 公开节选 2.3–2.4。",
+      "sources": [
+        {
+          "title": "出版社目录和介绍",
+          "url": "https://pragprog.com/titles/ehxta/explore-it/",
+          "scope": "探索维度与适用上下文"
+        },
+        {
+          "title": "官方探索章程节选",
+          "url": "https://media.pragprog.com/titles/ehxta/charters.pdf",
+          "scope": "2.3 Good Charters、2.4 Generating Charters"
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "type": "book",
+      "title": "Don't Make Me Think, Revisited",
+      "authors": "Steve Krug",
+      "edition": "第 3 版，2014；产品与美术设计补充",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "第三版出版社目录、视觉层级及可用性测试原书节选。作者官网已转到第四版，因此本版依据固定为第三版出版社资料。",
+      "sources": [
+        {
+          "title": "第三版出版社目录",
+          "url": "https://www.peachpit.com/store/dont-make-me-think-revisited-a-common-sense-approach-9780321965516",
+          "scope": "固定第三版版本与主题"
+        },
+        {
+          "title": "原书可用性测试节选",
+          "url": "https://www.peachpit.com/articles/article.aspx?p=2209313",
+          "scope": "观察用户、早期测试"
+        },
+        {
+          "title": "原书视觉层级节选",
+          "url": "https://www.peachpit.com/articles/article.aspx?p=2209310",
+          "scope": "重要性、分组与从属关系"
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "type": "book",
+      "title": "Refactoring UI",
+      "authors": "Adam Wathan、Steve Schoger",
+      "edition": "作者官网电子书目录；美术设计补充",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "作者官网完整目录与减少边框的公开示例；未获取需要邮件领取的章节或付费正文。",
+      "sources": [
+        {
+          "title": "作者书站目录与公开示例",
+          "url": "https://refactoringui.com/",
+          "scope": "官网 Full table of contents 与 Use fewer borders 示例"
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "type": "book",
+      "title": "Site Reliability Engineering",
+      "authors": "Betsy Beyer、Chris Jones、Jennifer Petoff、Niall Richard Murphy 等编著",
+      "edition": "2016；交付角色补充",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "官方在线版目录；第 4、6、14 章相关公开正文片段。全书在线可读，但本轮没有逐章通读。",
+      "sources": [
+        {
+          "title": "官方在线目录",
+          "url": "https://sre.google/sre-book/table-of-contents/",
+          "scope": "全书范围"
+        },
+        {
+          "title": "第 4 章服务目标",
+          "url": "https://sre.google/sre-book/service-level-objectives/",
+          "scope": "SLI、SLO 与用户体验"
+        },
+        {
+          "title": "第 6 章监控",
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+          "scope": "延迟、流量、错误与饱和"
+        },
+        {
+          "title": "第 14 章事件管理",
+          "url": "https://sre.google/sre-book/managing-incidents/",
+          "scope": "协调、操作、沟通与恢复"
+        }
+      ]
+    },
+    {
+      "id": "W01",
+      "type": "standard",
+      "title": "WCAG 2.2 Quick Reference",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "检索可访问性条目；按目标界面使用相关准则，不声明完整合规审计。",
+      "sources": [
+        {
+          "title": "W3C 官方快速参考",
+          "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+          "scope": "文字替代、对比、键盘和焦点等适用条目"
+        }
+      ]
+    }
+  ]
+}

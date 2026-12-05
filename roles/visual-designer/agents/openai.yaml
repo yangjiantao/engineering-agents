@@ -1,0 +1,6 @@
+interface:
+  display_name: "美术设计师（含 UI／交互）"
+  short_description: "美术设计师（含 UI／交互），自主选择技能并完成可验证的任务"
+  default_prompt: "请使用 $se-visual-designer 作为美术设计师（含 UI／交互），处理当前项目的需求或问题，自主选择内部技能并验证结果。"
+policy:
+  allow_implicit_invocation: true

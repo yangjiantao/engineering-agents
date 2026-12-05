@@ -1,24 +1,344 @@
 {
   "format_version": 1,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "entries": [
     {
       "name": "se-technical-lead",
+      "display_name": "技术负责人（兼程序员）",
       "kind": "role",
       "path": "roles/technical-lead",
-      "requires": ["se-diagnose-and-fix", "se-refactor-existing-code"]
+      "requires": [
+        "se-clarify-requirements",
+        "se-plan-delivery",
+        "se-evaluate-architecture",
+        "se-design-data-consistency",
+        "se-change-legacy-code",
+        "se-refactor-existing-code",
+        "se-diagnose-and-fix",
+        "se-review-code",
+        "se-design-test-strategy"
+      ],
+      "sources": [
+        "B04",
+        "B09",
+        "B01",
+        "B07",
+        "B05",
+        "B02",
+        "B08",
+        "B06",
+        "B03",
+        "B10",
+        "B11"
+      ]
     },
     {
       "name": "se-diagnose-and-fix",
+      "display_name": "故障定位与修复",
       "kind": "skill",
       "path": "skills/diagnose-and-fix",
-      "requires": []
+      "requires": [],
+      "owner": "se-technical-lead",
+      "sources": [
+        "B09",
+        "B02",
+        "B10"
+      ]
     },
     {
       "name": "se-refactor-existing-code",
+      "display_name": "既有代码重构",
       "kind": "skill",
       "path": "skills/refactor-existing-code",
-      "requires": []
+      "requires": [],
+      "owner": "se-technical-lead",
+      "sources": [
+        "B10",
+        "B03",
+        "B05"
+      ]
+    },
+    {
+      "name": "se-product-owner",
+      "display_name": "产品负责人",
+      "kind": "role",
+      "path": "roles/product-owner",
+      "requires": [
+        "se-clarify-requirements",
+        "se-manage-requirement-change",
+        "se-plan-delivery",
+        "se-validate-usability"
+      ],
+      "sources": [
+        "B04",
+        "B09",
+        "B06",
+        "B01",
+        "B13",
+        "B11",
+        "W01"
+      ]
+    },
+    {
+      "name": "se-quality-engineer",
+      "display_name": "质量工程师",
+      "kind": "role",
+      "path": "roles/quality-engineer",
+      "requires": [
+        "se-design-test-strategy",
+        "se-exploratory-testing",
+        "se-validate-usability",
+        "se-diagnose-and-fix",
+        "se-clarify-requirements"
+      ],
+      "sources": [
+        "B11",
+        "B06",
+        "B03",
+        "B07",
+        "B12",
+        "B13",
+        "W01",
+        "B09",
+        "B02",
+        "B10",
+        "B04"
+      ]
+    },
+    {
+      "name": "se-delivery-engineer",
+      "display_name": "交付工程师",
+      "kind": "role",
+      "path": "roles/delivery-engineer",
+      "requires": [
+        "se-build-delivery-pipeline",
+        "se-release-and-recover",
+        "se-operate-service-reliability",
+        "se-diagnose-and-fix",
+        "se-plan-delivery"
+      ],
+      "sources": [
+        "B06",
+        "B11",
+        "B08",
+        "B15",
+        "B07",
+        "B09",
+        "B02",
+        "B10",
+        "B01",
+        "B04"
+      ]
+    },
+    {
+      "name": "se-visual-designer",
+      "display_name": "美术设计师（含 UI／交互）",
+      "kind": "role",
+      "path": "roles/visual-designer",
+      "requires": [
+        "se-clarify-requirements",
+        "se-design-user-flows",
+        "se-design-visual-system",
+        "se-validate-usability"
+      ],
+      "sources": [
+        "B04",
+        "B09",
+        "B13",
+        "B14",
+        "W01",
+        "B11"
+      ]
+    },
+    {
+      "name": "se-clarify-requirements",
+      "display_name": "需求澄清与验收定义",
+      "kind": "skill",
+      "path": "skills/clarify-requirements",
+      "requires": [],
+      "owner": "se-product-owner",
+      "sources": [
+        "B04",
+        "B09"
+      ]
+    },
+    {
+      "name": "se-manage-requirement-change",
+      "display_name": "需求变更与影响追踪",
+      "kind": "skill",
+      "path": "skills/manage-requirement-change",
+      "requires": [],
+      "owner": "se-product-owner",
+      "sources": [
+        "B04",
+        "B06"
+      ]
+    },
+    {
+      "name": "se-plan-delivery",
+      "display_name": "工作拆解与交付计划",
+      "kind": "skill",
+      "path": "skills/plan-delivery",
+      "requires": [],
+      "owner": "se-technical-lead",
+      "sources": [
+        "B01",
+        "B04",
+        "B09"
+      ]
+    },
+    {
+      "name": "se-evaluate-architecture",
+      "display_name": "架构与设计取舍",
+      "kind": "skill",
+      "path": "skills/evaluate-architecture",
+      "requires": [],
+      "owner": "se-technical-lead",
+      "sources": [
+        "B07",
+        "B05",
+        "B01",
+        "B02"
+      ]
+    },
+    {
+      "name": "se-design-data-consistency",
+      "display_name": "数据与一致性设计",
+      "kind": "skill",
+      "path": "skills/design-data-consistency",
+      "requires": [],
+      "owner": "se-technical-lead",
+      "sources": [
+        "B08",
+        "B06"
+      ]
+    },
+    {
+      "name": "se-review-code",
+      "display_name": "代码评审与构建质量",
+      "kind": "skill",
+      "path": "skills/review-code",
+      "requires": [],
+      "owner": "se-technical-lead",
+      "sources": [
+        "B02",
+        "B05",
+        "B09"
+      ]
+    },
+    {
+      "name": "se-change-legacy-code",
+      "display_name": "旧系统安全改动",
+      "kind": "skill",
+      "path": "skills/change-legacy-code",
+      "requires": [],
+      "owner": "se-technical-lead",
+      "sources": [
+        "B03",
+        "B10",
+        "B04"
+      ]
+    },
+    {
+      "name": "se-design-test-strategy",
+      "display_name": "风险驱动的测试策略",
+      "kind": "skill",
+      "path": "skills/design-test-strategy",
+      "requires": [],
+      "owner": "se-quality-engineer",
+      "sources": [
+        "B11",
+        "B06",
+        "B03",
+        "B07"
+      ]
+    },
+    {
+      "name": "se-exploratory-testing",
+      "display_name": "探索测试与风险发现",
+      "kind": "skill",
+      "path": "skills/exploratory-testing",
+      "requires": [],
+      "owner": "se-quality-engineer",
+      "sources": [
+        "B12",
+        "B11"
+      ]
+    },
+    {
+      "name": "se-build-delivery-pipeline",
+      "display_name": "构建与交付流水线",
+      "kind": "skill",
+      "path": "skills/build-delivery-pipeline",
+      "requires": [],
+      "owner": "se-delivery-engineer",
+      "sources": [
+        "B06",
+        "B11"
+      ]
+    },
+    {
+      "name": "se-release-and-recover",
+      "display_name": "发布、迁移与恢复",
+      "kind": "skill",
+      "path": "skills/release-and-recover",
+      "requires": [],
+      "owner": "se-delivery-engineer",
+      "sources": [
+        "B06",
+        "B08",
+        "B15"
+      ]
+    },
+    {
+      "name": "se-operate-service-reliability",
+      "display_name": "服务可靠性与事件响应",
+      "kind": "skill",
+      "path": "skills/operate-service-reliability",
+      "requires": [],
+      "owner": "se-delivery-engineer",
+      "sources": [
+        "B15",
+        "B07"
+      ]
+    },
+    {
+      "name": "se-design-user-flows",
+      "display_name": "用户流程与界面状态设计",
+      "kind": "skill",
+      "path": "skills/design-user-flows",
+      "requires": [],
+      "owner": "se-visual-designer",
+      "sources": [
+        "B13",
+        "B04"
+      ]
+    },
+    {
+      "name": "se-design-visual-system",
+      "display_name": "视觉体系与美术资产交付",
+      "kind": "skill",
+      "path": "skills/design-visual-system",
+      "requires": [],
+      "owner": "se-visual-designer",
+      "sources": [
+        "B14",
+        "B13",
+        "W01"
+      ]
+    },
+    {
+      "name": "se-validate-usability",
+      "display_name": "可用性与可访问性验证",
+      "kind": "skill",
+      "path": "skills/validate-usability",
+      "requires": [],
+      "owner": "se-visual-designer",
+      "sources": [
+        "B13",
+        "B11",
+        "W01"
+      ]
     }
   ]
 }

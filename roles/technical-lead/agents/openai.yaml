@@ -1,6 +1,6 @@
 interface:
-  display_name: "技术负责人（程序员）"
-  short_description: "承接软件需求与问题，完成技术方案、编码、验证和交付"
-  default_prompt: "请使用 $se-technical-lead 作为技术负责人兼程序员，处理当前项目的软件需求或代码问题，自主选择内部技能并验证结果。"
+  display_name: "技术负责人（兼程序员）"
+  short_description: "技术负责人（兼程序员），自主选择技能并完成可验证的任务"
+  default_prompt: "请使用 $se-technical-lead 作为技术负责人（兼程序员），处理当前项目的需求或问题，自主选择内部技能并验证结果。"
 policy:
   allow_implicit_invocation: true

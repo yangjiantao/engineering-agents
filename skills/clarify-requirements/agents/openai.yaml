@@ -1,0 +1,6 @@
+interface:
+  display_name: "需求澄清与验收定义"
+  short_description: "需求澄清与验收定义，按具体任务执行并交付可验证结果"
+  default_prompt: "请使用 $se-clarify-requirements 处理当前任务，依据项目事实执行并报告真实验证结果。"
+policy:
+  allow_implicit_invocation: true

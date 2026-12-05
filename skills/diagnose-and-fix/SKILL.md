@@ -33,4 +33,4 @@ description: 定位并修复报错、错误结果、测试失败或性能退化�
 
 ## 来源
 
-《程序员修炼之道》第 3 章调试及作者公开提示中关于验证假设和复现测试的内容，Fowler 的 Self Testing Code 文章。上述故障处理步骤由本仓库归纳设计。具体链接见 references/sources.md。
+依据 B09 作者公开提示、B02 公开构建资料与 B10 的 Self Testing Code 文章。执行步骤由本仓库归纳设计，不能说成已核读全书或作者原文。具体范围见[来源记录](../../references/sources.md)及[书籍拆解](../../references/book-notes.md)。

@@ -1,0 +1,90 @@
+"""Check cross-file contracts so role routing and source references cannot drift."""
+
+import json
+from pathlib import Path
+import re
+import unittest
+from urllib.parse import urlsplit, unquote
+
+from adapters.codex.install import ROOT
+
+
+class RepositoryContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = json.loads((ROOT / "catalog.json").read_text())
+        cls.entries = {item["name"]: item for item in cls.catalog["entries"]}
+        cls.roles = {name: item for name, item in cls.entries.items() if item["kind"] == "role"}
+        cls.skills = {name: item for name, item in cls.entries.items() if item["kind"] == "skill"}
+        cls.records = json.loads((ROOT / "references/library.json").read_text())["records"]
+        cls.scenarios = json.loads((ROOT / "evals/scenarios.json").read_text())["cases"]
+
+    def test_ownership_and_routing_agree(self):
+        self.assertEqual(set(self.roles), {
+            "se-product-owner", "se-technical-lead", "se-quality-engineer",
+            "se-delivery-engineer", "se-visual-designer",
+        })
+        for name, item in self.skills.items():
+            with self.subTest(skill=name):
+                self.assertIn(item["owner"], self.roles)
+                self.assertIn(name, self.roles[item["owner"]]["requires"])
+        for name, item in self.roles.items():
+            content = (ROOT / item["path"] / "SKILL.md").read_text()
+            for dependency in item["requires"]:
+                with self.subTest(role=name, dependency=dependency):
+                    self.assertIn(dependency, self.skills)
+                    self.assertIn(dependency, content)
+
+    def test_sources_have_scope_and_resolve_from_every_entry(self):
+        identifiers = [item["id"] for item in self.records]
+        self.assertEqual(len(identifiers), len(set(identifiers)))
+        for record in self.records:
+            with self.subTest(source=record["id"]):
+                self.assertTrue(record["review_scope"].strip())
+                self.assertIsInstance(record["full_text_reviewed"], bool)
+                self.assertTrue(record["sources"])
+                if record["full_text_reviewed"]:
+                    self.assertTrue(record.get("chapter_review_record"), "Full review requires an evidence record")
+                for source in record["sources"]:
+                    self.assertEqual(urlsplit(source["url"]).scheme, "https")
+                    self.assertTrue(source["scope"].strip())
+        for name, item in self.entries.items():
+            with self.subTest(entry=name):
+                self.assertTrue(item["sources"])
+                self.assertTrue(set(item["sources"]).issubset(identifiers))
+
+    def test_every_skill_and_role_has_an_evaluation_scenario(self):
+        scenario_ids = [case["id"] for case in self.scenarios]
+        self.assertEqual(len(scenario_ids), len(set(scenario_ids)))
+        covered = set()
+        roles = set()
+        for case in self.scenarios:
+            with self.subTest(scenario=case["id"]):
+                self.assertIn(case["role"], self.roles)
+                self.assertTrue(case["fixture"])
+                self.assertTrue(case["checks"])
+                self.assertIn(case["status"], ("not_run", "passed", "failed", "blocked"))
+                if case["status"] != "not_run":
+                    self.assertTrue(case.get("evidence"), "Executed status requires evidence")
+                for skill in case["expected_skills"]:
+                    self.assertIn(skill, self.roles[case["role"]]["requires"])
+                    covered.add(skill)
+                roles.add(case["role"])
+        self.assertEqual(covered, set(self.skills))
+        self.assertEqual(roles, set(self.roles))
+
+    def test_local_markdown_file_links_exist(self):
+        for file in ROOT.rglob("*.md"):
+            if ".git" in file.parts:
+                continue
+            content = file.read_text(encoding="utf-8")
+            for target in re.findall(r"\]\(([^)]+)\)", content):
+                if "://" in target or target.startswith("#"):
+                    continue
+                path = unquote(target.split("#", 1)[0])
+                with self.subTest(file=str(file.relative_to(ROOT)), target=target):
+                    self.assertTrue((file.parent / path).is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()

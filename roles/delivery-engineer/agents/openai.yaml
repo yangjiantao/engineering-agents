@@ -1,0 +1,6 @@
+interface:
+  display_name: "交付工程师"
+  short_description: "交付工程师，自主选择技能并完成可验证的任务"
+  default_prompt: "请使用 $se-delivery-engineer 作为交付工程师，处理当前项目的需求或问题，自主选择内部技能并验证结果。"
+policy:
+  allow_implicit_invocation: true

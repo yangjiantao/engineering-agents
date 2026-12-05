@@ -33,4 +33,4 @@ description: 在既有可观察行为约束下改善代码结构，用于用户�
 
 ## 来源
 
-采用 Fowler 对重构的定义、工作流程和公开重构名录。上述执行步骤为本仓库的工程转化，详细来源见 references/sources.md。
+依据 B10 的作者定义、工作流程和公开名录，结合 B03 的依赖隔离与 B05 的模式取舍主题。执行步骤为本仓库工程转化；原有行为难以验证时可使用 se-change-legacy-code。详细范围见[来源记录](../../references/sources.md)及[书籍拆解](../../references/book-notes.md)。
