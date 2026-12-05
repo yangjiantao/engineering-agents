@@ -1,6 +1,6 @@
 # 原始资料与阅读边界
 
-本仓库按作者、出版社及标准组织的一手资料整理方法。每项来源注明实际用途，原书观点、公开目录、作者补充文章与工程转化分别记录。核查日期为 2026-12-05。
+本仓库按作者、出版社、平台官方及实际工程记录整理方法。每项来源注明实际用途，书籍、标准、官方文档与工程经验分别登记；原书观点、公开目录、作者补充文章与工程转化分别记录。核查日期为 2026-12-05。
 
 机器可读记录见 [library.json](library.json)，主题拆解见 [book-notes.md](book-notes.md)。目前没有一本登记为全文已读。下面链接可支持标注的范围，不能据此声称读完对应书籍；标题或目录项也不能当作正文论证。
 
@@ -193,3 +193,56 @@ Betsy Beyer、Chris Jones、Jennifer Petoff、Niall Richard Murphy 等编著；2
 ## 后续补全规则
 
 取得可使用正文后，记录版本、章节/页码及实际核读范围，检查观点的适用前提与反例，再修改关联技能和验收场景。无法读取、只读目录、只读搜索摘要和完成全文核读必须分别标记。不得把未读章节补写成作者原话，也不得编造页码或验证结果。
+
+<a id="e01"></a>
+
+## E01 本机角色、游戏策划与交付实践迁移
+
+实际读取六个自定义技能及相关参考；合并角色、游戏策划、资产和测试经验。属于工程转化，不是书籍或平台统一规范；本机原件哈希与迁移范围见迁移记录。
+
+- [迁移范围与来源记录](https://github.com/yangjiantao/engineering-agents/blob/a8e961258d2b276c6596de4f703af74538899bec/docs/local-migration.md)：旧新映射、来源身份与保留边界；不公开私有配置及原始日志
+
+<a id="e02"></a>
+
+## E02 PandaDoku 微信启动优化与官方核验
+
+已读项目设计、两轮实现及诊断验证记录；微信API定义与引擎文档核验范围详见技能参考。包体结果、模型和真机观察分别报告。
+
+- [首轮实现与设备反馈](https://github.com/yangjiantao/pandadoku/blob/3cc816a2d47ca531e051ea180d1faa7958b6a9f5/docs/wechat-startup-implementation-20261106.md)：资源拆分、实际导出体积、模拟器和用户体验反馈的边界
+- [官方小游戏API定义](https://raw.githubusercontent.com/wechat-miniprogram/minigame-api-typings/master/types/wx/lib.wx.api.d.ts)：已读分包、计时与上报接口相关定义；不证明实际适配器性能
+
+<a id="w02"></a>
+
+## W02 微信发布官方工具与生命周期
+
+按相关章节核读；不可读入口单列，未宣称通读或执行真实账号发布。
+
+- [微信官方组织 miniprogram-ci-dist README](https://github.com/wechat-miniprogram/miniprogram-ci-dist/blob/master/README.md)：介绍、注意事项、功能、项目对象与类型（raw 返回行0–6、139–213；未将变更历史/后续全部 API 当已核实）；用途：小程序/小游戏 CI 分流、代码上传密钥、出口 IP 白名单、预览/上传权限、projectPath 与 type；不推广为送审/发布权限
+- [腾讯云微搭：应用发布到小程序](https://cloud.tencent.com/document/product/1301/55140)：正文：应用发布至小程序、扫码授权认证、全托管认证（工具返回行37–72）；用途：微信阶段区分的辅助官方依据；仅适用微搭的菜单和认证流程不泛化
+- [开发者工具 CI](https://developers.weixin.qq.com/miniprogram/dev/devtools/ci.html)：未读正文；web 工具返回 URL not accessible / Internal Error；用途：仅提供执行时官方核对入口，未据此固定当前接口参数/命令/配额
+- [开发者工具 CLI](https://developers.weixin.qq.com/miniprogram/dev/devtools/cli.html)：未读正文；web 工具返回 URL not accessible / Internal Error；用途：仅提供执行时官方核对入口，未据此固定当前接口参数/命令/配额
+- [普通小程序框架](https://developers.weixin.qq.com/miniprogram/dev/framework/)：未读正文；web 工具返回 URL not accessible / Internal Error；用途：仅提供执行时官方核对入口，未据此固定当前接口参数/命令/配额
+- [小游戏指南](https://developers.weixin.qq.com/minigame/dev/guide/)：未读正文；web 工具返回 URL not accessible / Internal Error；用途：仅提供执行时官方核对入口，未据此固定当前接口参数/命令/配额
+- [开放平台提交审核](https://developers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/miniprogram-management/code-management/submitAudit.html)：未读正文；web 工具返回 URL not accessible / Internal Error；用途：仅提供执行时官方核对入口，未据此固定当前接口参数/命令/配额
+- [开放平台审核状态](https://developers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/miniprogram-management/code-management/getAuditStatus.html)：未读正文；web 工具返回 URL not accessible / Internal Error；用途：仅提供执行时官方核对入口，未据此固定当前接口参数/命令/配额
+- [开放平台发布](https://developers.weixin.qq.com/doc/oplatform/openApi/OpenApiDoc/miniprogram-management/code-management/release.html)：未读正文；web 工具返回 URL not accessible / Internal Error；用途：仅提供执行时官方核对入口，未据此固定当前接口参数/命令/配额
+- [CI 另一路径尝试](https://developers.weixin.qq.com/miniprogram/dev/devtools/miniprogram-ci.html)：未读正文；web 工具返回 URL not accessible / Internal Error；用途：仅提供执行时官方核对入口，未据此固定当前接口参数/命令/配额
+
+<a id="w03"></a>
+
+## W03 Android 构建签名与 Google Play 发布
+
+按相关章节核读；不可读入口单列，未宣称通读或执行真实账号发布。
+
+- [Build your app from the command line](https://developer.android.com/build/building-cmdline)：release bundle/APK、Gradle/AAB 与签名部分（返回行78–157）；用途：沿用项目构建链；AAB 不使用 apksigner
+- [Version your app](https://developer.android.com/studio/publish/versioning)：Version settings 与变体覆盖（返回行132–190）；用途：版本码/版本名与渠道唯一性
+- [Sign your app](https://developer.android.com/studio/publish/app-signing)：Play App Signing、Keys and keystores、证书、既有签名、密钥配置/恢复（返回行105–268）；用途：区分上传证书与应用签名；复用既有体系
+- [apksigner](https://developer.android.com/tools/apksigner)：Verify the signature of an APK、verify options、examples（返回行61–65及160–213）；用途：APK 验证命令
+- [bundletool](https://developer.android.com/tools/bundletool)：Generate APKs、签名默认值、设备及模块说明、install-apks（返回行58–124）；用途：AAB 到 APK 集及测试差异
+- [Support 16 KB page sizes](https://developer.android.com/guide/practices/page-sizes)：Check ELF alignment、构建与预编译依赖、runtime issues（返回行86–115、237–341）；用途：含原生库时检查 ELF、打包和适用运行环境
+- [REST Resource: edits.bundles](https://developers.google.com/android-publisher/api-ref/rest/v3/edits.bundles)：资源摘要（返回行117–130）：version code、SHA1/SHA256、list/upload；用途：远端产物身份
+- [REST Resource: edits.tracks](https://developers.google.com/android-publisher/api-ref/rest/v3/edits.tracks)：页面摘要及 Status（返回行124–142、214–220）；用途：分发配置与审核状态分开
+- [Method: edits.commit](https://developers.google.com/android-publisher/api-ref/rest/v3/edits/commit)：HTTP request、query parameters、ChangesInReviewBehaviorType、error sample；搜索及 find 返回正文；用途：默认取消在审行为、ERROR_IF_IN_REVIEW、拒审后的 changesNotSentForReview
+- [Method: applications.tracks.releases.list](https://developers.google.com/android-publisher/api-ref/rest/v3/applications.tracks.releases/list)：方法、路径、响应限制与 scopes（返回行127–167）；用途：最多20条、排除 obsolete，未声明分页
+- [REST Resource: applications.tracks.releases](https://developers.google.com/android-publisher/api-ref/rest/v3/applications.tracks.releases)：ReleaseSummary、ArtifactSummary、全部 ReleaseLifecycleState（返回行125–179）；用途：独立生命周期含 APPROVED_NOT_PUBLISHED；页面更新日期2026-11-26
+- [Concurrency considerations](https://developers.google.com/android-publisher/concurrency-considerations)：正文摘要及场景（返回行38–52；搜索返回全部场景）；用途：Console/API 并发、edit 失效、commit 包含其他待送审内容

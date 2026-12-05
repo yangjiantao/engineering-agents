@@ -1,6 +1,6 @@
 # engineering-agents
 
-面向小团队的共享软件工程角色与技能。当前版本 **0.2.0**，配置 **5 个角色、17 项共享技能**。用户选择负责目标的角色，直接描述需求；角色按实际问题读取内部技能并完成实现、设计、验证或交付。
+面向小团队的共享软件工程角色与技能。当前候选版本 **0.3.0**，配置 **5 个角色、21 项共享技能**。用户选择负责目标的角色，直接描述需求；角色按实际问题读取内部技能并完成实现、设计、验证或交付。
 
 ## 角色与技能
 
@@ -12,7 +12,9 @@
 | [交付工程师](roles/delivery-engineer/SKILL.md) | 构建流水线、环境、发布、数据迁移、恢复与运行可靠性 |
 | [美术设计师（含 UI／交互）](roles/visual-designer/SKILL.md) | 用户流程、视觉体系、组件、美术资产与体验验证 |
 
-查看[角色职责](docs/roles.md)、[17 项技能分配](docs/skill-matrix.md)和[贯穿生命周期的案例](docs/lifecycle-example.md)。同一技能可被多个角色使用，定义只维护一份。
+查看[角色职责](docs/roles.md)、[21 项技能分配](docs/skill-matrix.md)和[贯穿生命周期的案例](docs/lifecycle-example.md)。同一技能可被多个角色使用，定义只维护一份。
+
+新增[游戏策划与数值](skills/design-gameplay-and-balance/SKILL.md)、[微信小游戏启动优化](skills/wechat-minigame-startup/SKILL.md)、[微信发布](skills/release-wechat/SKILL.md)和[Android 发布](skills/release-android/SKILL.md)。本机旧角色与项目技能的迁移见[维护源与迁移说明](docs/local-migration.md)。
 
 ## 书籍依据与阅读状态
 
@@ -34,7 +36,7 @@ python3 adapters/codex/install.py install
 python3 adapters/codex/install.py status
 ```
 
-安装器在 `~/.agents/skills/` 创建 22 个 `se-` 前缀的目录链接，指向本仓库，保留其他技能。遇到同名内容会停止并列出冲突，请先检查其内容和来源。安装与卸载使用目标目录中的 `.engineering-agents.lock` 串行执行，该文件会保留。
+安装器在 `~/.agents/skills/` 创建 26 个 `se-` 前缀的目录链接，指向本仓库，保留其他技能。遇到同名内容会停止并列出冲突，请先检查其内容和来源。安装与卸载使用目标目录中的 `.engineering-agents.lock` 串行执行，该文件会保留。
 
 在业务项目新开 Codex 会话，选择角色，或首次明确指定：
 
@@ -64,7 +66,7 @@ GitHub 集中保存版本，每台机器仍需同步各自的本地仓库；此�
 
 ## 固定版本、回退与卸载
 
-固定当前版可在干净工作区切换到 `v0.2.0`，再检查、安装并新开会话。**回退到条目更少的版本前，应先用当前版卸载**，避免留下新版本新增的链接。例如：
+固定已发布的 v0.2.0 可在干净工作区切换到 `v0.2.0`，再检查、安装并新开会话。候选版本在合并发布前按明确提交固定；不要假定 `v0.3.0` 标签已经存在。**回退到条目更少的版本前，应先用当前版卸载**，避免留下新版本新增的链接。例如：
 
 ```bash
 python3 adapters/codex/install.py uninstall
@@ -93,13 +95,13 @@ python3 -m unittest discover -s tests -v
 
 检查覆盖目录、安装边界、升级、角色技能引用、来源与验收场景关联、相对文件链接；CI 在 Linux、macOS 和 Python 3.10、3.12 上运行。安装器采用本仓库的单行 `name`／`description` 元数据约定，不承担完整 YAML 解析。
 
-[24 个角色行为场景](evals/scenarios.md)均处于 **未运行** 状态。静态检查和安装测试通过，只能证明这些相应检查通过，不能证明模型已经会正确选择技能或真实项目交付质量达标。
+[32 个角色行为场景](evals/scenarios.md)中，4 项新增场景已完成独立决策试用，28 项未运行，范围见[执行记录](evals/results/20261205-skill-migration.md)。试用没有执行真实应用或平台操作。静态检查和安装测试通过，只能证明这些相应检查通过，不能证明模型已经会正确选择技能或真实项目交付质量达标。
 
 ## 目录
 
 ```text
 roles/         五个用户入口、职责与协作方式
-skills/        17 项按任务组织的共享方法
+skills/        21 项按任务组织的共享方法
 adapters/      编码工具安装适配
 references/    书籍拆解、来源与实际阅读记录
 docs/          角色矩阵、交接案例、项目上下文

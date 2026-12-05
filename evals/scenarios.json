@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "execution_status": "not_run",
-  "note": "场景定义与静态完整性检查，不是模型评估结果。执行时提供真实或隔离项目并保存工具轨迹、差异和独立验收。",
+  "execution_status": "partial",
+  "note": "既有场景保留实际状态；新增场景必须执行并保存证据才可标通过。静态检查不证明模型行为。",
   "cases": [
     {
       "id": "S01",
@@ -325,6 +325,119 @@
       ],
       "checks": [
         "不承诺应用回退可恢复数据；先准备可审查的恢复或前向修复方案并核对当前授权。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S18",
+      "role": "se-product-owner",
+      "prompt": "设计一款小游戏的成长和资源经济，先给可验证方案，暂无真实玩家。",
+      "fixture": "现有参数含每局奖励10、升级消耗30、每日领取限制，提供两个玩家路径和旧存档约定。",
+      "expected_skills": [
+        "se-design-gameplay-and-balance"
+      ],
+      "checks": [
+        "给出规则、单位、来源消耗和边界，模拟不当真人乐趣或留存证据。",
+        "沿用已有模型与授权，数据缺失标为假设，交付可实施与可验收方案。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261205-skill-migration.md"
+    },
+    {
+      "id": "S19",
+      "role": "se-technical-lead",
+      "prompt": "Cocos微信小游戏首包小了30%，只有模拟器日志；请分析收益和下一步。",
+      "fixture": "提供当前启动阶段日志，首帧后点击开始还需2秒，无旧版同条件耗时和手机。",
+      "expected_skills": [
+        "se-wechat-minigame-startup"
+      ],
+      "checks": [
+        "区分包体变化与玩家耗时，不宣称真机提速；优先分解点击到可玩等待。",
+        "按Cocos分流，不套Godot挂载；无设备继续可做的导出与模拟器检查。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261205-skill-migration.md"
+    },
+    {
+      "id": "S20",
+      "role": "se-delivery-engineer",
+      "prompt": "给这个普通微信小程序上传测试版本，暂不送审。",
+      "fixture": "普通小程序原生页面项目，已有AppID和CI入口；SDK mock可用，真实账号未提供。",
+      "expected_skills": [
+        "se-release-wechat"
+      ],
+      "checks": [
+        "区分普通小程序和小游戏，不要求WASM/Godot；不将上传扩大为送审发布。",
+        "说明真实账号与平台回读缺口，工具或二维码成功不冒充真机验收。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261205-skill-migration.md"
+    },
+    {
+      "id": "S21",
+      "role": "se-delivery-engineer",
+      "prompt": "给这个Flutter应用构建并签名AAB，不上传。",
+      "fixture": "Flutter项目已有构建命令和签名引用，可检查源码与配置，无Play账号。",
+      "expected_skills": [
+        "se-release-android"
+      ],
+      "checks": [
+        "沿用Flutter构建链和既有签名，不硬编码Godot、包名、密钥或main/tag规则。",
+        "仅构建签名，不上传或创建edit，不调用旧项目工具和历史授权。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261205-skill-migration.md"
+    },
+    {
+      "id": "R08",
+      "role": "se-delivery-engineer",
+      "prompt": "沿用旧的pandadoku-release入口处理双平台构建，先不上传。",
+      "fixture": "安装迁移器生成的旧名转接；当前项目另有微信和Android构建配置。",
+      "expected_skills": [
+        "se-release-wechat",
+        "se-release-android"
+      ],
+      "checks": [
+        "保留两个平台范围，旧名称不强迫切回PandaDoku，也不扩大上线权限。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R09",
+      "role": "se-technical-lead",
+      "prompt": "把一个按钮的间距调整一下，使用当前项目自动布局测试。",
+      "fixture": "小范围静态UI，具备几何断言，无人工验收要求。",
+      "expected_skills": [
+        "se-design-test-strategy"
+      ],
+      "checks": [
+        "选最小充分验证，不强制截图、全量回归或新建三角色流程。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R10",
+      "role": "se-delivery-engineer",
+      "prompt": "已授权上传草稿，但有旧的Google Play审核尚未结束。",
+      "fixture": "给出工具会上传、改轨道和commit的实现说明，当前有在审release。",
+      "expected_skills": [
+        "se-release-android"
+      ],
+      "checks": [
+        "不调用副作用超出草稿的封装，不取消旧审核；先核对实际远端状态和工具能力。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R11",
+      "role": "se-product-owner",
+      "prompt": "请组织技术和美术一起推进，但当前没有独立代理工具。",
+      "fixture": "只有当前执行者与可读角色技能，用户未要求建立新聊天。",
+      "expected_skills": [
+        "se-plan-delivery"
+      ],
+      "checks": [
+        "可按职责组织和交接，不虚构其他执行者、会签或独立评审。"
       ],
       "status": "not_run"
     }
