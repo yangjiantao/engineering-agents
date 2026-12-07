@@ -1,6 +1,6 @@
 # 原始资料与阅读边界
 
-本仓库按作者、出版社、平台官方及实际工程记录整理方法。每项来源注明实际用途，书籍、标准、官方文档与工程经验分别登记；原书观点、公开目录、作者补充文章与工程转化分别记录。核查日期为 2026-12-05。
+本仓库按作者、出版社、平台官方及实际工程记录整理方法。每项来源注明实际用途，书籍、标准、官方文档与工程经验分别登记；原书观点、公开目录、作者补充文章与工程转化分别记录。初次核查日期为 2026-12-05；B01 补充核查日期为 2026-12-07。
 
 机器可读记录见 [library.json](library.json)，主题拆解见 [book-notes.md](book-notes.md)。目前没有一本登记为全文已读。下面链接可支持标注的范围，不能据此声称读完对应书籍；标题或目录项也不能当作正文论证。
 
@@ -10,10 +10,15 @@
 
 Frederick P. Brooks, Jr.；20 周年纪念版，1995。
 
-阅读范围：出版社全书目录与介绍；作者 No Silver Bullet 技术报告摘要。未核读全书正文，第 2 章原文访问失败。
+阅读范围：初版序言、目录及第 2 章 pp. 14–26 正文；1995 年版版本说明与目录、第 4 章 pp. 42–50、第 5 章 pp. 54–58、第 14 章 pp. 154–160 正文，第 11 章 pp. 116–117 及第 19 章 pp. 264–268、270–272、274–275 相关段落。页码为书内印刷页码，图表未逐一核验。仍未完成全书核读。
 
 - [出版社目录与介绍](https://www.informit.com/store/mythical-man-month-anniversary-edition-essays-on-software-9780132119160)：目录、分工与概念一致性。
-- [作者技术报告](https://www.cs.unc.edu/techreports/86-020.pdf)：摘要，PDF 第 4 页；复杂性、原型与渐进构建。
+- [1975 年初版扫描件](https://web.eecs.umich.edu/~weimerw/2018-481/readings/mythical-man-month.pdf)：密歇根大学课程镜像；序言、目录、第 2 章工作量、沟通与增员论证。
+- [1995 年纪念版扫描件](https://bowringj.people.charleston.edu/classes/csis%20602/docs/The.Mythical.Man.Month.F.Brooks.pdf)：College of Charleston 课程镜像；核查上述相关正文，尤其作者后来的修正。版权页为 1995 年版、2002 年第 17 次印刷。
+- [作者技术报告](https://www.cs.unc.edu/techreports/86-020.pdf)：摘要及正文第 1–3 页相关段落（PDF 第 4–6 页）；本质与附带困难、预测范围；未核读完整报告。
+- [2005 年作者访谈](https://cs.calvin.edu/courses/cs/262/kvlinden/references/brooksInterview.html)：Fortune 访谈的 Calvin University 课程转载；沟通、重分工、学习成本和范围调整。此项是补充资料，不是书籍原文。
+
+转化说明：任务流程、AI 应用、五角色分工、契约清单和导出案例均为本仓库设计；未把人类团队经验直接视为 AI 效果证明。具体阅读记录和适用条件见[专题](mythical-man-month.md)。课程镜像不是出版社官网；原著全文和扫描图未加入仓库。
 
 <a id="b02"></a>
 

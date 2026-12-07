@@ -7,9 +7,9 @@
       "title": "人月神话",
       "authors": "Frederick P. Brooks, Jr.",
       "edition": "20 周年纪念版，1995",
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-07",
       "full_text_reviewed": false,
-      "review_scope": "出版社全书目录与介绍；作者 No Silver Bullet 技术报告摘要。未核读全书正文，第 2 章原文访问失败。",
+      "review_scope": "初版序言、目录及第 2 章正文 pp. 14–26；1995 年版版本说明、目录、第 4、5、14 章相关正文、第 11 章 pp. 116–117 片段及第 19 章增量构建、信息隐藏和增员条件段落；1986 年作者报告摘要及开篇相关段落；2005 年作者访谈。未全文核读，图表未逐一核验。",
       "sources": [
         {
           "title": "出版社目录与介绍",
@@ -19,9 +19,25 @@
         {
           "title": "作者技术报告",
           "url": "https://www.cs.unc.edu/techreports/86-020.pdf",
-          "scope": "摘要，PDF 第 4 页；复杂性、原型与渐进构建"
+          "scope": "摘要及正文第 1–3 页相关段落（PDF 第 4–6 页），本质与附带困难、预测范围；未核读完整报告"
+        },
+        {
+          "title": "1975 年初版原著扫描件（密歇根大学课程镜像）",
+          "url": "https://web.eecs.umich.edu/~weimerw/2018-481/readings/mythical-man-month.pdf",
+          "scope": "序言、目录及第 2 章 pp. 14–26 正文；文字论证已核读，图表未逐一核验"
+        },
+        {
+          "title": "1995 年纪念版原著扫描件（College of Charleston 课程镜像）",
+          "url": "https://bowringj.people.charleston.edu/classes/csis%20602/docs/The.Mythical.Man.Month.F.Brooks.pdf",
+          "scope": "版权及版本说明、目录；第 2 章开头与结尾；第 4 章 pp. 42–50、第 5 章 pp. 54–58、第 14 章 pp. 154–160 正文；第 11 章 pp. 116–117 及第 19 章 pp. 264–268、270–272、274–275 相关段落；页码为书内印刷页码"
+        },
+        {
+          "title": "Brooks 2005 年 Fortune 访谈（Calvin University 课程转载）",
+          "url": "https://cs.calvin.edu/courses/cs/262/kvlinden/references/brooksInterview.html",
+          "scope": "访谈正文；增员时的沟通、重分工及学习成本；范围调整与分期交付。补充资料，不是书籍原文"
         }
-      ]
+      ],
+      "chapter_review_record": "references/mythical-man-month.md"
     },
     {
       "id": "B02",
