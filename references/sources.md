@@ -1,6 +1,6 @@
 # 原始资料与阅读边界
 
-本仓库按作者、出版社、平台官方及实际工程记录整理方法。每项来源注明实际用途，书籍、标准、官方文档与工程经验分别登记；原书观点、公开目录、作者补充文章与工程转化分别记录。核查日期为 2026-12-05。
+本仓库按作者、出版社、平台官方及实际工程记录整理方法。每项来源注明实际用途，书籍、标准、官方文档与工程经验分别登记；原书观点、公开目录、作者补充文章与工程转化分别记录。初次核查日期为 2026-12-05；B02 补充核查日期为 2026-12-07。
 
 机器可读记录见 [library.json](library.json)，主题拆解见 [book-notes.md](book-notes.md)。目前没有一本登记为全文已读。下面链接可支持标注的范围，不能据此声称读完对应书籍；标题或目录项也不能当作正文论证。
 
@@ -21,11 +21,16 @@ Frederick P. Brooks, Jr.；20 周年纪念版，1995。
 
 Steve McConnell；第 2 版，2004。
 
-阅读范围：出版社介绍、试读 PDF 目录、公开第 5 章设计片段。其他章节正文未逐章核读。
+阅读范围：出版社介绍、试读 PDF 目录、公开第 5.2 节设计片段；2026-12-07 补充正式版 §8.3、22.2、23.2 的 O'Reilly 公开预览开篇。只核读公开片段，未完成全书或这些章节逐章核读。
 
 - [出版社介绍](https://www.microsoftpressstore.com/store/code-complete-a-practical-handbook-of-software-construction-9780735619678)：构建、复杂度、防御式编程与反馈。
 - [官方试读 PDF](https://ptgmedia.pearsoncmg.com/images/9780735619678/samplepages/9780735619678a.pdf)：已查阅目录；未声称通读全部 113 页试读。
 - [第 5.2 节公开试读](https://www.microsoftpressstore.com/articles/article.aspx?p=2222451&seqNum=2)：设计复杂度、设计性质与层次。
+- [§8.3 错误处理公开预览](https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch08s03.html)：预期错误及按情境选择处理方式的开篇，未核读完整论证。
+- [§22.2 开发者测试公开预览](https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch22s02.html)：测试对应需求、设计关注点及尽早规划的开篇。
+- [§23.2 定位缺陷公开预览](https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch23s02.html)：理解缺陷与依据线索推理的开篇，不引用工时比例。
+
+本次吸收用户明确确认的三项原则：控制复杂度，先复现和理解原因并检查失败是否被伪装为成功，以独立预期、边界和失败路径挑战实现假设。具体执行步骤和验收场景为本仓库工程转化，不是原书逐字要求。
 
 <a id="b03"></a>
 

@@ -29,9 +29,9 @@
       "title": "代码大全",
       "authors": "Steve McConnell",
       "edition": "第 2 版，2004",
-      "reviewed_on": "2026-12-05",
+      "reviewed_on": "2026-12-07",
       "full_text_reviewed": false,
-      "review_scope": "出版社介绍、试读 PDF 目录、公开第 5 章设计片段。其他章节正文未逐章核读。",
+      "review_scope": "出版社介绍、试读 PDF 目录及公开第 5.2 节设计片段；补充正式版 §8.3、22.2、23.2 的 O’Reilly 公开预览开篇，分别涉及错误处理、需求与设计驱动的测试、理解和定位缺陷。仅核读公开片段，未完成全书或对应章节逐章核读。",
       "sources": [
         {
           "title": "出版社介绍",
@@ -47,6 +47,21 @@
           "title": "第 5.2 节公开试读",
           "url": "https://www.microsoftpressstore.com/articles/article.aspx?p=2222451&seqNum=2",
           "scope": "设计复杂度、设计性质与层次"
+        },
+        {
+          "title": "正式版 §8.3 错误处理公开预览",
+          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch08s03.html",
+          "scope": "公开开篇：预期错误与处理方式选择；未核读完整选项及适用条件"
+        },
+        {
+          "title": "正式版 §22.2 开发者测试公开预览",
+          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch22s02.html",
+          "scope": "公开开篇：测试对应需求与设计关注点并尽早规划；独立预期和反例检查是本仓库的工程转化"
+        },
+        {
+          "title": "正式版 §23.2 定位缺陷公开预览",
+          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch23s02.html",
+          "scope": "公开开篇：理解缺陷与依据线索推理；未核读完整步骤，不引用工时比例"
         }
       ]
     },
