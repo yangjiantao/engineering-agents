@@ -7,9 +7,9 @@
       "title": "人月神话",
       "authors": "Frederick P. Brooks, Jr.",
       "edition": "20 周年纪念版，1995",
-      "reviewed_on": "2026-12-07",
+      "reviewed_on": "2026-12-05",
       "full_text_reviewed": false,
-      "review_scope": "初版序言、目录及第 2 章正文 pp. 14–26；1995 年版版本说明、目录、第 4、5、14 章相关正文、第 11 章 pp. 116–117 片段及第 19 章增量构建、信息隐藏和增员条件段落；1986 年作者报告摘要及开篇相关段落；2005 年作者访谈。未全文核读，图表未逐一核验。",
+      "review_scope": "出版社全书目录与介绍；作者 No Silver Bullet 技术报告摘要。未核读全书正文，第 2 章原文访问失败。",
       "sources": [
         {
           "title": "出版社目录与介绍",
@@ -19,25 +19,9 @@
         {
           "title": "作者技术报告",
           "url": "https://www.cs.unc.edu/techreports/86-020.pdf",
-          "scope": "摘要及正文第 1–3 页相关段落（PDF 第 4–6 页），本质与附带困难、预测范围；未核读完整报告"
-        },
-        {
-          "title": "1975 年初版原著扫描件（密歇根大学课程镜像）",
-          "url": "https://web.eecs.umich.edu/~weimerw/2018-481/readings/mythical-man-month.pdf",
-          "scope": "序言、目录及第 2 章 pp. 14–26 正文；文字论证已核读，图表未逐一核验"
-        },
-        {
-          "title": "1995 年纪念版原著扫描件（College of Charleston 课程镜像）",
-          "url": "https://bowringj.people.charleston.edu/classes/csis%20602/docs/The.Mythical.Man.Month.F.Brooks.pdf",
-          "scope": "版权及版本说明、目录；第 2 章开头与结尾；第 4 章 pp. 42–50、第 5 章 pp. 54–58、第 14 章 pp. 154–160 正文；第 11 章 pp. 116–117 及第 19 章 pp. 264–268、270–272、274–275 相关段落；页码为书内印刷页码"
-        },
-        {
-          "title": "Brooks 2005 年 Fortune 访谈（Calvin University 课程转载）",
-          "url": "https://cs.calvin.edu/courses/cs/262/kvlinden/references/brooksInterview.html",
-          "scope": "访谈正文；增员时的沟通、重分工及学习成本；范围调整与分期交付。补充资料，不是书籍原文"
+          "scope": "摘要，PDF 第 4 页；复杂性、原型与渐进构建"
         }
-      ],
-      "chapter_review_record": "references/mythical-man-month.md"
+      ]
     },
     {
       "id": "B02",
@@ -45,9 +29,9 @@
       "title": "代码大全",
       "authors": "Steve McConnell",
       "edition": "第 2 版，2004",
-      "reviewed_on": "2026-12-07",
+      "reviewed_on": "2026-12-05",
       "full_text_reviewed": false,
-      "review_scope": "出版社正式试读的版权页、目录与第 5 章复杂度、信息隐藏、设计充分程度及章末要点选段；O’Reilly 正式版第 7、8、10、11、19、20、22、23、25、32 章指定公开预览。仅核读公开片段，未读订阅内完整章节或全书；出版前评审稿未作为正式版依据。",
+      "review_scope": "出版社介绍、试读 PDF 目录、公开第 5 章设计片段。其他章节正文未逐章核读。",
       "sources": [
         {
           "title": "出版社介绍",
@@ -57,85 +41,14 @@
         {
           "title": "官方试读 PDF",
           "url": "https://ptgmedia.pearsoncmg.com/images/9780735619678/samplepages/9780735619678a.pdf",
-          "scope": "2004 年第 2 版、2015 年第 24 次印刷；版权页、目录；第 5 章 §5.2、5.3、5.4 选段及章末要点，书内 pp. 77–81、92–96、115–118、122–123 的相关段落。未核读全部 113 页或完整第 5 章"
+          "scope": "已查阅目录；未声称通读全部 113 页试读"
         },
         {
           "title": "第 5.2 节公开试读",
           "url": "https://www.microsoftpressstore.com/articles/article.aspx?p=2222451&seqNum=2",
           "scope": "设计复杂度、设计性质与层次"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：第 7 章公开要点",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch07s08.html",
-          "scope": "函数划分改善理解、可靠性和可修改性，职责内聚与名称；仅公开显示部分"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：§7.4 函数长度",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch07s04.html",
-          "scope": "开篇关于长度讨论的公开片段；未获得该节完整论证，不据此制定作者数值上限"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：§8.2 断言",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch08s02.html",
-          "scope": "断言用途的开篇定义与例子；未核读完整断言指南"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：§8.3 错误处理",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch08s03.html",
-          "scope": "内部错误与预期错误、按情境选择处理方式的公开开篇；未核读全部选项及适用条件"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：§8.8 防御式编程的边界",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch08s08.html",
-          "scope": "公开正文中的重复校验成本、复杂度和自身缺陷风险"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：§10.4 作用域",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch10s04.html",
-          "scope": "公开开篇对作用域、可见范围及语言差异的定义；未核读完整生命周期建议"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：第 11 章命名",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch11.html",
-          "scope": "目录及开篇预览；未核读完整命名建议"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：§19.4 深层嵌套",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch19s04.html",
-          "scope": "公开开篇对理解负担与复杂度的论述；未核读全部变换方法，不把历史层数建议设为硬阈值"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：§20.3 质量方法的相对效果",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch20s03.html",
-          "scope": "公开开篇关于不同方法发现不同缺陷；未复核全部历史统计，不引用精确比例"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：第 22 章开发者测试",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch22.html",
-          "scope": "目录和开篇预览；不作为完整测试策略章节已读的证据"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：§22.2 开发者测试方法",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch22s02.html",
-          "scope": "公开开篇关于需求、设计关注点及尽早规划测试"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：§23.2 定位缺陷",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch23s02.html",
-          "scope": "公开开篇关于理解缺陷与依据线索推理；未核读完整步骤，不引用工时比例"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：§25.4 测量",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch25s04.html",
-          "scope": "公开开篇关于热点定位、优化前后测量和环境变化的影响"
-        },
-        {
-          "title": "O’Reilly 正式版公开预览：§32.4 有效注释",
-          "url": "https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch32s04.html",
-          "scope": "公开反例展示错误注释误导读者；未核读全部注释指南"
         }
-      ],
-      "chapter_review_record": "references/code-complete-2.md"
+      ]
     },
     {
       "id": "B03",
