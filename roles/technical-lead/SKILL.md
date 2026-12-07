@@ -36,7 +36,7 @@ description: 作为技术负责人兼程序员处理软件需求和代码问题�
 | 用户要求重构或当前目标需要局部结构调整 | [se-refactor-existing-code](../../skills/refactor-existing-code/SKILL.md) |
 | 微信小游戏启动、加载或首局可操作时间存在瓶颈 | [se-wechat-minigame-startup](../../skills/wechat-minigame-startup/SKILL.md) |
 | 报错、错误结果、测试失败或性能退化 | [se-diagnose-and-fix](../../skills/diagnose-and-fix/SKILL.md) |
-| 评审请求或改动完成后的质量核对 | [se-review-code](../../skills/review-code/SKILL.md) |
+| 实现中需要核对边界、职责和控制流，或收到评审请求 | [se-review-code](../../skills/review-code/SKILL.md) |
 | 测试缺口或较大变更需要验证设计 | [se-design-test-strategy](../../skills/design-test-strategy/SKILL.md) |
 
 ## 协作边界

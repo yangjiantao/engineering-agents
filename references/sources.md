@@ -1,6 +1,6 @@
 # 原始资料与阅读边界
 
-本仓库按作者、出版社、平台官方及实际工程记录整理方法。每项来源注明实际用途，书籍、标准、官方文档与工程经验分别登记；原书观点、公开目录、作者补充文章与工程转化分别记录。初次核查日期为 2026-12-05；B01 补充核查日期为 2026-12-07。
+本仓库按作者、出版社、平台官方及实际工程记录整理方法。每项来源注明实际用途，书籍、标准、官方文档与工程经验分别登记；原书观点、公开目录、作者补充文章与工程转化分别记录。初次核查日期为 2026-12-05；B01、B02 补充核查日期为 2026-12-07。
 
 机器可读记录见 [library.json](library.json)，主题拆解见 [book-notes.md](book-notes.md)。目前没有一本登记为全文已读。下面链接可支持标注的范围，不能据此声称读完对应书籍；标题或目录项也不能当作正文论证。
 
@@ -26,11 +26,17 @@ Frederick P. Brooks, Jr.；20 周年纪念版，1995。
 
 Steve McConnell；第 2 版，2004。
 
-阅读范围：出版社介绍、试读 PDF 目录、公开第 5 章设计片段。其他章节正文未逐章核读。
+阅读范围：出版社正式试读版权页、目录、第 5 章 §5.2–5.4 的指定选段和章末要点；O'Reilly 正式版第 7、8、10、11、19、20、22、23、25、32 章指定公开预览。未访问订阅内完整正文，未完成全书或这些章节的逐章核读。
 
 - [出版社介绍](https://www.microsoftpressstore.com/store/code-complete-a-practical-handbook-of-software-construction-9780735619678)：构建、复杂度、防御式编程与反馈。
-- [官方试读 PDF](https://ptgmedia.pearsoncmg.com/images/9780735619678/samplepages/9780735619678a.pdf)：已查阅目录；未声称通读全部 113 页试读。
+- [官方试读 PDF](https://ptgmedia.pearsoncmg.com/images/9780735619678/samplepages/9780735619678a.pdf)：2004 年版、2015 年第 24 次印刷；目录与第 5 章复杂度、信息隐藏、设计充分程度及章末要点选段。未通读全部 113 页，具体位置见专题。
 - [第 5.2 节公开试读](https://www.microsoftpressstore.com/articles/article.aspx?p=2222451&seqNum=2)：设计复杂度、设计性质与层次。
+- [第 7 章公开要点](https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch07s08.html)：函数划分的理由和职责内聚；只核读公开展示部分。
+- [§8.3 错误处理](https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch08s03.html)与[§8.8 防御的代价](https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch08s08.html)：预期错误的处理选择，过度防御的复杂度。
+- [§20.3 质量方法](https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch20s03.html)与[§22.2 开发者测试](https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch22s02.html)：方法发现不同缺陷，测试对应需求及设计关注点；未复核全部历史统计。
+- [§23.2 定位缺陷](https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch23s02.html)、[§25.4 测量](https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch25s04.html)及[§32.4 注释](https://www.oreilly.com/library/view/code-complete-2nd/0735619670/ch32s04.html)：公开开篇的定位、前后测量和错误注释反例。
+
+其余已访问预览的逐项链接和实际范围见 [library.json](library.json) 的 B02；完整框架、缺口及案例见[专题](code-complete-2.md)。技能清单、AI 工作方式、五角色分工及金额案例为工程转化，不能说成作者原文。已识别的大学镜像为出版前评审稿，未用于替代正式版依据。
 
 <a id="b03"></a>
 

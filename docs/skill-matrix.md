@@ -13,7 +13,7 @@
 | [数据与一致性设计](../skills/design-data-consistency/SKILL.md) | 技术负责人（兼程序员） | — | [B08](../references/sources.md#b08)、[B06](../references/sources.md#b06) |
 | [代码评审与构建质量](../skills/review-code/SKILL.md) | 技术负责人（兼程序员） | — | [B02](../references/sources.md#b02)、[B05](../references/sources.md#b05)、[B09](../references/sources.md#b09) |
 | [旧系统安全改动](../skills/change-legacy-code/SKILL.md) | 技术负责人（兼程序员） | — | [B03](../references/sources.md#b03)、[B10](../references/sources.md#b10)、[B04](../references/sources.md#b04) |
-| [风险驱动的测试策略](../skills/design-test-strategy/SKILL.md) | 质量工程师 | 技术负责人（兼程序员） | [B11](../references/sources.md#b11)、[B06](../references/sources.md#b06)、[B03](../references/sources.md#b03)、[B07](../references/sources.md#b07)、[E01](../references/sources.md#e01) |
+| [风险驱动的测试策略](../skills/design-test-strategy/SKILL.md) | 质量工程师 | 技术负责人（兼程序员） | [B11](../references/sources.md#b11)、[B06](../references/sources.md#b06)、[B03](../references/sources.md#b03)、[B07](../references/sources.md#b07)、[E01](../references/sources.md#e01)、[B02](../references/sources.md#b02) |
 | [探索测试与风险发现](../skills/exploratory-testing/SKILL.md) | 质量工程师 | — | [B12](../references/sources.md#b12)、[B11](../references/sources.md#b11) |
 | [构建与交付流水线](../skills/build-delivery-pipeline/SKILL.md) | 交付工程师 | — | [B06](../references/sources.md#b06)、[B11](../references/sources.md#b11)、[E01](../references/sources.md#e01) |
 | [发布、迁移与恢复](../skills/release-and-recover/SKILL.md) | 交付工程师 | — | [B06](../references/sources.md#b06)、[B08](../references/sources.md#b08)、[B15](../references/sources.md#b15)、[E01](../references/sources.md#e01) |
@@ -29,6 +29,8 @@
 ## 选择与维护
 
 2026-12-07 的[《人月神话》专题](../references/mythical-man-month.md)加强了“工作拆解与交付计划”和“架构与设计取舍”：增加有条件的资源调整、里程碑证据、概念一致性、复杂度约束，以及原型与产品切片的区分。角色与技能数量保持不变；质量和设计角色通过既有验证及设计方法参与。
+
+同日的[《代码大全》第 2 版专题](../references/code-complete-2.md)加强“代码评审与构建质量”“故障定位与修复”和“风险驱动的测试策略”：在实现过程中按风险检查契约、职责、状态、错误语义及独立预期，性能改进依赖测量。详细检查按需加载，仍保留 5 个角色和 21 项技能。
 
 - 同一种方法只维护一份；角色按观察读取技能，catalog 不是确定性调度引擎。
 - 五个角色不等于五个并行 Agent；只有实际独立执行才报告独立评审。
