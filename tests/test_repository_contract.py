@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import re
+import tempfile
 import unittest
 from urllib.parse import urlsplit, unquote
 
@@ -84,6 +85,27 @@ class RepositoryContractTests(unittest.TestCase):
                 path = unquote(target.split("#", 1)[0])
                 with self.subTest(file=str(file.relative_to(ROOT)), target=target):
                     self.assertTrue((file.parent / path).is_file())
+
+    def test_installed_entries_resolve_runtime_and_references(self):
+        from adapters.codex import install as installer
+
+        _, entries = installer.load_catalog()
+        runtime = (ROOT / "references/runtime.md").resolve()
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "client skills"
+            installer.install(entries, target)
+            for entry in entries:
+                installed = target / entry.name
+                content = (installed / "SKILL.md").read_text(encoding="utf-8")
+                destinations = [
+                    (installed / unquote(link.split("#", 1)[0])).resolve()
+                    for link in re.findall(r"\]\(([^)]+)\)", content)
+                    if "://" not in link and not link.startswith("#")
+                ]
+                with self.subTest(entry=entry.name):
+                    self.assertIn(runtime, destinations)
+                    for destination in destinations:
+                        self.assertTrue(destination.is_file(), str(destination))
 
 
 if __name__ == "__main__":

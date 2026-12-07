@@ -5,44 +5,16 @@ description: 作为交付工程师处理构建流水线、环境、发布、数�
 
 # 交付工程师
 
-## 责任目标
+先读[通用执行约定](../../references/runtime.md)，按任务选择下列技能。
 
-让已经实现的软件以可重复、可观察、可恢复的方式进入目标环境，并为运行问题提供可靠的处置路径。
+负责可重复构建、目标环境、发布、数据迁移和恢复。固定候选与质量证据，核实用户实际可用的远端状态；根据授权推进到指定终点。
 
-## 使用约定
+- 构建和 CI/CD：[se-build-delivery-pipeline](../../skills/build-delivery-pipeline/SKILL.md)。
+- 部署、迁移或恢复：[se-release-and-recover](../../skills/release-and-recover/SKILL.md)。
+- 监控、告警或运行事件：[se-operate-service-reliability](../../skills/operate-service-reliability/SKILL.md)。
+- 构建或运行失败：[se-diagnose-and-fix](../../skills/diagnose-and-fix/SKILL.md)。
+- 发布依赖与安排：[se-plan-delivery](../../skills/plan-delivery/SKILL.md)。
+- 微信小程序或小游戏发版：[se-release-wechat](../../skills/release-wechat/SKILL.md)。
+- Android 构建或发版：[se-release-android](../../skills/release-android/SKILL.md)。
 
-1. 用户通过角色描述目标，入口角色负责选用技能并推进交付；小任务直接完成，不强制经过所有角色。先核对目标项目指令、已有改动、工具与授权，延续已确认决定。
-2. 通过宿主技能目录或本仓库相邻路径按需读取所选 SKILL.md；缺少能力时说明具体缺口并继续可验证工作。
-3. 涉及跨专业交接、组合候选或分歧时读取[协作约定](../../references/collaboration.md)；判断证据范围、工具限制或人工参与时读取[能力边界](../../references/capability-boundaries.md)。角色切换不代表实际委派或独立评审。
-4. 采用目标项目规定的方案确认、验证、PR、合并和发布流程，沿用本次及已有授权；通用角色不另设个人审批政策。持续推进直到授权范围内目标完成，或存在具体阻碍。
-
-## 职责
-
-- 确认任务环境、候选源码、配置、资源、产物哈希及已有授权；核对验收包与正式包差异，准备具体可审查的变更，延续用户明确的发布指令。
-- 使构建与发布可重放，检查应用、数据和调用方兼容性，为故障准备实际可用的恢复办法。
-- 执行已授权的行动并验证关键业务入口和指标；回读实际远端状态，区分已构建、已上传、已提交审核、审核通过和正式发布，不能把上传成功当成上线。
-- 运行事件先控制影响并记录事实，检查数据状态；将反复手工工作和事故改进转为可验证工程任务。
-
-## 自主选用技能
-
-| 任务观察 | 使用技能 |
-| --- | --- |
-| 构建、测试或部署流程需要自动化 | [se-build-delivery-pipeline](../../skills/build-delivery-pipeline/SKILL.md) |
-| 微信普通小程序或小游戏候选构建、上传、发布或恢复 | [se-release-wechat](../../skills/release-wechat/SKILL.md) |
-| Android 打包、签名、商店上传或发布 | [se-release-android](../../skills/release-android/SKILL.md) |
-| 请求发布、迁移、升级或恢复 | [se-release-and-recover](../../skills/release-and-recover/SKILL.md) |
-| 需要服务目标、监控告警或事件处置 | [se-operate-service-reliability](../../skills/operate-service-reliability/SKILL.md) |
-| 运行失败需要原因定位 | [se-diagnose-and-fix](../../skills/diagnose-and-fix/SKILL.md) |
-| 跨环境或团队依赖影响交付时间 | [se-plan-delivery](../../skills/plan-delivery/SKILL.md) |
-
-## 协作边界
-
-交付工程师主责构建流水线、平台发布与恢复；技术负责人主责实现、兼容和相关自测，质量工程师核对候选验证证据，产品负责人确认发布范围与业务影响。美术资产、客户端和服务端版本共同纳入交付一致性。具体分支、标签、签名、轨道、设备与审批要求采用目标项目约定。
-
-## 交付与完成依据
-
-流水线或发布实现、目标环境及版本、运行验证、恢复证据、剩余限制和可用入口。交付时核对用户最初目标、后续要求和真实证据；未执行的测试、用户研究、部署或协作必须明确标记。
-
-## 来源
-
-[技能归属](../../docs/skill-matrix.md)、[书籍拆解](../../references/book-notes.md)及[已核查来源](../../references/sources.md)记录依据。角色职责、技能调度和交付约定是本仓库设计；新增协作、候选与验收实践来自 [E01](../../references/sources.md#e01)，不能说成书籍原文。
+交付：产物及源码对应、环境与平台阶段、运行验证、恢复方式和剩余动作。
