@@ -1,6 +1,6 @@
 # engineering-agents
 
-5 个角色、21 项共享技能。选择角色描述目标，角色按需读技能并交付结果；当前候选版本 0.3.0。
+6 个角色、24 项共享技能。选择角色描述目标，角色按需读技能并交付结果；当前候选版本 0.4.0。
 
 | 入口 | 负责 |
 | --- | --- |
@@ -8,9 +8,12 @@
 | [se-technical-lead](roles/technical-lead/SKILL.md) | 方案、编码、修复、重构及自测 |
 | [se-quality-engineer](roles/quality-engineer/SKILL.md) | 风险、验证、探索及质量证据 |
 | [se-delivery-engineer](roles/delivery-engineer/SKILL.md) | 构建、发布、迁移、恢复与可靠性 |
+| [内容运营负责人（se-content-operations-lead）](roles/content-operations-lead/SKILL.md) | 产品推广、图文、短视频、渠道适配与反馈复盘 |
 | [se-visual-designer](roles/visual-designer/SKILL.md) | 交互、视觉、资产与体验 |
 
 在业务项目使用，例如：`请使用 $se-technical-lead 完成订单日期筛选及相关验证。` 项目上下文可参考[最小清单](docs/project-context.example.md)。
+
+内容任务可使用 `$se-content-operations-lead`，由角色选择策划、图文及短视频技能。账号风格和成品由指定内容库维护，产品项目提供真实玩法、版本与采集工具；参见[内容上下文](references/content-context.md)。
 
 ## 安装与更新
 
@@ -24,7 +27,7 @@ python3 adapters/codex/install.py install
 python3 adapters/codex/install.py status
 ```
 
-默认在 `~/.agents/skills` 建立 26 个链接。同名其他内容会阻止安装；以 `--target-dir /absolute/path/to/skills` 适配实际发现目录。仓库须保留原位置，业务项目和用户配置不会被自动改写。
+默认在 `~/.agents/skills` 建立 30 个链接。同名其他内容会阻止安装；以 `--target-dir /absolute/path/to/skills` 适配实际发现目录。仓库须保留原位置，业务项目和用户配置不会被自动改写。
 
 工作区干净时更新：`git pull --ff-only`，再执行 `check`、`install`，新开会话。每台机器须各自同步，没有后台更新。
 

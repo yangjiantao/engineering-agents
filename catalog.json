@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "entries": [
     {
       "name": "se-technical-lead",
@@ -399,6 +399,53 @@
         "E01",
         "W03"
       ]
+    },
+    {
+      "name": "se-content-operations-lead",
+      "display_name": "内容运营负责人",
+      "kind": "role",
+      "path": "roles/content-operations-lead",
+      "requires": [
+        "se-plan-content",
+        "se-write-and-edit-content",
+        "se-produce-short-video"
+      ],
+      "sources": [
+        "E03"
+      ]
+    },
+    {
+      "name": "se-plan-content",
+      "display_name": "内容策划与运营复盘",
+      "kind": "skill",
+      "path": "skills/plan-content",
+      "requires": [],
+      "sources": [
+        "E03"
+      ],
+      "owner": "se-content-operations-lead"
+    },
+    {
+      "name": "se-write-and-edit-content",
+      "display_name": "图文写作与编辑",
+      "kind": "skill",
+      "path": "skills/write-and-edit-content",
+      "requires": [],
+      "sources": [
+        "E03"
+      ],
+      "owner": "se-content-operations-lead"
+    },
+    {
+      "name": "se-produce-short-video",
+      "display_name": "短视频策划与制作",
+      "kind": "skill",
+      "path": "skills/produce-short-video",
+      "requires": [],
+      "sources": [
+        "E03"
+      ],
+      "owner": "se-content-operations-lead"
     }
   ]
 }

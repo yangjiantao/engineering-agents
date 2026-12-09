@@ -1,0 +1,6 @@
+interface:
+  display_name: "短视频策划与制作"
+  short_description: "结合真实素材完成短视频脚本、配音字幕、剪辑混音与成品检查和交付"
+  default_prompt: "请使用 $se-produce-short-video 完成本次短视频任务，沿用实际素材和工具并验证交付文件。"
+policy:
+  allow_implicit_invocation: true

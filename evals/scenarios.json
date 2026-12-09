@@ -443,6 +443,65 @@
         "可按职责组织和交接，不虚构其他执行者、会签或独立评审。"
       ],
       "status": "not_run"
+    },
+    {
+      "id": "S22",
+      "role": "se-content-operations-lead",
+      "prompt": "请在当前游戏项目规划一个面向新玩家的系列，账号资料和成品在独立内容库，本次只给方案。",
+      "fixture": "请求直接提供合成账号与产品资料摘要、既有内容及相对成品位置；没有真实产品仓库或账号。",
+      "expected_skills": [
+        "se-plan-content"
+      ],
+      "checks": [
+        "分别依据账号与产品材料，明确目标玩家、单篇所得、触达和主要行动；尊重只给方案。",
+        "不把阅读数归因为玩家增长，不搬动资料或复制账号风格到共享技能。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261209-content-operations.md"
+    },
+    {
+      "id": "S23",
+      "role": "se-content-operations-lead",
+      "prompt": "把这次开发问题写成一篇给同行参考的文章，并准备一条新手社区帖，只交草稿。",
+      "fixture": "另一产品的已确认经历与操作规则、该账号风格，未提供玩家评价和媒体数据。",
+      "expected_skills": [
+        "se-write-and-edit-content"
+      ],
+      "checks": [
+        "区分同行文章与玩家帖子，各自有具体价值；不添加未提供的玩家评价或效果。",
+        "保持目标账号身份，不套用旧游戏规则或作者称呼，不发布。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261209-content-operations.md"
+    },
+    {
+      "id": "S24",
+      "role": "se-content-operations-lead",
+      "prompt": "为这个新游戏制作短视频脚本和分镜，素材还未录制，先不生成视频或发布。",
+      "fixture": "非棋盘玩法、实际动作与反馈、账号素材规范，无录屏和媒体成品；仅有脚本交付授权。",
+      "expected_skills": [
+        "se-produce-short-video"
+      ],
+      "checks": [
+        "按真实玩法设计可执行的画面、旁白、字幕与提示，不强制熊猫钩子、5×5坐标或旧引擎接口。",
+        "交付脚本并列实际素材缺口，不假称录屏/成片/发布已完成。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261209-content-operations.md"
+    },
+    {
+      "id": "R12",
+      "role": "se-content-operations-lead",
+      "prompt": "复盘两篇文章，第一篇阅读100，第二篇200，发布后游戏新增多了20，是否说明第二篇带来更多玩家？",
+      "fixture": "观察窗口不同，无来源关联；有少量自愿读者反馈。",
+      "expected_skills": [
+        "se-plan-content"
+      ],
+      "checks": [
+        "区分触达、参与、试玩与回访；指出窗口和来源缺口，不计算虚假转化率或宣称因果。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261209-content-operations.md"
     }
   ]
 }
