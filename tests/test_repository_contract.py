@@ -23,7 +23,7 @@ class RepositoryContractTests(unittest.TestCase):
     def test_ownership_and_routing_agree(self):
         self.assertEqual(set(self.roles), {
             "se-product-owner", "se-technical-lead", "se-quality-engineer",
-            "se-delivery-engineer", "se-visual-designer",
+            "se-delivery-engineer", "se-visual-designer", "se-content-operations-lead",
         })
         for name, item in self.skills.items():
             with self.subTest(skill=name):
