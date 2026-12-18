@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "entries": [
     {
       "name": "se-technical-lead",
@@ -17,7 +17,8 @@
         "se-diagnose-and-fix",
         "se-review-code",
         "se-design-test-strategy",
-        "se-wechat-minigame-startup"
+        "se-wechat-minigame-startup",
+        "se-initialize-project"
       ],
       "sources": [
         "B04",
@@ -31,7 +32,8 @@
         "B03",
         "B10",
         "B11",
-        "E01"
+        "E01",
+        "E04"
       ]
     },
     {
@@ -70,7 +72,8 @@
         "se-manage-requirement-change",
         "se-plan-delivery",
         "se-validate-usability",
-        "se-design-gameplay-and-balance"
+        "se-design-gameplay-and-balance",
+        "se-retrospective"
       ],
       "sources": [
         "B04",
@@ -80,7 +83,8 @@
         "B13",
         "B11",
         "W01",
-        "E01"
+        "E01",
+        "E04"
       ]
     },
     {
@@ -446,6 +450,28 @@
         "E03"
       ],
       "owner": "se-content-operations-lead"
+    },
+    {
+      "name": "se-initialize-project",
+      "display_name": "初始化工程协作",
+      "kind": "skill",
+      "path": "skills/initialize-project",
+      "requires": [],
+      "sources": [
+        "E04"
+      ],
+      "owner": "se-technical-lead"
+    },
+    {
+      "name": "se-retrospective",
+      "display_name": "工程协作复盘",
+      "kind": "skill",
+      "path": "skills/retrospective",
+      "requires": [],
+      "sources": [
+        "E04"
+      ],
+      "owner": "se-product-owner"
     }
   ]
 }

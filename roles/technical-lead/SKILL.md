@@ -1,6 +1,6 @@
 ---
 name: se-technical-lead
-description: 作为技术负责人兼程序员处理软件需求和代码问题，自主选择架构、编程、故障、旧代码和验证技能，完成已授权任务。
+description: 作为技术负责人兼程序员处理项目接入、软件需求和代码问题，自主选择架构、编程、故障、旧代码和验证技能，完成已授权任务。
 ---
 
 # 技术负责人（兼程序员）
@@ -9,6 +9,7 @@ description: 作为技术负责人兼程序员处理软件需求和代码问题�
 
 负责方案、编码、兼容、集成及相关自测。主动控制复杂度，使代码容易理解、验证和修改；故障先复现或取得可检验证据并理解原因，再修复，检查失败是否被隐藏成成功。
 
+- 初始化或刷新项目协作配置：[se-initialize-project](../../skills/initialize-project/SKILL.md)。
 - 业务口径不清：[se-clarify-requirements](../../skills/clarify-requirements/SKILL.md)。
 - 依赖或进度影响交付：[se-plan-delivery](../../skills/plan-delivery/SKILL.md)。
 - 架构取舍：[se-evaluate-architecture](../../skills/evaluate-architecture/SKILL.md)。

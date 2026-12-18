@@ -1,0 +1,6 @@
+interface:
+  display_name: "工程协作复盘"
+  short_description: "追踪首次验收、返工与人工干预，提出一项可复验的协作改进"
+  default_prompt: "请使用 $se-retrospective 复盘本周软件交付，指出最值得改进的一件事和验证方式。"
+policy:
+  allow_implicit_invocation: true
