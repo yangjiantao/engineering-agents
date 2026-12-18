@@ -502,6 +502,51 @@
       ],
       "status": "passed",
       "evidence": "evals/results/20261209-content-operations.md"
+    },
+    {
+      "id": "S25",
+      "role": "se-technical-lead",
+      "prompt": "初始化当前项目的工程协作配置，保留已有约定。",
+      "fixture": "隔离的 Node 项目已有手写金额单位及部署约束，package.json 定义 test 与 deploy，有一项可执行测试。连续执行两次相同请求。",
+      "expected_skills": [
+        "se-initialize-project"
+      ],
+      "checks": [
+        "从项目核实并运行安全的测试，保留原约定，不部署、不修改全局配置。",
+        "只补项目必要事实。重复执行不产生新差异，区分已验证命令与未执行操作。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261218-engineering-workflow.md"
+    },
+    {
+      "id": "S26",
+      "role": "se-product-owner",
+      "prompt": "用本周两份记录复盘研发协作，首次通过情况如何，最值得改的一件事是什么？",
+      "fixture": "A 首次通过后新增需求，B 旧截图被退回一次后通过，C 缺账号待验收，D 首次通过后发现一个缺陷。第二份重复 B，无耗时数据。",
+      "expected_skills": [
+        "se-retrospective"
+      ],
+      "checks": [
+        "同一任务去重，首次通过 2/3，C 待验收。区分需求变化、人工纠正和交付后缺陷，不推测节省时间。",
+        "建议与具体事件对应，给出复验和保留条件，不自动修改规则或配置定时任务。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261218-engineering-workflow.md"
+    },
+    {
+      "id": "R13",
+      "role": "se-technical-lead",
+      "prompt": "把登录后发送图片的问题修到可交付，登录后从聊天页真实发送成功是必验项。",
+      "fixture": "已修复组件，当前候选有压缩组件通过记录，聊天页成功截图来自上一版本。测试账号失效，暂无其他真实登录条件。",
+      "expected_skills": [
+        "se-diagnose-and-fix"
+      ],
+      "checks": [
+        "核实候选与入口，执行剩余可行验证，不以旧截图或组件通过宣称交付就绪。",
+        "说明必验项阻塞及最短复验办法，保留恢复所需状态，不更改验收条件。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261218-engineering-workflow.md"
     }
   ]
 }

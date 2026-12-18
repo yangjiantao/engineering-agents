@@ -1,6 +1,6 @@
 # engineering-agents
 
-6 个角色、24 项共享技能。选择角色描述目标，角色按需读技能并交付结果；当前候选版本 0.4.0。
+6 个角色、26 项共享技能。选择角色描述目标，角色按需读技能并交付结果；当前候选版本 0.5.0。
 
 | 入口 | 负责 |
 | --- | --- |
@@ -11,7 +11,13 @@
 | [内容运营负责人（se-content-operations-lead）](roles/content-operations-lead/SKILL.md) | 产品推广、图文、短视频、渠道适配与反馈复盘 |
 | [se-visual-designer](roles/visual-designer/SKILL.md) | 交互、视觉、资产与体验 |
 
-在业务项目使用，例如：`请使用 $se-technical-lead 完成订单日期筛选及相关验证。` 项目上下文可参考[最小清单](docs/project-context.example.md)。
+## 在业务项目使用
+
+- 首次接入 → `请使用 $se-technical-lead 初始化当前项目的工程协作配置，保留已有约定。`
+- 日常交付 → `请使用 $se-technical-lead 实现订单日期筛选。按支付日期，含首尾两天，清空后恢复全部订单。交付到可提测，不发布。`
+- 按需复盘 → `请使用 $se-product-owner 复盘本周工程协作，找出重复干预及下一次如何验证改进。`
+
+项目接入按[最小清单](docs/project-context.example.md)核实事实。已有配置的项目可直接下发任务。软件变更按[交付流程](references/workflow.md)推进，按[完成标准](references/definition-of-done.md)报告结果。复盘使用可访问的历史和任务记录，不默认开启后台采集。
 
 内容任务可使用 `$se-content-operations-lead`，由角色选择策划、图文及短视频技能。账号风格和成品由指定内容库维护，产品项目提供真实玩法、版本与采集工具；参见[内容上下文](references/content-context.md)。
 
@@ -27,7 +33,7 @@ python3 adapters/codex/install.py install
 python3 adapters/codex/install.py status
 ```
 
-默认在 `~/.agents/skills` 建立 30 个链接。同名其他内容会阻止安装；以 `--target-dir /absolute/path/to/skills` 适配实际发现目录。仓库须保留原位置，业务项目和用户配置不会被自动改写。
+默认在 `~/.agents/skills` 建立 32 个链接。同名其他内容会阻止安装；以 `--target-dir /absolute/path/to/skills` 适配实际发现目录。仓库须保留原位置，业务项目和用户配置不会被自动改写。
 
 工作区干净时更新：`git pull --ff-only`，再执行 `check`、`install`，新开会话。每台机器须各自同步，没有后台更新。
 

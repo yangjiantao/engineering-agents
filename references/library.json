@@ -622,6 +622,33 @@
           "scope": "按需加载、目录与符号链接；只支持技能组织方式，不作为营销效果依据。"
         }
       ]
+    },
+    {
+      "id": "E04",
+      "type": "engineering-experience",
+      "title": "工程协作接入、交付与复盘",
+      "authors": "本仓库维护者",
+      "edition": "2026-12-18 工程转化",
+      "reviewed_on": "2026-12-18",
+      "full_text_reviewed": false,
+      "review_scope": "核对现有项目清单、通用执行约定，结合脱敏后的协作案例和下列公开资料片段，提炼工作流程。验收口径与复盘指标为本仓库设计。",
+      "sources": [
+        {
+          "title": "原有项目上下文清单",
+          "url": "https://github.com/yangjiantao/engineering-agents/blob/796637409e040b6b0dc31eedda0f002be7704993/docs/project-context.example.md",
+          "scope": "项目规则、验证入口、权限与环境边界。"
+        },
+        {
+          "title": "OpenAI · Harness engineering",
+          "url": "https://openai.com/index/harness-engineering/",
+          "scope": "环境反馈、验证、修复和人工决策的分工。未将案例效果外推至其他项目。"
+        },
+        {
+          "title": "OpenAI · Build an Agent Improvement Loop with Traces, Evals, and Codex",
+          "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop",
+          "scope": "从实际轨迹和反馈构造评估，再验证工作流变更的思路。"
+        }
+      ]
     }
   ]
 }
