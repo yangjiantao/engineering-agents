@@ -1,29 +1,70 @@
 # engineering-agents
 
-6 个角色、26 项共享技能。选择角色描述目标，角色按需读技能并交付结果；当前候选版本 0.5.0。
+一套跨项目复用的 AI 软件工程协作框架。**你定义需求、验收标准和授权边界，AI 负责把任务推进到可验证的交付结果。**
 
-| 入口 | 负责 |
+## 项目目标
+
+- **减少重复交代。** 首次接入时从项目中核实构建、测试和业务入口，保留已有约定。换项目时复用工作方法，业务规则和权限由目标项目提供。
+- **减少逐步催办。** AI 按风险选择必要的实现、检查、修复和复验步骤。遇到影响结果的业务分歧、权限限制或无法自行解除的阻塞时，再请你决定。
+- **让交付可核查。** 每项必验条件都要能追溯到当前候选版本的实际结果。复盘时用返工、人工纠正和交付后缺陷判断协作是否改善。
+
+## 当前版本 · 0.5.0 候选
+
+[能力目录](catalog.json)包含 **6 个角色、26 项共享技能**。本版新增[项目初始化](skills/initialize-project/SKILL.md)和[工程协作复盘](skills/retrospective/SKILL.md)，统一了[交付流程](references/workflow.md)与[完成标准](references/definition-of-done.md)。版本号来自仓库目录，尚未发布 `v0.5.0` 标签。
+
+| 关注点 | 当前状态 |
 | --- | --- |
-| [se-product-owner](roles/product-owner/SKILL.md) | 目标、规则、范围、玩法与验收 |
-| [se-technical-lead](roles/technical-lead/SKILL.md) | 方案、编码、修复、重构及自测 |
-| [se-quality-engineer](roles/quality-engineer/SKILL.md) | 风险、验证、探索及质量证据 |
-| [se-delivery-engineer](roles/delivery-engineer/SKILL.md) | 构建、发布、迁移、恢复与可靠性 |
-| [内容运营负责人（se-content-operations-lead）](roles/content-operations-lead/SKILL.md) | 产品推广、图文、短视频、渠道适配与反馈复盘 |
+| 交付边界 | 默认推进到交付就绪。开发完成、交付就绪、上线验证完成分别判断。合并、部署和外发遵循已有授权。 |
+| 验证范围 | [本版 3 个隔离场景](evals/results/20261218-engineering-workflow.md)通过，覆盖重复初始化、复盘去重、旧版证据不能证明新版通过。尚未验证真实项目全流程和长期提效。 |
+| 评估进度 | [场景登记](evals/scenarios.json)共 39 项，含本版在内累计 11 项有通过记录，28 项未运行。历史结果仅适用于记录中的版本和范围。 |
+| 运行环境 | 目前提供 Codex 适配。安装器支持 Linux、macOS 和 WSL。自动化检查覆盖 Ubuntu、macOS 上的 Python 3.10 和 3.12。Windows 原生安装尚未支持。 |
+
+## 在业务项目中使用
+
+[安装](#安装与更新)后，在目标项目的 Codex 会话中描述目标即可。选择一个主责角色，由它按需调用技能。已有可靠配置的项目可直接下发任务。
+
+### 1. 首次接入
+
+> 请使用 `$se-technical-lead` 初始化当前项目的工程协作配置，保留已有约定。
+
+AI 按[项目清单](docs/project-context.example.md)核实实际命令，运行一项安全检查。在允许写入时只补齐项目指令中的缺项，并说明哪些操作尚未验证。
+
+### 2. 下发需求并验收
+
+> 请使用 `$se-technical-lead` 实现订单日期筛选。按支付日期筛选，包含首尾两天，清空后恢复全部订单。保留原有排序。交付到可提测，不发布。
+
+交付时优先看结论、候选版本、各项验收证据及剩余风险。例如，若约定必须在真实订单页验证，但测试账号不可用，AI 应标明该项阻塞，说明已通过的单测和继续验证所需的条件。
+
+### 3. 按需复盘
+
+> 请使用 `$se-product-owner` 复盘本周的工程协作，区分需求变化和返工，选出最值得改进的一件事，并说明下次如何验证。
+
+复盘只使用可访问且获准的记录。跨会话按任务去重，缺失数据标明未知。默认不启用后台采集，不自动改写共享规则。
+
+## 角色入口
+
+| 入口 | 适用任务 |
+| --- | --- |
+| [se-product-owner](roles/product-owner/SKILL.md) | 业务目标、规则、范围、验收与工程复盘 |
+| [se-technical-lead](roles/technical-lead/SKILL.md) | 项目接入、方案、编码、修复、重构与自测 |
+| [se-quality-engineer](roles/quality-engineer/SKILL.md) | 风险分析、测试设计、探索验证与验收证据 |
+| [se-delivery-engineer](roles/delivery-engineer/SKILL.md) | 构建、发布、迁移、监控与恢复 |
 | [se-visual-designer](roles/visual-designer/SKILL.md) | 交互、视觉、资产与体验 |
+| [se-content-operations-lead](roles/content-operations-lead/SKILL.md) | 内容策划、图文、短视频与传播效果复盘，参见[内容上下文](references/content-context.md) |
 
-## 在业务项目使用
+角色用于分工，不会自动启动多个 Agent。需要独立评审时，只有实际参与的独立评审者才能提供对应证据。
 
-- 首次接入 → `请使用 $se-technical-lead 初始化当前项目的工程协作配置，保留已有约定。`
-- 日常交付 → `请使用 $se-technical-lead 实现订单日期筛选。按支付日期，含首尾两天，清空后恢复全部订单。交付到可提测，不发布。`
-- 按需复盘 → `请使用 $se-product-owner 复盘本周工程协作，找出重复干预及下一次如何验证改进。`
+## 后续计划
 
-项目接入按[最小清单](docs/project-context.example.md)核实事实。已有配置的项目可直接下发任务。软件变更按[交付流程](references/workflow.md)推进，按[完成标准](references/definition-of-done.md)报告结果。复盘使用可访问的历史和任务记录，不默认开启后台采集。
+按以下顺序推进，具体范围根据试用结果调整。
 
-内容任务可使用 `$se-content-operations-lead`，由角色选择策划、图文及短视频技能。账号风格和成品由指定内容库维护，产品项目提供真实玩法、版本与采集工具；参见[内容上下文](references/content-context.md)。
+1. **打通 Windows 原生安装。** 在临时目录验证首次安装、重复安装、同名冲突保护和卸载，再确认宿主能发现角色并读取共享规则。
+2. **试跑真实研发任务。** 选择一个 Android 需求，从项目接入到交付验收，核对测试包、真实入口和版本证据。记录哪些步骤仍需人工推动。
+3. **用复盘结果改进框架。** 优先补跑与试点风险相关的未运行场景。将重复纠正变成可复验的样例，对比同类任务的首次验收、人工介入和交付后缺陷，决定保留或撤回调整。
 
 ## 安装与更新
 
-Codex 适配支持 Python 3.10+、Linux/macOS 或 WSL；[宿主](https://learn.chatgpt.com/docs/build-skills)需能发现技能目录链接。
+需要 Python 3.10+，并确保 [Codex 宿主](https://learn.chatgpt.com/docs/build-skills)能发现技能目录的符号链接。在 Linux、macOS 或 WSL 中执行以下命令。
 
 ```sh
 git clone https://github.com/yangjiantao/engineering-agents.git
@@ -33,17 +74,18 @@ python3 adapters/codex/install.py install
 python3 adapters/codex/install.py status
 ```
 
-默认在 `~/.agents/skills` 建立 32 个链接。同名其他内容会阻止安装；以 `--target-dir /absolute/path/to/skills` 适配实际发现目录。仓库须保留原位置，业务项目和用户配置不会被自动改写。
+默认在 `~/.agents/skills` 建立 32 个链接。遇到其他来源的同名内容会停止安装。自定义目录时，对 `install`、`status` 和 `uninstall` 使用相同的 `--target-dir /absolute/path/to/skills`。安装过程不改写业务项目或用户指令。保留仓库原位置，安装后新开会话。
 
-工作区干净时更新：`git pull --ff-only`，再执行 `check`、`install`，新开会话。每台机器须各自同步，没有后台更新。
+- **更新**时，在干净的工作区执行 `git pull --ff-only`，再运行 `check`、`install` 和 `status`，新开会话。每台机器分别更新。
+- **卸载**时，运行 `python3 adapters/codex/install.py uninstall` 移除本仓库拥有的链接。移动仓库或回退到条目更少的版本前，先在原位置卸载。已发布标签可选 `v0.2.0`。旧入口见[迁移与回退](docs/local-migration.md)。
 
-用 `uninstall` 移除本仓库拥有的链接。移动仓库或回退到条目更少的版本前先在原位置卸载，再切版本重装；已发布标签可选 `v0.2.0`，不要假定候选标签存在。涉及旧入口时先读[迁移与回退](docs/local-migration.md)。
+## 维护与验证
 
-## 维护入口
+[通用执行约定](references/runtime.md)维护公共规则，[来源登记](references/library.json)记录材料及核读范围。修改通过工作分支和 PR 提交。拆书内容默认在对话交付。
 
-- [runtime.md](references/runtime.md)：角色及独立技能均显式读取的执行约定。
-- [catalog.json](catalog.json)：入口路径、技能依赖、主责与来源标识。
-- [library.json](references/library.json)：按标识核查来源与实际阅读范围，任务执行不全量加载。
-- [评估执行](evals/scenarios.md)：场景与证据，历史状态不证明当前版本已复评。
+```sh
+python3 adapters/codex/install.py check
+python3 -m unittest discover -s tests -v
+```
 
-检查：`python3 adapters/codex/install.py check`；`python3 -m unittest discover -s tests -v`。仓库修改通过分支与 PR；拆书内容默认在对话交付。
+以上检查覆盖目录、依赖、安装、迁移及跨文件约定。角色在具体任务中的表现另按[行为评估流程](evals/scenarios.md)验证。版本历史见[变更记录](CHANGELOG.md)。
