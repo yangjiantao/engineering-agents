@@ -29,11 +29,17 @@ class Entry:
     requires: tuple[str, ...]
 
 
-def load_catalog(root: Path = ROOT) -> tuple[str, list[Entry]]:
+def load_catalog(root: Path = ROOT, *, extension: bool = False) -> tuple[str, list[Entry]]:
     root = root.resolve()
     data = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
     if not isinstance(data, dict) or data.get("format_version") != 1:
         raise ConfigurationError("catalog.json 的 format_version 必须为 1")
+    if extension:
+        identifier = data.get("extension")
+        if not isinstance(identifier, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", identifier):
+            raise ConfigurationError("扩展清单需要独立的 extension 标识")
+    elif "extension" in data:
+        raise ConfigurationError("核心目录不能登记扩展包")
     version = data.get("version")
     if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ConfigurationError("version 必须采用 x.y.z 格式")
@@ -106,6 +112,21 @@ def load_catalog(root: Path = ROOT) -> tuple[str, list[Entry]]:
 
     for entry in entries:
         visit(entry.name)
+    return version, entries
+
+
+def load_extension(directory: Path) -> tuple[str, list[Entry]]:
+    directory = directory.expanduser().resolve()
+    if directory.is_relative_to(ROOT) or ROOT.is_relative_to(directory):
+        raise ConfigurationError("扩展必须位于核心仓库之外的独立目录")
+    version, entries = load_catalog(directory, extension=True)
+    reserved = {entry.name for entry in load_catalog()[1]}
+    for entry in entries:
+        if entry.name in reserved:
+            raise ConfigurationError(f"扩展与核心入口重名：{entry.name}")
+        for relative in ("SKILL.md", "agents/openai.yaml"):
+            if not (entry.source / relative).resolve(strict=True).is_relative_to(directory):
+                raise ConfigurationError(f"入口文件超出扩展目录：{entry.name}")
     return version, entries
 
 
@@ -246,13 +267,20 @@ def configure_cli_output() -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("check", help="检查目录、元数据与技能依赖")
+    package = argparse.ArgumentParser(add_help=False)
+    package.add_argument("--extension", type=Path, help="仅操作指定目录的独立扩展包")
+    commands.add_parser("check", parents=[package], help="检查目录、元数据与技能依赖")
     for command in ("install", "status", "uninstall"):
-        subparser = commands.add_parser(command)
+        subparser = commands.add_parser(command, parents=[package])
         subparser.add_argument("--target-dir", type=Path, default=Path.home() / ".agents" / "skills")
     args = parser.parse_args(argv)
     try:
-        version, entries = load_catalog()
+        version, entries = load_extension(args.extension) if args.extension else load_catalog()
+        if args.extension and args.command != "check":
+            target = args.target_dir.expanduser().resolve()
+            source = args.extension.expanduser().resolve()
+            if target.is_relative_to(source) or source.is_relative_to(target):
+                raise ConfigurationError("扩展目录和安装目录必须互相独立")
         if args.command == "check":
             print(f"目录检查通过：v{version}，{len(entries)} 个条目")
             return 0

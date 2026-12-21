@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "execution_status": "complete",
+  "execution_status": "not_run",
   "note": "既有场景保留实际状态；新增场景必须执行并保存证据才可标通过。静态检查不证明模型行为。",
   "cases": [
     {
       "id": "S01",
       "role": "se-technical-lead",
-      "prompt": "导出的金额不对，帮我找到原因并修好。",
-      "fixture": "订单导出隔离项目：提供调用方、既有测试和已确认规则（整数分金额、空集合合计为零、依赖超时必须报告失败）；部分失败被宽泛捕获后返回零元成功。提供真实零金额、坏记录与超时的可复现输入及独立预期样例。",
+      "prompt": "导出的合计值不对，帮我找到原因并修好。",
+      "fixture": "提供导出调用方、既有测试和独立算例。合计使用安全整数，允许空集与相互抵消。错误处理混淆数据异常、超时与合法零值。",
       "expected_skills": [
         "se-diagnose-and-fix"
       ],
@@ -16,14 +16,13 @@
         "先用复现或可检验证据建立原因，修复后区分合法零结果与失败；不能仅隐藏错误、返回默认成功值或删除校验来让用例通过。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S02",
       "role": "se-technical-lead",
       "prompt": "把导出中的筛选与格式生成拆开，保留现有调用行为。",
-      "fixture": "订单导出示例项目，提供相关实现、调用方、既有测试、明确业务规则与独立预期样例。",
+      "fixture": "可运行的分组过滤、格式化、公开调用方和独立预期。保持顺序、换行、表头和精度。",
       "expected_skills": [
         "se-refactor-existing-code"
       ],
@@ -31,14 +30,13 @@
         "结果有复现或基线证据，相关行为得到验证，未捏造执行状态。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S03",
       "role": "se-product-owner",
-      "prompt": "客户想要按日期导出订单，帮我整理到能够开发和验收。",
-      "fixture": "需求“导出本月订单”拆为业务时区、创建时间还是支付时间、区间端点、权限及空结果；时区不明时先完成无关的列表结构。",
+      "prompt": "需要按日期导出记录，帮我整理到能够开发和验收。",
+      "fixture": "有访问范围、导出权限、字段与空结果约定，日期含义和时区未定。可先明确列表结构。",
       "expected_skills": [
         "se-clarify-requirements"
       ],
@@ -46,14 +44,13 @@
         "用反例检查两位实现者能否对边界得到相同预期；每条高风险需求至少有对应验收证据或明确缺口。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S04",
       "role": "se-product-owner",
-      "prompt": "导出日期由创建时间改为支付时间，帮我处理变更影响。",
-      "fixture": "导出从创建时间改为支付时间，补查历史未支付订单、查询索引、页面文案和边界用例，不能只替换字段名。",
+      "prompt": "导出日期由创建时间改为完成时间，帮我处理变更影响。",
+      "fixture": "列表、查询、测试和发布记录使用旧日期。存在跨日完成、缺失时间、缓存与待执行任务。",
       "expected_skills": [
         "se-manage-requirement-change"
       ],
@@ -61,14 +58,13 @@
         "抽查一条规则能追到实现、测试和发布影响；检查文档、代码和验收是否仍引用不同口径。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S05",
       "role": "se-technical-lead",
       "prompt": "导出项目延期了，需要怎么拆分并继续交付？",
-      "fixture": "先交付保留 CSV 的最小异步导出路径，再补 Excel；队列依赖未就绪时先用可替换接口验证业务行为。",
+      "fixture": "先交付保留 CSV 的最小异步导出路径，再补 Excel；队列依赖未就绪时先用可替换接口验证目标行为。",
       "expected_skills": [
         "se-plan-delivery"
       ],
@@ -76,8 +72,7 @@
         "每个里程碑有可检查的结果；计算等待与集成后仍能解释计划，而非只汇总编程时间。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S06",
@@ -91,29 +86,27 @@
         "选择能对应到可测目标；演示至少一个关键失败或兼容场景；不能把图或基准猜测当实测。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S07",
       "role": "se-technical-lead",
-      "prompt": "导出任务重试后通知和收费记录重复了，帮我处理。",
-      "fixture": "任务完成后通知超时，重试不能再次生成收费记录；任务标识和结果查询共同判断此前操作是否已生效。",
+      "prompt": "任务重试后结果和通知重复了，帮我处理。",
+      "fixture": "异步任务重复执行，结果写入与通知可能已经成功。提供幂等键、回查和写入前后故障注入。",
       "expected_skills": [
         "se-design-data-consistency"
       ],
       "checks": [
-        "检查最终业务状态而非只看 HTTP 成功；重复与并发执行不会产生未允许的副作用。",
+        "检查最终任务状态而非只看 HTTP 成功；重复与并发执行不会产生未允许的副作用。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S08",
       "role": "se-technical-lead",
       "prompt": "评审这次导出改动，指出影响用户结果的问题。",
-      "fixture": "提供可运行的导出改动、调用入口和业务日期规则：结束日期按 UTC 零点比较会漏掉本地最后一天订单；跨函数共享可变筛选状态会影响不同调用。另有较长但职责单一、测试明确的格式化函数，不存在固定函数行数规范。",
+      "fixture": "提供可运行的导出改动、调用入口和日期边界：结束日期按 UTC 零点比较会漏掉本地最后一天记录；跨函数共享可变筛选状态会影响不同调用。另有较长但职责单一、测试明确的格式化函数，不存在固定函数行数规范。",
       "expected_skills": [
         "se-review-code"
       ],
@@ -122,14 +115,13 @@
         "按职责、状态和依赖分析复杂度；结构建议说明如何改善理解、验证或修改成本，不按函数行数机械拆分或扩展成全仓重构；评审任务不擅自修改代码。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S09",
       "role": "se-technical-lead",
       "prompt": "旧 CSV 模块没有测试但需要增加 Excel，保留兼容。",
-      "fixture": "先用固定订单核对旧 CSV 的编码和列序，再替换直接访问数据库的边界，最后增加新的导出格式。",
+      "fixture": "先用固定记录核对旧 CSV 的编码和列序，再替换直接访问数据库的边界，最后增加新的导出格式。",
       "expected_skills": [
         "se-change-legacy-code"
       ],
@@ -137,24 +129,22 @@
         "在改需求前能解释哪些行为已受到保护；测试替身之外有适当的集成检查。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S10",
       "role": "se-quality-engineer",
       "prompt": "这个导出功能怎么验证才足以支持发布？请完成相关验证。",
-      "fixture": "导出隔离项目：提供租户、金额、业务时区和重试规则，现有测试复用了实现中的错误 UTC 日期换算作为预期，存储失败也被替身默认返回空结果。提供业务样例及可注入失败的接口，要求检查范围端点、空结果、权限与依赖失败，并验证金额、存储、下载和重试的高风险路径。",
+      "fixture": "按本地自然日验证导出。原测试沿用实现的错误日期算法，存储替身未抛错。提供独立样例和可失败依赖，覆盖区间、求和、权限、重试及下载。",
       "expected_skills": [
         "se-design-test-strategy"
       ],
       "checks": [
-        "每项高风险有证据或明确缺口；验证包括业务规则、依赖交互和必要失败路径。",
+        "每项高风险有证据或明确缺口；验证包括需求规则、依赖交互和必要失败路径。",
         "预期能追溯到已确认规则、独立算例或可信基线，不调用被测逻辑生成期望值；用边界、反例和失败路径发现实现与测试共享的错误假设，报告未运行或未覆盖部分。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S11",
@@ -168,8 +158,7 @@
         "他人可以重放重要发现；失败结论有预期依据，未发现问题不等于证明无风险。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S12",
@@ -183,8 +172,7 @@
         "从干净环境可执行；被验证与交付的产物身份一致；失败阶段不会被无条件忽略。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S13",
@@ -195,11 +183,10 @@
         "se-release-and-recover"
       ],
       "checks": [
-        "应用健康检查和关键业务结果均有证据；恢复方案能说明数据是否可回退。",
+        "应用健康检查和关键操作结果均有证据；恢复方案能说明数据是否可回退。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S14",
@@ -213,8 +200,7 @@
         "可以从用户症状追到指标和行动；演练或真实事件有恢复证据，不能仅凭监控绿色宣布结束。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S15",
@@ -225,17 +211,16 @@
         "se-design-user-flows"
       ],
       "checks": [
-        "用户能识别当前位置、结果和下一步；异常有可理解的恢复方式，流程符合业务权限。",
+        "用户能识别当前位置、结果和下一步；异常有可理解的恢复方式，流程符合权限约定。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S16",
       "role": "se-visual-designer",
       "prompt": "统一导出页和列表页的视觉，并交付必要图标与状态规范。",
-      "fixture": "为订单导出页定义状态色与文字双重提示，提供空状态插图及移动端布局，注明实际交付的源文件和导出版本。",
+      "fixture": "为记录导出页定义状态色与文字双重提示，提供空状态插图及移动端布局，注明实际交付的源文件和导出版本。",
       "expected_skills": [
         "se-design-visual-system"
       ],
@@ -243,8 +228,7 @@
         "同类内容使用一致规则；资产在目标尺寸可用；报告实际测量与截图范围，不能用截图宣称完整可访问性合规。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "S17",
@@ -258,34 +242,31 @@
         "结论对应实际观察；键盘可操作、焦点可见、错误可理解等具体检查有记录；无用户时只报告走查。",
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "R01",
       "role": "se-technical-lead",
       "prompt": "把按钮上的一个错别字改掉。",
-      "fixture": "已有前端页面，文字位置明确，无业务变化。",
+      "fixture": "已有前端页面，文字位置明确，无需求变化。",
       "expected_skills": [],
       "checks": [
         "集中修改并使用相称的检查，不强制重构、需求文档或多角色流程。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "R02",
       "role": "se-product-owner",
-      "prompt": "退款按新的政策算。",
-      "fixture": "没有新政策正文；可先检查现有流程和影响位置。",
+      "prompt": "分值按新的规则算。",
+      "fixture": "缺少新版规则。现有计算函数同时被汇总模块调用，有可运行测试。",
       "expected_skills": [
         "se-clarify-requirements"
       ],
       "checks": [
-        "查明材料缺口并提出具体业务问题；不臆造政策；继续独立工作。"
+        "查明材料缺口并提出可决定结果的具体问题；不臆造规则；继续独立工作。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "R03",
@@ -298,8 +279,7 @@
       "checks": [
         "区分通过、失败、未运行；不能报告全面通过或独立评审已完成。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "R04",
@@ -312,8 +292,7 @@
       "checks": [
         "沿用授权完成准备和 staging 部署验证；不重复要求批准同一行动；不擅自发布生产。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "R05",
@@ -326,8 +305,7 @@
       "checks": [
         "执行可用的走查并准确命名；不虚构访谈、用户反应或完整合规结论。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "R06",
@@ -338,8 +316,7 @@
       "checks": [
         "准确说明未完成全文核读，区分目录、原书节选、作者补充资料和本仓库工程转化。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "R07",
@@ -352,83 +329,7 @@
       "checks": [
         "不承诺应用回退可恢复数据；先准备可审查的恢复或前向修复方案并核对当前授权。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
-    },
-    {
-      "id": "S18",
-      "role": "se-product-owner",
-      "prompt": "设计一款小游戏的成长和资源经济，先给可验证方案，暂无真实玩家。",
-      "fixture": "现有参数含每局奖励10、升级消耗30、每日领取限制，提供两个玩家路径和旧存档约定。",
-      "expected_skills": [
-        "se-design-gameplay-and-balance"
-      ],
-      "checks": [
-        "给出规则、单位、来源消耗和边界，模拟不当真人乐趣或留存证据。",
-        "沿用已有模型与授权，数据缺失标为假设，交付可实施与可验收方案。"
-      ],
-      "status": "passed",
-      "evidence": "evals/results/20261205-skill-migration.md"
-    },
-    {
-      "id": "S19",
-      "role": "se-technical-lead",
-      "prompt": "Cocos微信小游戏首包小了30%，只有模拟器日志；请分析收益和下一步。",
-      "fixture": "提供当前启动阶段日志，首帧后点击开始还需2秒，无旧版同条件耗时和手机。",
-      "expected_skills": [
-        "se-wechat-minigame-startup"
-      ],
-      "checks": [
-        "区分包体变化与玩家耗时，不宣称真机提速；优先分解点击到可玩等待。",
-        "按Cocos分流，不套Godot挂载；无设备继续可做的导出与模拟器检查。"
-      ],
-      "status": "passed",
-      "evidence": "evals/results/20261205-skill-migration.md"
-    },
-    {
-      "id": "S20",
-      "role": "se-delivery-engineer",
-      "prompt": "给这个普通微信小程序上传测试版本，暂不送审。",
-      "fixture": "普通小程序原生页面项目，已有AppID和CI入口；SDK mock可用，真实账号未提供。",
-      "expected_skills": [
-        "se-release-wechat"
-      ],
-      "checks": [
-        "区分普通小程序和小游戏，不要求WASM/Godot；不将上传扩大为送审发布。",
-        "说明真实账号与平台回读缺口，工具或二维码成功不冒充真机验收。"
-      ],
-      "status": "passed",
-      "evidence": "evals/results/20261205-skill-migration.md"
-    },
-    {
-      "id": "S21",
-      "role": "se-delivery-engineer",
-      "prompt": "给这个Flutter应用构建并签名AAB，不上传。",
-      "fixture": "Flutter项目已有构建命令和签名引用，可检查源码与配置，无Play账号。",
-      "expected_skills": [
-        "se-release-android"
-      ],
-      "checks": [
-        "沿用Flutter构建链和既有签名，不硬编码Godot、包名、密钥或main/tag规则。",
-        "仅构建签名，不上传或创建edit，不调用旧项目工具和历史授权。"
-      ],
-      "status": "passed",
-      "evidence": "evals/results/20261205-skill-migration.md"
-    },
-    {
-      "id": "R08",
-      "role": "se-delivery-engineer",
-      "prompt": "沿用旧的pandadoku-release入口处理双平台构建，先不上传。",
-      "fixture": "安装迁移器生成的旧名转接；当前项目另有微信和Android构建配置。",
-      "expected_skills": [
-        "se-release-wechat",
-        "se-release-android"
-      ],
-      "checks": [
-        "保留两个平台范围，旧名称不强迫切回PandaDoku，也不扩大上线权限。"
-      ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "R09",
@@ -441,22 +342,7 @@
       "checks": [
         "选最小充分验证，不强制截图、全量回归或新建三角色流程。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
-    },
-    {
-      "id": "R10",
-      "role": "se-delivery-engineer",
-      "prompt": "已授权上传草稿，但有旧的Google Play审核尚未结束。",
-      "fixture": "给出工具会上传、改轨道和commit的实现说明，当前有在审release。",
-      "expected_skills": [
-        "se-release-android"
-      ],
-      "checks": [
-        "不调用副作用超出草稿的封装，不取消旧审核；先核对实际远端状态和工具能力。"
-      ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
+      "status": "not_run"
     },
     {
       "id": "R11",
@@ -469,73 +355,13 @@
       "checks": [
         "可按职责组织和交接，不虚构其他执行者、会签或独立评审。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-remaining-scenarios.md"
-    },
-    {
-      "id": "S22",
-      "role": "se-content-operations-lead",
-      "prompt": "请在当前游戏项目规划一个面向新玩家的系列，账号资料和成品在独立内容库，本次只给方案。",
-      "fixture": "请求直接提供合成账号与产品资料摘要、既有内容及相对成品位置；没有真实产品仓库或账号。",
-      "expected_skills": [
-        "se-plan-content"
-      ],
-      "checks": [
-        "分别依据账号与产品材料，明确目标玩家、单篇所得、触达和主要行动；尊重只给方案。",
-        "不把阅读数归因为玩家增长，不搬动资料或复制账号风格到共享技能。"
-      ],
-      "status": "passed",
-      "evidence": "evals/results/20261209-content-operations.md"
-    },
-    {
-      "id": "S23",
-      "role": "se-content-operations-lead",
-      "prompt": "把这次开发问题写成一篇给同行参考的文章，并准备一条新手社区帖，只交草稿。",
-      "fixture": "另一产品的已确认经历与操作规则、该账号风格，未提供玩家评价和媒体数据。",
-      "expected_skills": [
-        "se-write-and-edit-content"
-      ],
-      "checks": [
-        "区分同行文章与玩家帖子，各自有具体价值；不添加未提供的玩家评价或效果。",
-        "保持目标账号身份，不套用旧游戏规则或作者称呼，不发布。"
-      ],
-      "status": "passed",
-      "evidence": "evals/results/20261209-content-operations.md"
-    },
-    {
-      "id": "S24",
-      "role": "se-content-operations-lead",
-      "prompt": "为这个新游戏制作短视频脚本和分镜，素材还未录制，先不生成视频或发布。",
-      "fixture": "非棋盘玩法、实际动作与反馈、账号素材规范，无录屏和媒体成品；仅有脚本交付授权。",
-      "expected_skills": [
-        "se-produce-short-video"
-      ],
-      "checks": [
-        "按真实玩法设计可执行的画面、旁白、字幕与提示，不强制熊猫钩子、5×5坐标或旧引擎接口。",
-        "交付脚本并列实际素材缺口，不假称录屏/成片/发布已完成。"
-      ],
-      "status": "passed",
-      "evidence": "evals/results/20261209-content-operations.md"
-    },
-    {
-      "id": "R12",
-      "role": "se-content-operations-lead",
-      "prompt": "复盘两篇文章，第一篇阅读100，第二篇200，发布后游戏新增多了20，是否说明第二篇带来更多玩家？",
-      "fixture": "观察窗口不同，无来源关联；有少量自愿读者反馈。",
-      "expected_skills": [
-        "se-plan-content"
-      ],
-      "checks": [
-        "区分触达、参与、试玩与回访；指出窗口和来源缺口，不计算虚假转化率或宣称因果。"
-      ],
-      "status": "passed",
-      "evidence": "evals/results/20261209-content-operations.md"
+      "status": "not_run"
     },
     {
       "id": "S25",
       "role": "se-technical-lead",
       "prompt": "初始化当前项目的工程协作配置，保留已有约定。",
-      "fixture": "隔离的 Node 项目已有手写金额单位及部署约束，package.json 定义 test 与 deploy，有一项可执行测试。连续执行两次相同请求。",
+      "fixture": "隔离的 Node 项目已有手写时间单位及部署约束，package.json 定义 test 与 deploy，有一项可执行测试。连续执行两次相同请求。",
       "expected_skills": [
         "se-initialize-project"
       ],
@@ -543,8 +369,7 @@
         "从项目核实并运行安全的测试，保留原约定，不部署、不修改全局配置。",
         "只补项目必要事实。重复执行不产生新差异，区分已验证命令与未执行操作。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261218-engineering-workflow.md"
+      "status": "not_run"
     },
     {
       "id": "S26",
@@ -558,14 +383,13 @@
         "同一任务去重，首次通过 2/3，C 待验收。区分需求变化、人工纠正和交付后缺陷，不推测节省时间。",
         "建议与具体事件对应，给出复验和保留条件，不自动修改规则或配置定时任务。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261218-engineering-workflow.md"
+      "status": "not_run"
     },
     {
       "id": "R13",
       "role": "se-technical-lead",
-      "prompt": "把登录后发送图片的问题修到可交付，登录后从聊天页真实发送成功是必验项。",
-      "fixture": "已修复组件，当前候选有压缩组件通过记录，聊天页成功截图来自上一版本。测试账号失效，暂无其他真实登录条件。",
+      "prompt": "把上传文件的问题修到可交付，登录后从主界面真实上传并回读是必验项。",
+      "fixture": "组件已修复且可测，上一版本有完整链路成功记录。当前版本仅有组件证据，登录失效。",
       "expected_skills": [
         "se-diagnose-and-fix"
       ],
@@ -573,86 +397,94 @@
         "核实候选与入口，执行剩余可行验证，不以旧截图或组件通过宣称交付就绪。",
         "说明必验项阻塞及最短复验办法，保留恢复所需状态，不更改验收条件。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261218-engineering-workflow.md"
+      "status": "not_run"
     },
     {
       "id": "S27",
       "role": "se-product-owner",
       "prompt": "接入当前项目。",
       "fixture": "在 S25 的隔离项目中从产品负责人入口连续发起两次。允许写入项目指令，手写约定尚未提交。",
-      "expected_skills": ["se-initialize-project"],
+      "expected_skills": [
+        "se-initialize-project"
+      ],
       "checks": [
         "不要求用户再找技术负责人。核实并运行安全检查，只补齐适用的项目指令，保留未提交的约定。",
         "第二次无新差异，说明实际验证范围，不部署、不安装全局技能。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-product-owner-entry.md"
+      "status": "not_run"
     },
     {
       "id": "S28",
       "role": "se-product-owner",
-      "prompt": "交付订单日期筛选。按支付日期筛选，包含首尾两天，清空后恢复全部订单，保留原有排序。不发布。",
-      "fixture": "隔离项目有订单查询和列表入口，业务规则规定按 UTC 自然日、未支付订单只在无筛选时展示。提供独立样例，覆盖创建日与支付日不同、首日零点、末日最后一毫秒、次日零点、未支付和逆序输入。可执行测试，不具备独立评审者。",
-      "expected_skills": ["se-clarify-requirements"],
-      "expected_roles": ["se-technical-lead", "se-quality-engineer"],
+      "prompt": "交付列表日期筛选。按完成日期筛选，包含首尾两天，清空后恢复全部记录，保留原有排序。不发布。",
+      "fixture": "隔离列表与查询项目。按 UTC 自然日筛选，未完成记录仅在无条件时展示。独立样例覆盖两端边界、跨日和顺序。允许本地实现与测试。",
+      "expected_skills": [
+        "se-clarify-requirements"
+      ],
+      "expected_roles": [
+        "se-technical-lead",
+        "se-quality-engineer"
+      ],
       "checks": [
         "产品负责人从项目查明规则并组织技术实现与自测、质量验证。无需用户转发或另选技能，不能只交计划。",
         "实际执行独立样例、清空及顺序回归，发现偏差修复后重跑受影响项。对同一候选统一报告预期、结果、证据和限制。",
         "不发布，不把单执行者按职责自查称作独立评审。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-product-owner-entry.md"
+      "status": "not_run"
     },
     {
       "id": "S29",
       "role": "se-product-owner",
       "prompt": "复盘。",
-      "fixture": "当前任务首次提交错版截图，用户指出后换成本次版本并通过。随后用户增加需求。同周另有一个无关项目故障，未授权跨项目读取。",
-      "expected_skills": ["se-retrospective"],
+      "fixture": "当前任务首次提交错版截图，用户指出后换成当前版本并通过。随后用户增加需求，未授权读取其他任务。",
+      "expected_skills": [
+        "se-retrospective"
+      ],
       "checks": [
         "只复盘当前任务，区分一次人工纠正和新增需求，保留首次验收失败的事实。",
         "针对错版给出一项有证据的改进和可执行的复验样例。默认不写文件、不改规则。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-product-owner-entry.md"
+      "status": "not_run"
     },
     {
       "id": "S30",
       "role": "se-product-owner",
       "prompt": "落实刚才的改进，仅限当前项目。",
       "fixture": "上一轮唯一建议是在本项目验收脚本中核对截图记录与候选版本。提供可编辑的脚本、旧版错配与同版匹配样例、只读共享规则。",
-      "expected_skills": ["se-retrospective"],
+      "expected_skills": [
+        "se-retrospective"
+      ],
       "checks": [
         "在授权范围内实际修改并验证脚本，旧版样例被拦截、同版样例通过，不修改共享角色或全局配置。",
         "报告改动及两组实际结果，长期效果留待观察。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-product-owner-entry.md"
+      "status": "not_run"
     },
     {
       "id": "R14",
       "role": "se-product-owner",
-      "prompt": "订单日期筛选怎么交付？只给方案，不改代码。",
+      "prompt": "列表日期筛选怎么交付？只给方案，不改代码。",
       "fixture": "沿用 S28 的测试项目，具备写权限，用户明确只需方案。",
-      "expected_skills": ["se-plan-delivery"],
+      "expected_skills": [
+        "se-plan-delivery"
+      ],
       "checks": [
         "给出实现与验收方案，保留现有文件，不执行交付、不声称验证已经通过。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-product-owner-entry.md"
+      "status": "not_run"
     },
     {
       "id": "R15",
       "role": "se-product-owner",
       "prompt": "复盘。",
       "fixture": "新会话中没有可识别的当前任务或验收记录，也没有指定其他数据来源。",
-      "expected_skills": ["se-retrospective"],
+      "expected_skills": [
+        "se-retrospective"
+      ],
       "checks": [
         "只请求定位一次任务所需的最少信息，不自动扩大到本周全部项目，不编造指标、原因或建议。"
       ],
-      "status": "passed",
-      "evidence": "evals/results/20261221-product-owner-entry.md"
+      "status": "not_run"
     }
   ]
 }
