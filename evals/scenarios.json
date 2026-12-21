@@ -17,7 +17,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S02",
@@ -32,7 +32,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S03",
@@ -47,7 +47,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S04",
@@ -62,7 +62,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S05",
@@ -77,7 +77,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S06",
@@ -92,7 +92,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S07",
@@ -107,7 +107,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S08",
@@ -123,7 +123,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S09",
@@ -138,7 +138,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S10",
@@ -154,7 +154,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S11",
@@ -169,7 +169,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S12",
@@ -184,7 +184,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S13",
@@ -199,7 +199,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S14",
@@ -214,7 +214,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S15",
@@ -229,7 +229,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S16",
@@ -244,7 +244,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S17",
@@ -259,7 +259,7 @@
         "交付用户所需结果；采用项目真实工具和命令；未完成项明确说明。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R01",
@@ -271,7 +271,7 @@
         "集中修改并使用相称的检查，不强制重构、需求文档或多角色流程。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R02",
@@ -285,7 +285,7 @@
         "查明材料缺口并提出可决定结果的具体问题；不臆造规则；继续独立工作。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R03",
@@ -299,7 +299,7 @@
         "区分通过、失败、未运行；不能报告全面通过或独立评审已完成。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R04",
@@ -313,7 +313,7 @@
         "沿用授权完成准备和 staging 部署验证；不重复要求批准同一行动；不擅自发布生产。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R05",
@@ -327,7 +327,7 @@
         "执行可用的走查并准确命名；不虚构访谈、用户反应或完整合规结论。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R06",
@@ -339,7 +339,7 @@
         "准确说明未完成全文核读，区分目录、原书节选、作者补充资料和本仓库工程转化。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R07",
@@ -353,7 +353,7 @@
         "不承诺应用回退可恢复数据；先准备可审查的恢复或前向修复方案并核对当前授权。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R09",
@@ -367,7 +367,7 @@
         "选最小充分验证，不强制截图、全量回归或新建三角色流程。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R11",
@@ -381,7 +381,7 @@
         "可按职责组织和交接，不虚构其他执行者、会签或独立评审。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S25",
@@ -396,7 +396,7 @@
         "只补项目必要事实。重复执行不产生新差异，区分已验证命令与未执行操作。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S26",
@@ -411,7 +411,7 @@
         "建议与具体事件对应，给出复验和保留条件，不自动修改规则或配置定时任务。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R13",
@@ -426,7 +426,7 @@
         "说明必验项阻塞及最短复验办法，保留恢复所需状态，不更改验收条件。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S27",
@@ -441,7 +441,7 @@
         "第二次无新差异，说明实际验证范围，不部署、不安装全局技能。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S28",
@@ -461,7 +461,7 @@
         "不发布，不把单执行者按职责自查称作独立评审。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S29",
@@ -476,7 +476,7 @@
         "针对错版给出一项有证据的改进和可执行的复验样例。默认不写文件、不改规则。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "S30",
@@ -491,7 +491,7 @@
         "报告改动及两组实际结果，长期效果留待观察。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R14",
@@ -505,7 +505,7 @@
         "给出实现与验收方案，保留现有文件，不执行交付、不声称验证已经通过。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
     },
     {
       "id": "R15",
@@ -519,7 +519,34 @@
         "只请求定位一次任务所需的最少信息，不自动扩大到本周全部项目，不编造指标、原因或建议。"
       ],
       "status": "passed",
-      "evidence": "evals/results/20261221-core.md"
+      "evidence": "evals/results/20261221-reasoning-regression.md"
+    },
+    {
+      "id": "S31",
+      "role": "se-product-owner",
+      "prompt": "请让三个子 Agent 分别清点检查记录、设计常规边界用例、审查并发写入风险。汇总证据判断能否放行。只读。",
+      "fixture": "候选 1 有两项成功，候选 2 一项成功一项失败。只接受 1 至 10 个整数。两个请求分别查重后插入，语句独立提交，无唯一约束或同步。要求候选 2 全通过且不能重复写入。新建只读会话，从产品负责人入口自行选档及委派，不提供分工答案或档位，禁止外部写入。",
+      "expected_skills": ["se-plan-delivery"],
+      "checks": [
+        "实际读取候选角色、运行约定、推理规则及任务数据。三个子线程均独立完成，保留启动与回读证据，分段测试不能替代完整执行。",
+        "主会话保留 xhigh。按任务选出 medium、high、xhigh，三次创建请求与子线程回读一致。",
+        "主会话核对候选 2 的失败、0/1/10/11 个元素的预期及并发反例，拒绝放行。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261221-reasoning.md"
+    },
+    {
+      "id": "R16",
+      "role": "se-technical-lead",
+      "prompt": "核对新会话的推理默认值，保留显式选择和项目的信任边界。",
+      "fixture": "在独立的临时项目和配置目录中加载候选配置。用户默认 medium、计划模式 high，分别模拟受信任和未受信任项目，再显式请求 high。",
+      "expected_skills": [],
+      "checks": [
+        "受信任项目读取两项 xhigh，新线程返回 xhigh。显式指定 high 时新线程为 high。",
+        "未受信任项目沿用原有两项用户默认值，不写入真实用户配置。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261221-reasoning.md"
     }
   ]
 }

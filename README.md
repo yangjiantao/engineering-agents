@@ -42,9 +42,9 @@ $se-product-owner 复盘。
 
 ## 核心与扩展
 
-[核心 0.6.0 候选](catalog.json) 默认安装 **5 个角色、19 项技能**。共享方法只规定如何组织、执行、验证与改进任务。具体需求、命令、数据和权限从目标项目读取。专项能力在仓库外独立维护，通过 [扩展安装接口](docs/extensions.md) 按需使用。
+[核心 0.7.0 候选](catalog.json) 默认安装 **5 个角色、19 项技能**。共享方法只规定如何组织、执行、验证与改进任务。具体需求、命令、数据和权限从目标项目读取。专项能力在仓库外独立维护，通过 [扩展安装接口](docs/extensions.md) 按需使用。
 
-[行为评估](evals/scenarios.md)覆盖角色选择、交付和边界判断。[本次 35 个核心场景](evals/results/20261221-core.md)均已验证通过。每次核查以[登记表](evals/scenarios.json)中相应版本的证据为准。安装器检查与模型表现分别验证。
+[行为评估](evals/scenarios.md)覆盖角色选择、交付和边界判断。0.7.0 候选通过了[主会话配置与全链路委派验证](evals/results/20261221-reasoning.md)，[35 个原有场景复跑与 4 组档位对照](evals/results/20261221-reasoning-regression.md)均满足相应验收要求。结论限于[登记表](evals/scenarios.json)所列场景及对应候选。
 
 ## 角色入口
 
@@ -57,6 +57,18 @@ $se-product-owner 复盘。
 | [se-visual-designer](roles/visual-designer/SKILL.md) | 交互、视觉、资产与体验 |
 
 角色用于分工，不会自动启动多个 Agent。需要独立评审时，只有实际参与的独立评审者才能提供对应证据。
+
+## 推理档位
+
+主会话默认使用 `xhigh`，负责最终决策和验收。简单任务直接完成。实际委派时按[任务风险与复杂度](references/reasoning.md)逐项选档。同一角色清点记录和审查并发风险可以用不同档位。不会为了省额度省略验证或放宽验收标准。
+
+本仓库的 [Codex 项目配置](.codex/config.toml)在项目受信任且模型支持时为新会话提供默认值。技能安装只建立链接，不会写个人设置、修改其他项目或切换已运行的会话。若目标项目已有合适默认值，无需额外操作。以下请求适用于需要补齐默认值的其他项目。
+
+```text
+$se-product-owner 接入当前项目，允许补齐本项目的 Codex 推理默认值，保留已有设置。
+```
+
+新开会话后可在模型选择器核对实际档位。已有显式选择优先。回退时只撤销本次补入的配置项。
 
 ## 安装与更新
 
@@ -86,7 +98,7 @@ python3 adapters/codex/install.py status
 默认在当前用户的 `~/.agents/skills` 建立 24 个链接。安装后新开 [Codex 会话](https://learn.chatgpt.com/docs/build-skills)，确认能找到 `$se-product-owner`。解析入口中的相对引用时，先取得 `SKILL.md` 的真实路径，再从其所在目录解析 `..`。
 
 - **自定义目录**时，给 `install`、`status`、`uninstall` 传相同的 `--target-dir`，例如 `--target-dir "D:\My Project\.agents\skills"`。同名文件、普通目录和其他仓库的链接会阻止安装。请回到原仓库更新或选择独立目录。
-- **从旧版升级到 0.6.0** 时，先在旧版本按[迁移说明](docs/local-migration.md)回退已做的旧名迁移，再使用旧安装器执行 `uninstall`。核心目录缩小后新版无法按旧清单识别已移出的入口。保留原仓库和备份以便恢复。
+- **从 0.6.0 之前的版本升级**时，先在旧版本按[迁移说明](docs/local-migration.md)回退已做的旧名迁移，再使用旧安装器执行 `uninstall`。核心目录缩小后新版无法按旧清单识别已移出的入口。保留原仓库和备份以便恢复。
 - **常规更新**时，在原仓库干净的工作区执行 `git pull --ff-only`，成功后依次重跑上面的三条命令。原有链接会直接反映内容变化，`install` 补齐新增入口。每台机器分别更新并新开会话。
 - **卸载**时，Windows 运行 `python adapters/codex/install.py uninstall`，其他系统使用 `python3`。仅移除本仓库拥有的入口，保留源码、无关文件和并发锁文件。卸载后 `status` 返回 1 表示入口不齐全，全部安装时返回 0。
 - **移动仓库或回退到更少入口的版本**前，先在原位置卸载。旧名称兼容见[迁移与回退](docs/local-migration.md)。已发布的 `v0.2.0` 不含 Windows 原生支持。

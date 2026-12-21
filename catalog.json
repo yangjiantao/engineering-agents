@@ -1,6 +1,13 @@
 {
   "format_version": 1,
-  "version": "0.6.0",
+  "version": "0.7.0",
+  "runtime": {
+    "instructions": "references/runtime.md",
+    "reasoning": "references/reasoning.md",
+    "codex_defaults": ".codex/config.toml",
+    "codex_selector": "adapters/codex/reasoning.py",
+    "sources": ["E05"]
+  },
   "entries": [
     {
       "name": "se-technical-lead",
@@ -368,7 +375,8 @@
       "path": "skills/initialize-project",
       "requires": [],
       "sources": [
-        "E04"
+        "E04",
+        "E05"
       ],
       "owner": "se-technical-lead"
     },
