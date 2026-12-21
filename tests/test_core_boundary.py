@@ -33,9 +33,9 @@ FINGERPRINTS = {
     26: {"89a65b787c74ebce"},
 }
 REPOSITORY = re.compile(
-    r"(?:github\.com|gitlab\.com|bitbucket\.org)[:/]([\w.-]+/[\w.-]+)", re.I
+    r"((?:[\w.-]+\.)?(?:github\.com|gitlab\.com|bitbucket\.org))[:/]([\w.-]+/[\w.-]+)", re.I
 )
-PRIVATE_HOME = re.compile(r"(?:[a-z]:[/\\]+users[/\\]+|/(?:users|home)/)[\w.-]+[/\\]", re.I)
+PRIVATE_HOME = re.compile(r"(?:[a-z]:[/\\]+users[/\\]+|/(?:users|home)/)[\w.-]+", re.I)
 
 
 def normalize(text):
@@ -51,12 +51,23 @@ def violation(line, blocked=FINGERPRINTS):
     if PRIVATE_HOME.search(text):
         return "absolute user path"
     for match in REPOSITORY.finditer(text):
-        if match[1].removesuffix(".git") != "yangjiantao/engineering-agents":
+        if match[1] != "github.com" or match[2].removesuffix(".git") != "yangjiantao/engineering-agents":
             return "external repository"
     for length, hashes in blocked.items():
         for start in range(len(text) - length + 1):
             if fingerprint(text[start:start + length]) in hashes:
                 return "known project or domain marker"
+    return None
+
+
+def path_violation(path, entries):
+    parts = path.relative_to(ROOT).parts
+    if parts[0].casefold() in {"extensions", "projects"}:
+        return "external content directory"
+    if path.name.casefold() == "skill.md" and path.parent not in entries:
+        return "unregistered entry"
+    if parts[0].casefold() in {"roles", "skills"} and ROOT.joinpath(*parts[:2]) not in entries:
+        return "unregistered entry directory"
     return None
 
 
@@ -71,9 +82,7 @@ class CoreBoundaryTests(unittest.TestCase):
             path = ROOT / name
             with self.subTest(file=name):
                 self.assertTrue(path.is_file() and path.resolve() == path)
-                self.assertNotIn(path.parts[len(ROOT.parts)], {"extensions", "projects"})
-                if name.startswith(("roles/", "skills/")):
-                    self.assertIn(ROOT.joinpath(*name.split("/")[:2]), entries)
+                self.assertIsNone(path_violation(path, entries))
                 for n, line in enumerate([name, *path.read_text(encoding="utf-8").splitlines()]):
                     problem = violation(line)
                     self.assertIsNone(problem, f"{name}:{n} {problem}")
@@ -86,3 +95,19 @@ class CoreBoundaryTests(unittest.TestCase):
         self.assertTrue(violation("https://github.com/" + "example/demo"))
         self.assertTrue(violation("/home/" + "example/tmp"))
         self.assertTrue(violation("C:\\Users\\" + "example\\tmp"))
+
+    def test_private_paths_and_repository_hosts(self):
+        self.assertTrue(violation("C:\\Users\\" + "Demo User\\tmp"))
+        self.assertTrue(violation("/home/" + "example"))
+        repository = "yangjiantao/engineering-agents"
+        self.assertTrue(violation("https://gitlab.com/" + repository))
+        self.assertTrue(violation("git@bitbucket.org:" + repository + ".git"))
+        self.assertIsNone(violation("https://github.com/" + repository + "/tree/main"))
+
+    def test_skill_files_must_be_directly_registered(self):
+        registered = ROOT / "skills" / "example"
+        self.assertIsNone(path_violation(registered / "SKILL.md", {registered}))
+        for relative in (".agents/skills/extra/SKILL.md", "skills/example/extra/SKILL.md",
+                         "docs/extra/skill.md"):
+            with self.subTest(path=relative):
+                self.assertTrue(path_violation(ROOT / relative, {registered}))

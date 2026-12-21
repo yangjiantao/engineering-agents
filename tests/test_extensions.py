@@ -60,6 +60,21 @@ class ExtensionTests(unittest.TestCase):
         self.cli("install", 1)
         self.assertFalse(self.target.exists())
 
+    def test_retire_an_extension_after_core_adopts_its_name(self):
+        core = install.load_catalog()[1]
+        self.create_package(core[0].name)
+        # Model a package installed before this name was added to the core.
+        previous = install.load_catalog(self.package, extension=True)[1]
+        install.install(previous, self.target)
+        with self.assertRaises(install.ConfigurationError):
+            install.install(core, self.target)
+        self.cli("check", 1)
+        self.cli("uninstall")
+        self.assertFalse((self.target / core[0].name).exists())
+        install.install(core, self.target)
+        self.cli("uninstall")
+        self.assertTrue(install.status(core, self.target)[1])
+
     def test_only_external_packages_are_accepted(self):
         with self.assertRaises(install.ConfigurationError):
             install.load_extension(install.ROOT)

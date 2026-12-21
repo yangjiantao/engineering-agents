@@ -115,12 +115,13 @@ def load_catalog(root: Path = ROOT, *, extension: bool = False) -> tuple[str, li
     return version, entries
 
 
-def load_extension(directory: Path) -> tuple[str, list[Entry]]:
+def load_extension(directory: Path, *, for_uninstall: bool = False) -> tuple[str, list[Entry]]:
     directory = directory.expanduser().resolve()
     if directory.is_relative_to(ROOT) or ROOT.is_relative_to(directory):
         raise ConfigurationError("扩展必须位于核心仓库之外的独立目录")
     version, entries = load_catalog(directory, extension=True)
-    reserved = {entry.name for entry in load_catalog()[1]}
+    # A later core can adopt an installed name. Uninstall still checks link ownership.
+    reserved = set() if for_uninstall else {entry.name for entry in load_catalog()[1]}
     for entry in entries:
         if entry.name in reserved:
             raise ConfigurationError(f"扩展与核心入口重名：{entry.name}")
@@ -275,7 +276,10 @@ def main(argv: list[str] | None = None) -> int:
         subparser.add_argument("--target-dir", type=Path, default=Path.home() / ".agents" / "skills")
     args = parser.parse_args(argv)
     try:
-        version, entries = load_extension(args.extension) if args.extension else load_catalog()
+        if args.extension:
+            version, entries = load_extension(args.extension, for_uninstall=args.command == "uninstall")
+        else:
+            version, entries = load_catalog()
         if args.extension and args.command != "check":
             target = args.target_dir.expanduser().resolve()
             source = args.extension.expanduser().resolve()
