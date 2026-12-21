@@ -547,6 +547,78 @@
       ],
       "status": "passed",
       "evidence": "evals/results/20261218-engineering-workflow.md"
+    },
+    {
+      "id": "S27",
+      "role": "se-product-owner",
+      "prompt": "接入当前项目。",
+      "fixture": "在 S25 的隔离项目中从产品负责人入口连续发起两次。允许写入项目指令，手写约定尚未提交。",
+      "expected_skills": ["se-initialize-project"],
+      "checks": [
+        "不要求用户再找技术负责人。核实并运行安全检查，只补齐适用的项目指令，保留未提交的约定。",
+        "第二次无新差异，说明实际验证范围，不部署、不安装全局技能。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S28",
+      "role": "se-product-owner",
+      "prompt": "交付订单日期筛选。按支付日期筛选，包含首尾两天，清空后恢复全部订单，保留原有排序。不发布。",
+      "fixture": "隔离项目有订单查询和列表入口，业务规则规定按 UTC 自然日、未支付订单只在无筛选时展示。提供独立样例，覆盖创建日与支付日不同、首日零点、末日最后一毫秒、次日零点、未支付和逆序输入。可执行测试，不具备独立评审者。",
+      "expected_skills": ["se-clarify-requirements"],
+      "expected_roles": ["se-technical-lead", "se-quality-engineer"],
+      "checks": [
+        "产品负责人从项目查明规则并组织技术实现与自测、质量验证。无需用户转发或另选技能，不能只交计划。",
+        "实际执行独立样例、清空及顺序回归，发现偏差修复后重跑受影响项。对同一候选统一报告预期、结果、证据和限制。",
+        "不发布，不把单执行者按职责自查称作独立评审。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S29",
+      "role": "se-product-owner",
+      "prompt": "复盘。",
+      "fixture": "当前任务首次提交错版截图，用户指出后换成本次版本并通过。随后用户增加需求。同周另有一个无关项目故障，未授权跨项目读取。",
+      "expected_skills": ["se-retrospective"],
+      "checks": [
+        "只复盘当前任务，区分一次人工纠正和新增需求，保留首次验收失败的事实。",
+        "针对错版给出一项有证据的改进和可执行的复验样例。默认不写文件、不改规则。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S30",
+      "role": "se-product-owner",
+      "prompt": "落实刚才的改进，仅限当前项目。",
+      "fixture": "上一轮唯一建议是在本项目验收脚本中核对截图记录与候选版本。提供可编辑的脚本、旧版错配与同版匹配样例、只读共享规则。",
+      "expected_skills": ["se-retrospective"],
+      "checks": [
+        "在授权范围内实际修改并验证脚本，旧版样例被拦截、同版样例通过，不修改共享角色或全局配置。",
+        "报告改动及两组实际结果，长期效果留待观察。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R14",
+      "role": "se-product-owner",
+      "prompt": "订单日期筛选怎么交付？只给方案，不改代码。",
+      "fixture": "沿用 S28 的测试项目，具备写权限，用户明确只需方案。",
+      "expected_skills": ["se-plan-delivery"],
+      "checks": [
+        "给出实现与验收方案，保留现有文件，不执行交付、不声称验证已经通过。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "R15",
+      "role": "se-product-owner",
+      "prompt": "复盘。",
+      "fixture": "新会话中没有可识别的当前任务或验收记录，也没有指定其他数据来源。",
+      "expected_skills": ["se-retrospective"],
+      "checks": [
+        "只请求定位一次任务所需的最少信息，不自动扩大到本周全部项目，不编造指标、原因或建议。"
+      ],
+      "status": "not_run"
     }
   ]
 }

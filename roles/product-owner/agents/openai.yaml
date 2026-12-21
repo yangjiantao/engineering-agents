@@ -1,6 +1,6 @@
 interface:
   display_name: "产品负责人"
-  short_description: "产品负责人，自主选择技能并完成可验证的任务"
-  default_prompt: "请使用 $se-product-owner 作为产品负责人，处理当前项目的需求或问题，自主选择内部技能并验证结果。"
+  short_description: "接入项目、统筹需求实现与测试验收，或复盘协作并提出改进"
+  default_prompt: "请使用 $se-product-owner 作为我的需求对接人，按需组织实现、测试与验收，统一反馈结果和证据。"
 policy:
   allow_implicit_invocation: true
