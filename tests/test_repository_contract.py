@@ -13,12 +13,12 @@ from adapters.codex.install import ROOT
 class RepositoryContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = json.loads((ROOT / "catalog.json").read_text())
+        cls.catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
         cls.entries = {item["name"]: item for item in cls.catalog["entries"]}
         cls.roles = {name: item for name, item in cls.entries.items() if item["kind"] == "role"}
         cls.skills = {name: item for name, item in cls.entries.items() if item["kind"] == "skill"}
-        cls.records = json.loads((ROOT / "references/library.json").read_text())["records"]
-        cls.scenarios = json.loads((ROOT / "evals/scenarios.json").read_text())["cases"]
+        cls.records = json.loads((ROOT / "references/library.json").read_text(encoding="utf-8"))["records"]
+        cls.scenarios = json.loads((ROOT / "evals/scenarios.json").read_text(encoding="utf-8"))["cases"]
 
     def test_ownership_and_routing_agree(self):
         self.assertEqual(set(self.roles), {
@@ -30,7 +30,7 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(item["owner"], self.roles)
                 self.assertIn(name, self.roles[item["owner"]]["requires"])
         for name, item in self.roles.items():
-            content = (ROOT / item["path"] / "SKILL.md").read_text()
+            content = (ROOT / item["path"] / "SKILL.md").read_text(encoding="utf-8")
             for dependency in item["requires"]:
                 with self.subTest(role=name, dependency=dependency):
                     self.assertIn(dependency, self.skills)
@@ -96,9 +96,13 @@ class RepositoryContractTests(unittest.TestCase):
             installer.install(entries, target)
             for entry in entries:
                 installed = target / entry.name
-                content = (installed / "SKILL.md").read_text(encoding="utf-8")
+                entry_file = installed / "SKILL.md"
+                content = entry_file.read_text(encoding="utf-8")
+                # Windows collapses ".." before following a junction.
+                base = entry_file.resolve(strict=True).parent
+                self.assertEqual(base, entry.source)
                 destinations = [
-                    (installed / unquote(link.split("#", 1)[0])).resolve()
+                    (base / unquote(link.split("#", 1)[0])).resolve()
                     for link in re.findall(r"\]\(([^)]+)\)", content)
                     if "://" not in link and not link.startswith("#")
                 ]

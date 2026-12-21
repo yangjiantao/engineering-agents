@@ -10,9 +10,12 @@ from pathlib import Path
 import sys
 
 if __package__:
-    from .install import ROOT, ConfigurationError, load_catalog, owned_link, target_lock
+    from . import install as installer
 else:
-    from install import ROOT, ConfigurationError, load_catalog, owned_link, target_lock
+    import install as installer
+
+ROOT = installer.ROOT
+ConfigurationError = installer.ConfigurationError
 
 
 ALIASES = {
@@ -29,15 +32,23 @@ def _digest(records):
     return hashlib.sha256(json.dumps(sorted(records), ensure_ascii=False).encode()).hexdigest()
 
 
+def _plain_items(directory: Path):
+    """Reject links before descending, including junctions on Windows."""
+    if directory.is_symlink() or installer.is_junction(directory) or not directory.is_dir():
+        raise ConfigurationError(f"仅迁移已核对的普通目录：{directory.name}")
+    for item in directory.iterdir():
+        if item.is_symlink() or installer.is_junction(item):
+            raise ConfigurationError(f"目录包含符号链接或目录联接，先核对来源：{item}")
+        yield item
+        if item.is_dir():
+            yield from _plain_items(item)
+
+
 def fingerprint(path: Path) -> str:
-    """Hash all content and empty directories without following symlinks."""
-    if path.is_symlink() or not path.is_dir():
-        raise ConfigurationError(f"仅迁移已核对的普通技能目录：{path.name}")
+    """Hash all content and empty directories without following links."""
     records = []
-    for item in sorted(path.rglob("*")):
+    for item in _plain_items(path):
         relative = item.relative_to(path).as_posix()
-        if item.is_symlink():
-            raise ConfigurationError(f"技能包含符号链接，先核对来源：{path.name}/{relative}")
         if item.is_dir():
             records.append((relative, "dir", ""))
         elif item.is_file():
@@ -89,11 +100,9 @@ def source_digest(root):
     records = []
     for directory in ("roles", "skills", "references", "adapters"):
         base = root / directory
-        for item in sorted(base.rglob("*")):
+        for item in _plain_items(base):
             if "__pycache__" in item.parts or item.suffix == ".pyc":
                 continue
-            if item.is_symlink():
-                raise ConfigurationError("维护源不能包含目录外链接")
             if item.is_file():
                 records.append((item.relative_to(root).as_posix(), hashlib.sha256(item.read_bytes()).hexdigest()))
     records.append(("catalog.json", hashlib.sha256((root / "catalog.json").read_bytes()).hexdigest()))
@@ -104,11 +113,11 @@ def plan(root: Path, target: Path):
     root, target = root.resolve(), target.expanduser().resolve()
     if target == root or target.is_relative_to(root) or root.is_relative_to(target):
         raise ConfigurationError("技能安装目录与维护源必须互相独立")
-    version, entries = load_catalog(root)
+    version, entries = installer.load_catalog(root)
     create, keep = [], []
     for entry in entries:
         path = target / entry.name
-        if owned_link(path, entry.source):
+        if installer.owned_link(path, entry.source):
             keep.append(entry.name)
         elif os.path.lexists(path):
             raise ConfigurationError(f"同名内容冲突，未修改：{entry.name}")
@@ -134,14 +143,14 @@ def plan(root: Path, target: Path):
 
 def _save(backup, manifest):
     temporary = backup / "manifest.json.tmp"
-    temporary.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    temporary.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.chmod(0o600)
     temporary.replace(backup / "manifest.json")
 
 
 def _restore(backup, manifest, root):
     target = Path(manifest["plan"]["target"])
-    entries = {entry.name: entry for entry in load_catalog(root)[1]}
+    entries = {entry.name: entry for entry in installer.load_catalog(root)[1]}
     aliases = manifest["plan"]["aliases"]
     # Check the entire rollback before modifying any current content.
     for record in aliases:
@@ -165,7 +174,7 @@ def _restore(backup, manifest, root):
         if name not in entries:
             raise ConfigurationError("备份清单包含未知技能")
         path = target / name
-        if os.path.lexists(path) and not owned_link(path, entries[name].source):
+        if os.path.lexists(path) and not installer.owned_link(path, entries[name].source):
             raise ConfigurationError(f"安装链接已被其他内容替换：{name}")
     (backup / "discarded").mkdir(mode=0o700, exist_ok=True)
     for record in reversed(aliases):
@@ -176,8 +185,7 @@ def _restore(backup, manifest, root):
             original.rename(current)
     for name in reversed(manifest["plan"]["create_links"]):
         path = target / name
-        if owned_link(path, entries[name].source):
-            path.unlink()
+        installer.remove_owned_link(path, entries[name].source)
     manifest["status"] = "rolled_back"
     _save(backup, manifest)
     return manifest
@@ -195,7 +203,7 @@ def apply(reviewed, backup: Path, root: Path = ROOT):
     if not reviewed["create_links"] and not reviewed["aliases"]:
         return {"status": "no_changes"}
     target.mkdir(parents=True, exist_ok=True)
-    with target_lock(target):
+    with installer.target_lock(target):
         if plan(root, target) != reviewed:
             raise ConfigurationError("技能或维护源发生变化，请重新生成计划")
         backup.mkdir(mode=0o700, parents=True, exist_ok=False)
@@ -211,10 +219,11 @@ def apply(reviewed, backup: Path, root: Path = ROOT):
                 for relative, content in alias_files(record["name"]).items():
                     path = directory / relative
                     path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_text(content, encoding="utf-8")
-            entries = {entry.name: entry for entry in load_catalog(root)[1]}
+                    # Fingerprints include line endings, including on Windows.
+                    path.write_bytes(content.encode("utf-8"))
+            entries = {entry.name: entry for entry in installer.load_catalog(root)[1]}
             for name in reviewed["create_links"]:
-                (target / name).symlink_to(entries[name].source, target_is_directory=True)
+                installer.create_link(target / name, entries[name].source)
             for record in reviewed["aliases"]:
                 name = record["name"]
                 (target / name).rename(backup / "originals" / name)
@@ -229,13 +238,13 @@ def apply(reviewed, backup: Path, root: Path = ROOT):
 
 def rollback(backup: Path, root: Path = ROOT):
     backup, root = backup.expanduser().resolve(), root.resolve()
-    manifest = json.loads((backup / "manifest.json").read_text())
+    manifest = json.loads((backup / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("schema_version") != 1 or manifest["plan"]["source_root"] != str(root):
         raise ConfigurationError("备份清单来源不匹配")
     target = Path(manifest["plan"]["target"])
     if not target.is_dir():
         raise ConfigurationError("安装目录不存在")
-    with target_lock(target):
+    with installer.target_lock(target):
         return _restore(backup, manifest, root)
 
 
@@ -264,7 +273,7 @@ def main(argv=None):
             output.chmod(0o600)
             print(f"计划已保存：{output}；新链接 {len(result['create_links'])}，旧入口 {len(result['aliases'])}")
         elif args.command == "apply":
-            result = apply(json.loads(args.plan.read_text()), args.backup_dir)
+            result = apply(json.loads(args.plan.read_text(encoding="utf-8")), args.backup_dir)
             print(f"迁移状态：{result['status']}；备份：{args.backup_dir}")
         else:
             result = rollback(args.backup_dir)
@@ -276,4 +285,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    installer.configure_cli_output()
     sys.exit(main())

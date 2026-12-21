@@ -46,7 +46,7 @@ class MigrationTests(unittest.TestCase):
             [sys.executable, str(installer.ROOT / "adapters/codex/migrate.py"),
              "plan", "--target-dir", str(self.target),
              "--output", str(self.old / "plan.json")],
-            capture_output=True, text=True, timeout=15,
+            capture_output=True, encoding="utf-8", timeout=15,
         )
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(migrate.fingerprint(self.old), before)
@@ -56,9 +56,9 @@ class MigrationTests(unittest.TestCase):
         result = migrate.apply(self.plan(), self.backup, self.root)
         self.assertEqual(result["status"], "applied")
         self.assertEqual(migrate.fingerprint(self.backup / "originals" / "product-lead"), original)
-        self.assertIn("allow_implicit_invocation: false", (self.old / "agents/openai.yaml").read_text())
-        self.assertTrue((self.target / "se-product-owner").is_symlink())
-        self.assertIn("se-product-owner", (self.old / "SKILL.md").read_text())
+        self.assertIn("allow_implicit_invocation: false", (self.old / "agents/openai.yaml").read_text(encoding="utf-8"))
+        self.assertEqual((self.target / "se-product-owner").resolve(), self.root / "roles/product-owner")
+        self.assertIn("se-product-owner", (self.old / "SKILL.md").read_text(encoding="utf-8"))
         self.assertEqual((self.unrelated / "keep").read_text(), "untouched")
         self.assertTrue(installer.status(installer.load_catalog(self.root)[1], self.target)[1])
         migrate.rollback(self.backup, self.root)
@@ -73,7 +73,7 @@ class MigrationTests(unittest.TestCase):
         kept = self.target / entries[0].name
         migrate.apply(self.plan(), self.backup, self.root)
         migrate.rollback(self.backup, self.root)
-        self.assertTrue(kept.is_symlink())
+        self.assertEqual(kept.resolve(), entries[0].source)
 
     def test_conflict_prevents_all_mutations(self):
         conflict = self.target / "se-product-owner"
@@ -89,19 +89,29 @@ class MigrationTests(unittest.TestCase):
         with self.assertRaisesRegex(installer.ConfigurationError, "变化"):
             migrate.apply(stale, self.backup, self.root)
         fresh = self.plan()
-        (self.root / "roles/product-owner/SKILL.md").write_text(
-            (self.root / "roles/product-owner/SKILL.md").read_text() + "\nupdated source\n")
+        source = self.root / "roles/product-owner/SKILL.md"
+        source.write_text(source.read_text(encoding="utf-8") + "\nupdated source\n", encoding="utf-8")
         with self.assertRaisesRegex(installer.ConfigurationError, "变化"):
             migrate.apply(fresh, self.backup, self.root)
         self.assertFalse(self.backup.exists())
 
-    def test_symlink_in_legacy_is_not_followed_or_moved(self):
+    def test_link_in_legacy_is_not_followed_or_moved(self):
         outside = self.base / "private data"
-        outside.write_text("do not read or copy")
-        (self.old / "external").symlink_to(outside)
+        outside.mkdir()
+        (outside / "keep").write_text("do not read or copy")
+        installer.create_link(self.old / "external", outside)
         with self.assertRaises(installer.ConfigurationError):
             self.plan()
-        self.assertEqual(outside.read_text(), "do not read or copy")
+        self.assertEqual((outside / "keep").read_text(), "do not read or copy")
+
+    def test_linked_legacy_root_is_not_migrated(self):
+        outside = self.base / "unrelated"
+        self.old.rename(outside)
+        installer.create_link(self.old, outside)
+        with self.assertRaises(installer.ConfigurationError):
+            self.plan()
+        self.assertEqual(self.old.resolve(), outside)
+        self.assertEqual((outside / "extra.txt").read_text(), "preserve all files")
 
     def test_failure_restores_old_content_and_new_links(self):
         original = migrate.fingerprint(self.old)
@@ -115,7 +125,7 @@ class MigrationTests(unittest.TestCase):
                 migrate.apply(self.plan(), self.backup, self.root)
         self.assertEqual(migrate.fingerprint(self.old), original)
         self.assertFalse((self.target / "se-product-owner").exists())
-        self.assertEqual(json.loads((self.backup / "manifest.json").read_text())["status"], "rolled_back")
+        self.assertEqual(json.loads((self.backup / "manifest.json").read_text(encoding="utf-8"))["status"], "rolled_back")
 
     def test_rollback_does_not_overwrite_later_edits(self):
         migrate.apply(self.plan(), self.backup, self.root)

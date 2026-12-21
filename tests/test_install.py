@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -23,7 +24,7 @@ class SharedRepositoryTests(unittest.TestCase):
         shutil.copy2(installer.ROOT / "catalog.json", self.root)
         for directory in ("roles", "skills"):
             shutil.copytree(installer.ROOT / directory, self.root / directory)
-        self.target = self.base / "user skills"
+        self.target = self.base / "用户 skills & 100%"
         self.version, self.entries = installer.load_catalog(self.root)
 
     def change_catalog(self, change):
@@ -60,7 +61,10 @@ class SharedRepositoryTests(unittest.TestCase):
         installer.install(self.entries, self.target)
         for entry in self.entries:
             link = self.target / entry.name
-            self.assertTrue(link.is_symlink())
+            if os.name == "nt":
+                self.assertEqual(link.lstat().st_reparse_tag, stat.IO_REPARSE_TAG_MOUNT_POINT)
+            else:
+                self.assertTrue(link.is_symlink())
             self.assertEqual(link.resolve(), entry.source)
             self.assertEqual(link.lstat().st_ino, first_links[entry.name])
         self.assertTrue(installer.status(self.entries, self.target)[1])
@@ -88,24 +92,43 @@ class SharedRepositoryTests(unittest.TestCase):
         self.target.mkdir()
         conflict = self.target / self.entries[1].name
         foreign = self.base / "missing repository"
-        conflict.symlink_to(foreign, target_is_directory=True)
+        foreign.mkdir()
+        installer.create_link(conflict, foreign)
+        foreign.rmdir()
+        previous = os.readlink(conflict)
         with self.assertRaises(installer.ConfigurationError):
             installer.install(self.entries, self.target)
-        self.assertEqual(os.readlink(conflict), str(foreign))
+        self.assertEqual(os.readlink(conflict), previous)
         self.assertFalse(os.path.lexists(self.target / self.entries[0].name))
+        installer.uninstall(self.entries, self.target)
+        self.assertEqual(os.readlink(conflict), previous)
+
+    def test_indirect_link_to_source_is_not_owned(self):
+        self.target.mkdir()
+        entry = self.entries[0]
+        other = self.base / "other"
+        installer.create_link(other, entry.source)
+        destination = self.target / entry.name
+        installer.create_link(destination, other)
+        self.assertEqual(destination.resolve(), entry.source)
+        self.assertFalse(installer.status([entry], self.target)[1])
+        with self.assertRaises(installer.ConfigurationError):
+            installer.install([entry], self.target)
+        installer.uninstall([entry], self.target)
+        self.assertEqual(destination.resolve(), entry.source)
 
     def test_failure_rolls_back_new_links_and_preserves_existing_link(self):
         self.target.mkdir()
         existing = self.target / self.entries[0].name
-        existing.symlink_to(self.entries[0].source, target_is_directory=True)
-        original = Path.symlink_to
+        installer.create_link(existing, self.entries[0].source)
+        original = installer.create_link
 
-        def fail_on_last(path, source, target_is_directory=False):
+        def fail_on_last(path, source):
             if path.name == self.entries[-1].name:
-                raise OSError("simulated symlink failure")
-            return original(path, source, target_is_directory=target_is_directory)
+                raise OSError("simulated link failure")
+            return original(path, source)
 
-        with patch.object(Path, "symlink_to", fail_on_last):
+        with patch.object(installer, "create_link", fail_on_last):
             with self.assertRaisesRegex(OSError, "simulated"):
                 installer.install(self.entries, self.target)
         self.assertEqual(existing.resolve(), self.entries[0].source)
@@ -115,15 +138,19 @@ class SharedRepositoryTests(unittest.TestCase):
     def test_uninstall_preserves_foreign_and_unrelated_content(self):
         installer.install(self.entries, self.target)
         replaced = self.target / self.entries[1].name
-        replaced.unlink()
+        if os.name == "nt":
+            replaced.rmdir()
+        else:
+            replaced.unlink()
         foreign = self.base / "another skill"
         foreign.mkdir()
-        replaced.symlink_to(foreign, target_is_directory=True)
+        installer.create_link(replaced, foreign)
         unrelated = self.target / "my-skill"
         unrelated.mkdir()
         installer.uninstall(self.entries, self.target)
         self.assertTrue(unrelated.is_dir())
         self.assertEqual(replaced.resolve(), foreign)
+        self.assertTrue(all((entry.source / "SKILL.md").is_file() for entry in self.entries))
         for entry in (self.entries[0], self.entries[2]):
             self.assertFalse(os.path.lexists(self.target / entry.name))
         installer.uninstall(self.entries, self.target)
@@ -160,10 +187,10 @@ class SharedRepositoryTests(unittest.TestCase):
         with self.assertRaisesRegex(installer.ConfigurationError, "超出仓库"):
             installer.load_catalog(self.root)
 
-    def test_rejects_source_symlink_outside_repository(self):
+    def test_rejects_source_link_outside_repository(self):
         directory = self.entries[0].source
         shutil.rmtree(directory)
-        directory.symlink_to(self.base, target_is_directory=True)
+        installer.create_link(directory, self.base)
         with self.assertRaisesRegex(installer.ConfigurationError, "超出仓库"):
             installer.load_catalog(self.root)
 
@@ -180,19 +207,26 @@ class SharedRepositoryTests(unittest.TestCase):
 
     def test_cli_works_from_another_directory(self):
         script = installer.ROOT / "adapters" / "codex" / "install.py"
-        for command in ("install", "status", "uninstall"):
+        env = os.environ.copy()
+        if os.name == "nt":
+            env["PYTHONIOENCODING"] = "cp1252"
+        for command, expected in (("status", 1), ("install", 0), ("status", 0),
+                                  ("uninstall", 0), ("status", 1), ("uninstall", 0)):
             result = subprocess.run(
                 [sys.executable, str(script), command, "--target-dir", str(self.target)],
-                cwd=self.base, capture_output=True, text=True, timeout=15,
+                cwd=self.base, capture_output=True, encoding="utf-8", env=env, timeout=15,
             )
-            self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertFalse(any((self.target / entry.name).is_symlink() for entry in self.entries))
+            self.assertEqual(result.returncode, expected, result.stderr)
+            if command == "status":
+                label = "未安装" if expected else "已安装"
+                self.assertEqual(result.stdout.splitlines(), [f"{label} {e.name}" for e in self.entries])
+        self.assertFalse(any(os.path.lexists(self.target / entry.name) for entry in self.entries))
 
-    @unittest.skipUnless(sys.platform in ("linux", "darwin"), "POSIX file locking")
     def test_concurrent_installs_complete_without_conflicts(self):
         script = installer.ROOT / "adapters" / "codex" / "install.py"
         command = [sys.executable, str(script), "install", "--target-dir", str(self.target)]
-        processes = [subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for _ in range(2)]
+        processes = [subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8")
+                     for _ in range(2)]
         try:
             for process in processes:
                 stdout, stderr = process.communicate(timeout=15)
