@@ -18,7 +18,9 @@ class RepositoryContractTests(unittest.TestCase):
         cls.roles = {name: item for name, item in cls.entries.items() if item["kind"] == "role"}
         cls.skills = {name: item for name, item in cls.entries.items() if item["kind"] == "skill"}
         cls.records = json.loads((ROOT / "references/library.json").read_text(encoding="utf-8"))["records"]
-        cls.scenarios = json.loads((ROOT / "evals/scenarios.json").read_text(encoding="utf-8"))["cases"]
+        registry = json.loads((ROOT / "evals/scenarios.json").read_text(encoding="utf-8"))
+        cls.scenarios = registry["cases"]
+        cls.execution_status = registry["execution_status"]
 
     def test_ownership_and_routing_agree(self):
         self.assertEqual(set(self.roles), {
@@ -88,8 +90,6 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertTrue(case["fixture"])
                 self.assertTrue(case["checks"])
                 self.assertIn(case["status"], ("not_run", "passed", "failed", "blocked"))
-                if case["status"] != "not_run":
-                    self.assertTrue(case.get("evidence"), "Executed status requires evidence")
                 for other in case.get("expected_roles", []):
                     self.assertIn(other, self.roles[case["role"]].get("collaborators", []))
                 for skill in case["expected_skills"]:
@@ -98,6 +98,18 @@ class RepositoryContractTests(unittest.TestCase):
                 roles.add(case["role"])
         self.assertEqual(covered, set(self.skills))
         self.assertEqual(roles, set(self.roles))
+
+    def test_scenario_status_matches_evidence(self):
+        executed = [case for case in self.scenarios if case["status"] != "not_run"]
+        expected = "complete" if len(executed) == len(self.scenarios) else "partial"
+        self.assertEqual(self.execution_status, expected if executed else "not_run")
+        results = (ROOT / "evals/results").resolve()
+        for case in executed:
+            with self.subTest(scenario=case["id"]):
+                self.assertTrue(case.get("evidence"), "Executed status requires evidence")
+                path = (ROOT / case["evidence"]).resolve()
+                self.assertTrue(path.is_relative_to(results) and path.is_file(), str(path))
+                self.assertRegex(path.read_text(encoding="utf-8"), rf"\b{re.escape(case['id'])}\b")
 
     def test_local_markdown_file_links_exist(self):
         for file in ROOT.rglob("*.md"):
