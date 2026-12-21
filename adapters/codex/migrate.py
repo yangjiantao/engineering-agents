@@ -22,9 +22,6 @@ ALIASES = {
     "product-lead": ("se-product-owner",),
     "technical-lead": ("se-technical-lead",),
     "art-designer": ("se-visual-designer",),
-    "wechat-minigame-startup": ("se-wechat-minigame-startup",),
-    "pandadoku-release": ("se-release-wechat", "se-release-android"),
-    "pandadoku-aab-release": ("se-release-android",),
 }
 
 
@@ -72,8 +69,7 @@ def _bundle_digest(files):
 def alias_files(name):
     replacements = ALIASES[name]
     links = "、".join(f"[${item}](../{item}/SKILL.md)" for item in replacements)
-    dual = ("旧入口曾编排双平台；先依据用户目标分别调用微信和 Android 技能，"
-            "双平台请求须保留两个平台的范围，不得只交付微信。\n" if len(replacements) > 1 else "")
+    scope = "按用户目标逐项处理，保留所有已请求的范围。\n" if len(replacements) > 1 else ""
     return {
         "SKILL.md": f"""---
 name: {name}
@@ -83,7 +79,7 @@ description: 旧名称的兼容入口，仅在显式调用时转入统一维护�
 # 旧名称兼容入口
 
 本入口不再保存独立工作流。读取 {links}，延续用户目标、当前上下文及已有授权。
-{dual}
+{scope}
 目标项目的业务配置、命令、验收及权限从其仓库和当前会话读取；旧名称不授予历史项目权限，也不要求切换到旧项目。
 """,
         "agents/openai.yaml": f'''interface:

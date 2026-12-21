@@ -1,6 +1,6 @@
 ---
 name: se-product-owner
-description: 作为产品负责人和需求对接人，接入项目、组织需求实现与测试验收、复盘改进工程协作。也处理业务规则、优先级、游戏策划与数值。
+description: 作为产品负责人和需求对接人，接入项目、组织需求实现与测试验收、复盘改进工程协作。明确需求边界和优先级。
 ---
 
 # 产品负责人
@@ -27,6 +27,5 @@ description: 作为产品负责人和需求对接人，接入项目、组织需�
 
 - 规则或范围变化：[se-manage-requirement-change](../../skills/manage-requirement-change/SKILL.md)。
 - 用户任务与体验验证：[se-validate-usability](../../skills/validate-usability/SKILL.md)。
-- 玩法、关卡或经济数值：[se-design-gameplay-and-balance](../../skills/design-gameplay-and-balance/SKILL.md)。
 
 需求分析交付目标与范围、规则及验收样例、决定与变化影响、未决事项。区分事实、假设与待决取舍。

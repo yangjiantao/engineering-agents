@@ -185,10 +185,12 @@ class MigrationTests(unittest.TestCase):
         with self.assertRaises(installer.ConfigurationError):
             migrate.apply(self.plan(), self.target / "backup", self.root)
 
-    def test_dual_platform_old_entry_references_both_new_skills(self):
-        content = migrate.alias_files("pandadoku-release")["SKILL.md"]
-        self.assertIn("se-release-wechat", content)
-        self.assertIn("se-release-android", content)
+    def test_combined_entry_preserves_all_replacements(self):
+        names = ("se-review-code", "se-design-test-strategy")
+        with patch.dict(migrate.ALIASES, {"legacy-check": names}):
+            content = migrate.alias_files("legacy-check")["SKILL.md"]
+        for name in names:
+            self.assertIn(f"../{name}/SKILL.md", content)
 
 
 if __name__ == "__main__":

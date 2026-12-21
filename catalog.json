@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "entries": [
     {
       "name": "se-technical-lead",
@@ -17,7 +17,6 @@
         "se-diagnose-and-fix",
         "se-review-code",
         "se-design-test-strategy",
-        "se-wechat-minigame-startup",
         "se-initialize-project"
       ],
       "sources": [
@@ -79,7 +78,6 @@
         "se-manage-requirement-change",
         "se-plan-delivery",
         "se-validate-usability",
-        "se-design-gameplay-and-balance",
         "se-retrospective"
       ],
       "sources": [
@@ -131,9 +129,7 @@
         "se-release-and-recover",
         "se-operate-service-reliability",
         "se-diagnose-and-fix",
-        "se-plan-delivery",
-        "se-release-wechat",
-        "se-release-android"
+        "se-plan-delivery"
       ],
       "sources": [
         "B06",
@@ -364,99 +360,6 @@
         "B11",
         "W01"
       ]
-    },
-    {
-      "name": "se-design-gameplay-and-balance",
-      "display_name": "游戏策划与数值验证",
-      "kind": "skill",
-      "path": "skills/design-gameplay-and-balance",
-      "requires": [],
-      "owner": "se-product-owner",
-      "sources": [
-        "E01"
-      ]
-    },
-    {
-      "name": "se-wechat-minigame-startup",
-      "display_name": "微信小游戏启动优化",
-      "kind": "skill",
-      "path": "skills/wechat-minigame-startup",
-      "requires": [],
-      "owner": "se-technical-lead",
-      "sources": [
-        "E02"
-      ]
-    },
-    {
-      "name": "se-release-wechat",
-      "display_name": "微信小程序与小游戏发布",
-      "kind": "skill",
-      "path": "skills/release-wechat",
-      "requires": [],
-      "owner": "se-delivery-engineer",
-      "sources": [
-        "E01",
-        "W02"
-      ]
-    },
-    {
-      "name": "se-release-android",
-      "display_name": "Android 构建与发布",
-      "kind": "skill",
-      "path": "skills/release-android",
-      "requires": [],
-      "owner": "se-delivery-engineer",
-      "sources": [
-        "E01",
-        "W03"
-      ]
-    },
-    {
-      "name": "se-content-operations-lead",
-      "display_name": "内容运营负责人",
-      "kind": "role",
-      "path": "roles/content-operations-lead",
-      "requires": [
-        "se-plan-content",
-        "se-write-and-edit-content",
-        "se-produce-short-video"
-      ],
-      "sources": [
-        "E03"
-      ]
-    },
-    {
-      "name": "se-plan-content",
-      "display_name": "内容策划与运营复盘",
-      "kind": "skill",
-      "path": "skills/plan-content",
-      "requires": [],
-      "sources": [
-        "E03"
-      ],
-      "owner": "se-content-operations-lead"
-    },
-    {
-      "name": "se-write-and-edit-content",
-      "display_name": "图文写作与编辑",
-      "kind": "skill",
-      "path": "skills/write-and-edit-content",
-      "requires": [],
-      "sources": [
-        "E03"
-      ],
-      "owner": "se-content-operations-lead"
-    },
-    {
-      "name": "se-produce-short-video",
-      "display_name": "短视频策划与制作",
-      "kind": "skill",
-      "path": "skills/produce-short-video",
-      "requires": [],
-      "sources": [
-        "E03"
-      ],
-      "owner": "se-content-operations-lead"
     },
     {
       "name": "se-initialize-project",

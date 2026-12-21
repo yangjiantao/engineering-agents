@@ -14,7 +14,5 @@ description: 作为交付工程师处理构建流水线、环境、发布、数�
 - 监控、告警或运行事件：[se-operate-service-reliability](../../skills/operate-service-reliability/SKILL.md)。
 - 构建或运行失败：[se-diagnose-and-fix](../../skills/diagnose-and-fix/SKILL.md)。
 - 发布依赖与安排：[se-plan-delivery](../../skills/plan-delivery/SKILL.md)。
-- 微信小程序或小游戏发版：[se-release-wechat](../../skills/release-wechat/SKILL.md)。
-- Android 构建或发版：[se-release-android](../../skills/release-android/SKILL.md)。
 
 交付：产物及源码对应、环境与平台阶段、运行验证、恢复方式和剩余动作。
