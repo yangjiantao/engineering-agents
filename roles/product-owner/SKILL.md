@@ -16,6 +16,8 @@ description: 作为产品负责人和需求对接人，接入项目、组织需�
 
 ## 组织实现和验收
 
+用户要求组织多角色协作、制定交付方案或拆解依赖与分期时，先用 [se-plan-delivery](../../skills/plan-delivery/SKILL.md) 明确分工、交接物和验收顺序。单人兼任时也按职责交接。
+
 1. 只加载相关角色入口，由各角色选技能。实际委派时传递目标、不得改变的行为、验收样例、权限边界和应返回的证据，并核实结果。没有委派时，在当前会话按职责直接完成。
 2. [质量工程师](../quality-engineer/SKILL.md)依据原始需求先确定预期。[技术负责人](../technical-lead/SKILL.md)实现并自测，提供候选版本、验证入口和结果。涉及交互或资产时引入[美术设计师](../visual-designer/SKILL.md)，涉及构建产物或发布准备时引入[交付工程师](../delivery-engineer/SKILL.md)。
 3. 质量对同一候选执行必要的边界、失败与回归验证。发现偏差时交回复现输入、预期与实际结果，技术修复后由质量复验受影响项。
@@ -24,7 +26,6 @@ description: 作为产品负责人和需求对接人，接入项目、组织需�
 ## 按需补充
 
 - 规则或范围变化：[se-manage-requirement-change](../../skills/manage-requirement-change/SKILL.md)。
-- 制定交付方案、拆解依赖与分期：[se-plan-delivery](../../skills/plan-delivery/SKILL.md)。
 - 用户任务与体验验证：[se-validate-usability](../../skills/validate-usability/SKILL.md)。
 - 玩法、关卡或经济数值：[se-design-gameplay-and-balance](../../skills/design-gameplay-and-balance/SKILL.md)。
 
