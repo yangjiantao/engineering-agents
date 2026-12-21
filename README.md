@@ -47,8 +47,8 @@ $se-product-owner 复盘。
 | 关注点 | 当前状态 |
 | --- | --- |
 | 交付边界 | 默认推进到交付就绪。开发完成、交付就绪、上线验证完成分别判断。合并、部署和外发遵循已有授权。 |
-| 验证范围 | [本版 3 个隔离场景](evals/results/20261218-engineering-workflow.md)通过，覆盖重复初始化、复盘去重、旧版证据不能证明新版通过。尚未验证真实项目全流程和长期提效。 |
-| 评估进度 | [场景登记](evals/scenarios.json)共 45 项，累计 11 项有通过记录，34 项未运行。历史结果仅适用于记录中的版本和范围。 |
+| 验证范围 | [工程协作 3 个场景](evals/results/20261218-engineering-workflow.md)和[产品负责人 6 个场景](evals/results/20261221-product-owner-entry.md)均有隔离验证记录，覆盖重复接入、交付与只给方案、复盘与改进等。尚未验证真实项目全流程和长期提效。 |
+| 评估进度 | [场景登记](evals/scenarios.json)共 45 项，累计 17 项有通过记录，28 项未运行。历史结果仅适用于记录中的版本和范围。 |
 | 运行环境 | Codex 安装器支持 Windows 原生、Linux、macOS 和 WSL。[Windows 本机验证](evals/results/20261221-windows-native-install.md)覆盖安装、更新、宿主发现和卸载。CI 配置了 Windows、Ubuntu 和 macOS 的 Python 3.10、3.12 检查。 |
 
 ## 角色入口
