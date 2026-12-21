@@ -17,7 +17,7 @@
 | 交付边界 | 默认推进到交付就绪。开发完成、交付就绪、上线验证完成分别判断。合并、部署和外发遵循已有授权。 |
 | 验证范围 | [本版 3 个隔离场景](evals/results/20261218-engineering-workflow.md)通过，覆盖重复初始化、复盘去重、旧版证据不能证明新版通过。尚未验证真实项目全流程和长期提效。 |
 | 评估进度 | [场景登记](evals/scenarios.json)共 39 项，含本版在内累计 11 项有通过记录，28 项未运行。历史结果仅适用于记录中的版本和范围。 |
-| 运行环境 | 目前提供 Codex 适配。安装器支持 Linux、macOS 和 WSL。自动化检查覆盖 Ubuntu、macOS 上的 Python 3.10 和 3.12。Windows 原生安装尚未支持。 |
+| 运行环境 | Codex 安装器支持 Windows 原生、Linux、macOS 和 WSL。[Windows 本机验证](evals/results/20261221-windows-native-install.md)覆盖安装、更新、宿主发现和卸载。CI 配置了 Windows、Ubuntu 和 macOS 的 Python 3.10、3.12 检查。 |
 
 ## 在业务项目中使用
 
@@ -58,30 +58,44 @@ AI 按[项目清单](docs/project-context.example.md)核实实际命令，运行
 
 按以下顺序推进，具体范围根据试用结果调整。
 
-1. **打通 Windows 原生安装。** 在临时目录验证首次安装、重复安装、同名冲突保护和卸载，再确认宿主能发现角色并读取共享规则。
-2. **试跑真实研发任务。** 选择一个 Android 需求，从项目接入到交付验收，核对测试包、真实入口和版本证据。记录哪些步骤仍需人工推动。
-3. **用复盘结果改进框架。** 优先补跑与试点风险相关的未运行场景。将重复纠正变成可复验的样例，对比同类任务的首次验收、人工介入和交付后缺陷，决定保留或撤回调整。
+1. **试跑真实研发任务。** 选择一个 Android 需求，从项目接入到交付验收，核对测试包、真实入口和版本证据。记录哪些步骤仍需人工推动。
+2. **用复盘结果改进框架。** 优先补跑与试点风险相关的未运行场景。将重复纠正变成可复验的样例，对比同类任务的首次验收、人工介入和交付后缺陷，决定保留或撤回调整。
 
 ## 安装与更新
 
-需要 Python 3.10+，并确保 [Codex 宿主](https://learn.chatgpt.com/docs/build-skills)能发现技能目录的符号链接。在 Linux、macOS 或 WSL 中执行以下命令。
+需要 Git 和 Python 3.10+。在本地磁盘选一个长期保留的位置，首次使用时克隆仓库。
 
 ```sh
 git clone https://github.com/yangjiantao/engineering-agents.git
 cd engineering-agents
+```
+
+**Windows 原生（PowerShell）** 使用 CPython 和支持目录联接（Junction）的本地文件系统，例如 NTFS。无需启用开发者模式。请确认 `python --version` 可用，也可将 `python` 换为 `py -3` 或解释器完整路径。
+
+```powershell
+python adapters/codex/install.py check
+python adapters/codex/install.py install
+python adapters/codex/install.py status
+```
+
+**Linux、macOS 和 WSL** 使用目录符号链接。
+
+```sh
 python3 adapters/codex/install.py check
 python3 adapters/codex/install.py install
 python3 adapters/codex/install.py status
 ```
 
-默认在 `~/.agents/skills` 建立 32 个链接。遇到其他来源的同名内容会停止安装。自定义目录时，对 `install`、`status` 和 `uninstall` 使用相同的 `--target-dir /absolute/path/to/skills`。安装过程不改写业务项目或用户指令。保留仓库原位置，安装后新开会话。
+默认在当前用户的 `~/.agents/skills` 建立 32 个链接。安装后新开 [Codex 会话](https://learn.chatgpt.com/docs/build-skills)，确认能找到 `$se-technical-lead`。解析入口中的相对引用时，先取得 `SKILL.md` 的真实路径，再从其所在目录解析 `..`。
 
-- **更新**时，在干净的工作区执行 `git pull --ff-only`，再运行 `check`、`install` 和 `status`，新开会话。每台机器分别更新。
-- **卸载**时，运行 `python3 adapters/codex/install.py uninstall` 移除本仓库拥有的链接。移动仓库或回退到条目更少的版本前，先在原位置卸载。已发布标签可选 `v0.2.0`。旧入口见[迁移与回退](docs/local-migration.md)。
+- **自定义目录**时，给 `install`、`status`、`uninstall` 传相同的 `--target-dir`，例如 `--target-dir "D:\My Project\.agents\skills"`。同名文件、普通目录和其他仓库的链接会阻止安装。请回到原仓库更新或选择独立目录。
+- **更新**时，在原仓库干净的工作区执行 `git pull --ff-only`，成功后依次重跑上面的三条命令。原有链接会直接反映内容变化，`install` 补齐新增入口。每台机器分别更新并新开会话。
+- **卸载**时，Windows 运行 `python adapters/codex/install.py uninstall`，其他系统使用 `python3`。仅移除本仓库拥有的入口，保留源码、无关文件和并发锁文件。卸载后 `status` 返回 1 表示入口不齐全，全部安装时返回 0。
+- **移动仓库或回退到更少入口的版本**前，先在原位置卸载。旧名称兼容见[迁移与回退](docs/local-migration.md)。已发布的 `v0.2.0` 不含 Windows 原生支持。
 
 ## 维护与验证
 
-[通用执行约定](references/runtime.md)维护公共规则，[来源登记](references/library.json)记录材料及核读范围。修改通过工作分支和 PR 提交。拆书内容默认在对话交付。
+[通用执行约定](references/runtime.md)维护公共规则，[来源登记](references/library.json)记录材料及核读范围。修改通过工作分支和 PR 提交。拆书内容默认在对话交付。Windows 下将以下命令中的 `python3` 换为上文使用的解释器。
 
 ```sh
 python3 adapters/codex/install.py check

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install shared Codex skills using symlinks; Python 3.10+, Linux/macOS."""
+"""Install shared Codex skills with Windows junctions or POSIX symlinks."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import sys
 
 
@@ -108,29 +109,68 @@ def load_catalog(root: Path = ROOT) -> tuple[str, list[Entry]]:
     return version, entries
 
 
-def owned_link(destination: Path, source: Path) -> bool:
-    if not destination.is_symlink():
+def is_junction(path: Path) -> bool:
+    # Path.is_junction() is only available from Python 3.12.
+    if os.name != "nt":
         return False
-    link = Path(os.readlink(destination))
+    try:
+        return path.lstat().st_reparse_tag == stat.IO_REPARSE_TAG_MOUNT_POINT
+    except FileNotFoundError:
+        return False
+
+
+def create_link(destination: Path, source: Path) -> None:
+    if os.name != "nt":
+        destination.symlink_to(source, target_is_directory=True)
+        return
+    # Junctions work without SeCreateSymbolicLinkPrivilege or Developer Mode.
+    try:
+        from _winapi import CreateJunction
+    except ImportError as exc:
+        raise ConfigurationError("Windows 原生安装需要支持目录联接的 CPython 3.10+") from exc
+    if source.drive.startswith("\\\\"):
+        raise ConfigurationError("Windows 目录联接需要本地磁盘上的仓库")
+    CreateJunction(str(source), str(destination))
+
+
+def owned_link(destination: Path, source: Path) -> bool:
+    if not (destination.is_symlink() or is_junction(destination)):
+        return False
+    raw = os.readlink(destination)
+    if os.name == "nt" and raw.startswith("\\\\?\\"):
+        # readlink() returns the substitute path, including the Win32 prefix.
+        raw = "\\\\" + raw[8:] if raw.startswith("\\\\?\\UNC\\") else raw[4:]
+    link = Path(raw)
     if not link.is_absolute():
         link = destination.parent / link
     # Compare link destinations lexically so broken foreign links stay untouched.
     return Path(os.path.abspath(link)) == source
 
 
+def remove_owned_link(destination: Path, source: Path) -> bool:
+    if not owned_link(destination, source):
+        return False
+    if is_junction(destination):
+        destination.rmdir()
+    else:
+        destination.unlink()
+    return True
+
+
 @contextmanager
 def target_lock(target: Path):
-    try:
-        import fcntl
-    except ImportError as exc:
-        raise ConfigurationError("当前安装器支持 Linux/macOS；Windows 可在 WSL 中运行") from exc
-    # Keep the lock file: deleting it could allow concurrent locks on two inodes.
-    with (target / ".engineering-agents.lock").open("a", encoding="utf-8") as handle:
-        fcntl.flock(handle, fcntl.LOCK_EX)
-        try:
-            yield
-        finally:
-            fcntl.flock(handle, fcntl.LOCK_UN)
+    # Close releases the lock. Keep the file so all writers lock the same object.
+    with (target / ".engineering-agents.lock").open("a+b") as handle:
+        if os.name == "nt":
+            import msvcrt
+
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(handle, fcntl.LOCK_EX)
+        yield
 
 
 def install(entries: list[Entry], target: Path) -> list[str]:
@@ -152,13 +192,12 @@ def install(entries: list[Entry], target: Path) -> list[str]:
                 if owned_link(destination, entry.source):
                     results.append(f"已安装 {entry.name}")
                     continue
-                destination.symlink_to(entry.source, target_is_directory=True)
+                create_link(destination, entry.source)
                 created.append((destination, entry.source))
                 results.append(f"已创建 {entry.name} -> {entry.source}")
         except BaseException:
             for destination, source in reversed(created):
-                if owned_link(destination, source):
-                    destination.unlink()
+                remove_owned_link(destination, source)
             raise
     return results
 
@@ -171,8 +210,7 @@ def uninstall(entries: list[Entry], target: Path) -> list[str]:
     with target_lock(target):
         for entry in entries:
             destination = target / entry.name
-            if owned_link(destination, entry.source):
-                destination.unlink()
+            if remove_owned_link(destination, entry.source):
                 results.append(f"已移除 {entry.name}")
             elif os.path.lexists(destination):
                 results.append(f"已保留其他来源的内容 {entry.name}")
@@ -195,6 +233,14 @@ def status(entries: list[Entry], target: Path) -> tuple[list[str], bool]:
             state, complete = "未安装", False
         results.append(f"{state} {entry.name}")
     return results, complete
+
+
+def configure_cli_output() -> None:
+    # Redirected Windows streams otherwise use a locale code page such as 1252.
+    if os.name == "nt":
+        for stream in (sys.stdout, sys.stderr):
+            if not stream.isatty():
+                stream.reconfigure(encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -223,4 +269,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    configure_cli_output()
     sys.exit(main())
