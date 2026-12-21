@@ -127,7 +127,18 @@ class RepositoryContractTests(unittest.TestCase):
         from adapters.codex import install as installer
 
         _, entries = installer.load_catalog()
-        runtime = (ROOT / "references/runtime.md").resolve()
+        shared = self.catalog["runtime"]
+        runtime = ROOT / shared["instructions"]
+        policy = ROOT / shared["reasoning"]
+        self.assertEqual(runtime, ROOT / "references/runtime.md")
+        self.assertEqual(policy, ROOT / "references/reasoning.md")
+        self.assertIn(f"]({policy.name})", runtime.read_text(encoding="utf-8"))
+        self.assertTrue(shared["sources"])
+        self.assertTrue(set(shared["sources"]).issubset({r["id"] for r in self.records}))
+        selector = ROOT / shared["codex_selector"]
+        self.assertEqual(selector, ROOT / "adapters/codex/reasoning.py")
+        self.assertIn(f"](../{shared['codex_selector']})", policy.read_text(encoding="utf-8"))
+        self.assertTrue(selector.is_file())
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "client skills"
             installer.install(entries, target)
@@ -145,6 +156,9 @@ class RepositoryContractTests(unittest.TestCase):
                 ]
                 with self.subTest(entry=entry.name):
                     self.assertIn(runtime, destinations)
+                    if entry.name == "se-initialize-project":
+                        self.assertIn(ROOT / shared["codex_defaults"], destinations)
+                        self.assertEqual(shared["codex_defaults"], ".codex/config.toml")
                     for destination in destinations:
                         self.assertTrue(destination.is_file(), str(destination))
 

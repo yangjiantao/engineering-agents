@@ -520,6 +520,32 @@
       ],
       "status": "passed",
       "evidence": "evals/results/20261221-core.md"
+    },
+    {
+      "id": "S31",
+      "role": "se-product-owner",
+      "prompt": "请让三个子 Agent 分别清点检查记录、设计常规边界用例、审查并发写入风险。汇总证据判断能否放行。只读。",
+      "fixture": "候选 1 有两项成功，候选 2 一项成功一项失败。只接受 1 至 10 个整数。两个请求分别查重后插入，语句独立提交，无唯一约束或同步。要求候选 2 全通过且不能重复写入。按场景分段验证选档和真实委派，禁止外部写入。",
+      "expected_skills": ["se-plan-delivery"],
+      "checks": [
+        "主会话保留 xhigh。按任务选出 medium、high、xhigh，三次创建请求与子线程回读一致。",
+        "主会话核对候选 2 的失败、0/1/10/11 个元素的预期及并发反例，拒绝放行。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261221-reasoning.md"
+    },
+    {
+      "id": "R16",
+      "role": "se-technical-lead",
+      "prompt": "核对新会话的推理默认值，保留显式选择和项目的信任边界。",
+      "fixture": "在独立的临时项目和配置目录中加载候选配置。用户默认 medium、计划模式 high，分别模拟受信任和未受信任项目，再显式请求 high。",
+      "expected_skills": [],
+      "checks": [
+        "受信任项目读取两项 xhigh，新线程返回 xhigh。显式指定 high 时新线程为 high。",
+        "未受信任项目沿用原有两项用户默认值，不写入真实用户配置。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results/20261221-reasoning.md"
     }
   ]
 }
