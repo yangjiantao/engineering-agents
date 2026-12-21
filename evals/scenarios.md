@@ -1,6 +1,6 @@
 # 行为评估
 
-[scenarios.json](scenarios.json) 是场景及状态的唯一登记源；[既有结果](results/20261205-skill-migration.md)保留实际执行版本和范围。历史通过不表示当前精简版已复评。
+[scenarios.json](scenarios.json) 是场景及状态的唯一登记源。已执行场景的 `evidence` 指向 `evals/results/` 下包含该场景编号的评估记录。历史通过只适用于记录中的版本和范围。
 
 1. 准备可恢复的隔离项目和独立验收依据，落实 fixture 的文件、数据及工具。
 2. 记录提交、入口、模型、项目基线、原始请求、实际读取及操作。不在用户提示中代替角色选择技能或协作角色。`expected_skills` 核对入口直接选用的技能，`expected_roles` 核对按需使用的职责与方法，独立执行者另凭实际委派记录确认。
