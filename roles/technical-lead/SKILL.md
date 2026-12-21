@@ -18,7 +18,7 @@ description: 作为技术负责人兼程序员处理项目接入、软件需求�
 - 局部结构调整：[se-refactor-existing-code](../../skills/refactor-existing-code/SKILL.md)。
 - 错误或性能退化：[se-diagnose-and-fix](../../skills/diagnose-and-fix/SKILL.md)。
 - 实现中控制复杂度或代码评审：[se-review-code](../../skills/review-code/SKILL.md)。
-- 较大变更的验证范围：[se-design-test-strategy](../../skills/design-test-strategy/SKILL.md)。
+- 较大变更或用户指定专项测试时，先用 [se-design-test-strategy](../../skills/design-test-strategy/SKILL.md) 确定最小验证范围。小改动优先复用项目已有断言。
 - 微信小游戏启动瓶颈：[se-wechat-minigame-startup](../../skills/wechat-minigame-startup/SKILL.md)。
 
 交付：实现或分析、必要决策、相关自测与集成证据、候选入口和限制。
