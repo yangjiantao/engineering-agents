@@ -44,7 +44,7 @@ $se-product-owner 复盘。
 
 [核心 0.7.0 候选](catalog.json) 默认安装 **5 个角色、19 项技能**。共享方法只规定如何组织、执行、验证与改进任务。具体需求、命令、数据和权限从目标项目读取。专项能力在仓库外独立维护，通过 [扩展安装接口](docs/extensions.md) 按需使用。
 
-[行为评估](evals/scenarios.md)覆盖角色选择、交付和边界判断。分别查看[推理配置与委派验证](evals/results/20261221-reasoning.md)和[上一候选的 35 个核心场景](evals/results/20261221-core.md)。历史结果只覆盖[登记表](evals/scenarios.json)对应版本的实测范围。
+[行为评估](evals/scenarios.md)覆盖角色选择、交付和边界判断。0.7.0 候选通过了[主会话配置与全链路委派验证](evals/results/20261221-reasoning.md)，[35 个原有场景复跑与 4 组档位对照](evals/results/20261221-reasoning-regression.md)均满足相应验收要求。结论限于[登记表](evals/scenarios.json)所列场景及对应候选。
 
 ## 角色入口
 
