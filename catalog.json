@@ -67,7 +67,14 @@
       "display_name": "产品负责人",
       "kind": "role",
       "path": "roles/product-owner",
+      "collaborators": [
+        "se-technical-lead",
+        "se-quality-engineer",
+        "se-visual-designer",
+        "se-delivery-engineer"
+      ],
       "requires": [
+        "se-initialize-project",
         "se-clarify-requirements",
         "se-manage-requirement-change",
         "se-plan-delivery",

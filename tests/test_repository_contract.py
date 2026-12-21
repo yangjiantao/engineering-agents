@@ -54,6 +54,29 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertTrue(item["sources"])
                 self.assertTrue(set(item["sources"]).issubset(identifiers))
 
+    def test_collaborators_match_role_links(self):
+        for name, role in self.roles.items():
+            with self.subTest(role=name):
+                collaborators = role.get("collaborators", [])
+                self.assertEqual(len(collaborators), len(set(collaborators)))
+                self.assertNotIn(name, collaborators)
+                self.assertTrue(set(collaborators).issubset(self.roles))
+                directory = ROOT / role["path"]
+                content = (directory / "SKILL.md").read_text(encoding="utf-8")
+                links = re.findall(r"\]\((\.\./[^/]+/SKILL\.md)\)", content)
+                self.assertEqual(
+                    {(directory / link).resolve() for link in links},
+                    {ROOT / self.roles[other]["path"] / "SKILL.md" for other in collaborators},
+                )
+
+    def test_quick_start_examples_have_scenarios(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        cases = {case["id"]: case for case in self.scenarios}
+        for scenario_id in ("S27", "S28", "S29"):
+            case = cases[scenario_id]
+            self.assertEqual(case["role"], "se-product-owner")
+            self.assertIn(f"```text\n${case['role']} {case['prompt']}\n```", readme)
+
     def test_every_skill_and_role_has_an_evaluation_scenario(self):
         scenario_ids = [case["id"] for case in self.scenarios]
         self.assertEqual(len(scenario_ids), len(set(scenario_ids)))
@@ -67,6 +90,8 @@ class RepositoryContractTests(unittest.TestCase):
                 self.assertIn(case["status"], ("not_run", "passed", "failed", "blocked"))
                 if case["status"] != "not_run":
                     self.assertTrue(case.get("evidence"), "Executed status requires evidence")
+                for other in case.get("expected_roles", []):
+                    self.assertIn(other, self.roles[case["role"]].get("collaborators", []))
                 for skill in case["expected_skills"]:
                     self.assertIn(skill, self.roles[case["role"]]["requires"])
                     covered.add(skill)
