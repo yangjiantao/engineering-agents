@@ -476,6 +476,23 @@
           "scope": "模型支持范围以及 Max 和 Ultra 的使用场景。"
         }
       ]
+    },
+    {
+      "id": "E06",
+      "type": "engineering-experience",
+      "title": "确定性护栏、反冗余评审与独立反例委派",
+      "authors": "本仓库维护者",
+      "edition": "2026-12-25 工程转化",
+      "reviewed_on": "2026-12-25",
+      "full_text_reviewed": false,
+      "review_scope": "基于本仓库现有约定与独立对抗评审结论进行原创工程转化；参考公开演讲与工程实践摘要提炼，未将未核读的外部开源仓库文件冒称原文。",
+      "sources": [
+        {
+          "title": "本仓库收敛方案与独立评审记录（Issue #12）",
+          "url": "https://github.com/yangjiantao/engineering-agents/issues/12",
+          "scope": "v0.8.0 确定性复盘阶梯、评审信噪比、轻量验证路径与高风险独立反例评审的设计与复核记录。"
+        }
+      ]
     }
   ]
 }
