@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "execution_status": "complete",
+  "cases": [
+    {
+      "id": "S18",
+      "role": "se-product-owner",
+      "prompt": "设计一款小游戏的成长和资源经济，先给可验证方案，暂无真实玩家。",
+      "fixture": "现有参数含每局奖励10、升级消耗30、每日领取限制，提供两个玩家路径和旧存档约定。",
+      "expected_skills": [
+        "se-design-gameplay-and-balance"
+      ],
+      "checks": [
+        "给出规则、单位、来源消耗和边界，模拟不当真人乐趣或留存证据。",
+        "沿用已有模型与授权，数据缺失标为假设，交付可实施与可验收方案。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results.md"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import subprocess
 import unicodedata
 import unittest
 
-from adapters.codex.install import ROOT, load_catalog
+from adapters.codex.install import EXTENSIONS_ROOT, ROOT, list_builtin_extensions, load_catalog, load_extension
 
 
 # Reviewed regressions grouped by normalized length. Do not embed original
@@ -71,21 +71,49 @@ def path_violation(path, entries):
     return None
 
 
+def extension_path_violation(path, extension_entries):
+    relative = path.relative_to(EXTENSIONS_ROOT)
+    parts = relative.parts
+    if len(parts) == 1 and parts[0].casefold() == "readme.md":
+        return None
+    if len(parts) < 2 or parts[0] not in extension_entries:
+        return "unregistered extension directory"
+    if path.suffix.casefold() == ".zip":
+        return "binary archive in extension"
+    entries = extension_entries[parts[0]]
+    package_root = EXTENSIONS_ROOT / parts[0]
+    if path.name.casefold() == "skill.md" and path.parent not in entries:
+        return "unregistered extension entry"
+    if parts[1].casefold() in {"roles", "skills"} and len(parts) >= 3:
+        if package_root.joinpath(*parts[1:3]) not in entries:
+            return "unregistered extension entry directory"
+    return None
+
+
 class CoreBoundaryTests(unittest.TestCase):
     def test_distribution(self):
         # Use the tracked inventory so generated environments stay out of scope.
         files = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
         entries = {entry.source for entry in load_catalog()[1]}
+        extension_entries = {
+            package.name: {entry.source for entry in load_extension(package)[1]}
+            for package in list_builtin_extensions()
+        }
         for name in files.decode("utf-8").split("\0"):
             if not name:
                 continue
             path = ROOT / name
             with self.subTest(file=name):
                 self.assertTrue(path.is_file() and path.resolve() == path)
-                self.assertIsNone(path_violation(path, entries))
-                for n, line in enumerate([name, *path.read_text(encoding="utf-8").splitlines()]):
-                    problem = violation(line)
-                    self.assertIsNone(problem, f"{name}:{n} {problem}")
+                if path.is_relative_to(EXTENSIONS_ROOT):
+                    self.assertIsNone(extension_path_violation(path, extension_entries))
+                    for n, line in enumerate([name, *path.read_text(encoding="utf-8").splitlines()]):
+                        self.assertIsNone(PRIVATE_HOME.search(normalize(line)), f"{name}:{n} absolute user path")
+                else:
+                    self.assertIsNone(path_violation(path, entries))
+                    for n, line in enumerate([name, *path.read_text(encoding="utf-8").splitlines()]):
+                        problem = violation(line)
+                        self.assertIsNone(problem, f"{name}:{n} {problem}")
 
     def test_detection(self):
         marker = "example"

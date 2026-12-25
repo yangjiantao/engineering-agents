@@ -15,6 +15,8 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[2]
+EXTENSIONS_ROOT = ROOT / "extensions"
+IDENTIFIER_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
 class ConfigurationError(ValueError):
@@ -115,11 +117,41 @@ def load_catalog(root: Path = ROOT, *, extension: bool = False) -> tuple[str, li
     return version, entries
 
 
+def resolve_extension_dir(spec: Path) -> Path:
+    if (
+        not spec.is_absolute()
+        and len(spec.parts) == 1
+        and IDENTIFIER_PATTERN.fullmatch(spec.name)
+        and (EXTENSIONS_ROOT / spec.name).is_dir()
+    ):
+        return (EXTENSIONS_ROOT / spec.name).resolve()
+    return spec.expanduser().resolve()
+
+
+def is_builtin_extension(directory: Path) -> bool:
+    return directory.parent == EXTENSIONS_ROOT and directory.is_dir()
+
+
+def list_builtin_extensions() -> list[Path]:
+    if not EXTENSIONS_ROOT.is_dir():
+        return []
+    return sorted(
+        path for path in EXTENSIONS_ROOT.iterdir()
+        if path.is_dir() and (path / "catalog.json").is_file()
+    )
+
+
 def load_extension(directory: Path, *, for_uninstall: bool = False) -> tuple[str, list[Entry]]:
-    directory = directory.expanduser().resolve()
-    if directory.is_relative_to(ROOT) or ROOT.is_relative_to(directory):
-        raise ConfigurationError("扩展必须位于核心仓库之外的独立目录")
+    directory = resolve_extension_dir(directory)
+    if ROOT.is_relative_to(directory):
+        raise ConfigurationError("扩展必须位于独立目录或仓库的 extensions/<name> 下")
+    if directory.is_relative_to(ROOT) and not is_builtin_extension(directory):
+        raise ConfigurationError("仓库内扩展必须位于 extensions/<name> 目录")
     version, entries = load_catalog(directory, extension=True)
+    if is_builtin_extension(directory):
+        declared = json.loads((directory / "catalog.json").read_text(encoding="utf-8")).get("extension")
+        if declared != directory.name:
+            raise ConfigurationError(f"内置扩展目录名与 extension 标识不一致：{directory.name} != {declared}")
     # A later core can adopt an installed name. Uninstall still checks link ownership.
     reserved = set() if for_uninstall else {entry.name for entry in load_catalog()[1]}
     for entry in entries:
@@ -269,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     package = argparse.ArgumentParser(add_help=False)
-    package.add_argument("--extension", type=Path, help="仅操作指定目录的独立扩展包")
+    package.add_argument("--extension", type=Path, help="仅操作指定内置扩展名或独立扩展包目录")
     commands.add_parser("check", parents=[package], help="检查目录、元数据与技能依赖")
     for command in ("install", "status", "uninstall"):
         subparser = commands.add_parser(command, parents=[package])
@@ -282,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
             version, entries = load_catalog()
         if args.extension and args.command != "check":
             target = args.target_dir.expanduser().resolve()
-            source = args.extension.expanduser().resolve()
+            source = resolve_extension_dir(args.extension)
             if target.is_relative_to(source) or source.is_relative_to(target):
                 raise ConfigurationError("扩展目录和安装目录必须互相独立")
         if args.command == "check":

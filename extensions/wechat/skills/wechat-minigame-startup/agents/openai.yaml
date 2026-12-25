@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信小游戏启动优化"
+  short_description: "从启动链路诊断到分包、引擎与首局验收，复用有证据的小游戏优化经验"
+  default_prompt: "使用 $se-wechat-minigame-startup，先识别当前项目的启动链路和实测瓶颈，再提出有官方依据、可回退和可验收的优化方案。"

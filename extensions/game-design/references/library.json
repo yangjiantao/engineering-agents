@@ -1,0 +1,22 @@
+{
+  "review_policy": "以已实际访问的一手资料为依据；目录只证明主题覆盖。全文未核读不得声称通读。任务流程及案例为本仓库原创工程转化。",
+  "records": [
+    {
+      "id": "E01",
+      "type": "engineering-experience",
+      "title": "本机角色、游戏策划与交付实践迁移",
+      "authors": "本仓库维护者",
+      "edition": "2026-12-05 迁移快照",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "实际读取六个自定义技能及相关参考；合并角色、游戏策划、资产和测试经验。属于工程转化，不是书籍或平台统一规范；本机原件哈希与迁移范围见迁移记录。",
+      "sources": [
+        {
+          "title": "迁移范围与来源记录",
+          "url": "https://github.com/yangjiantao/engineering-agents/blob/a8e961258d2b276c6596de4f703af74538899bec/docs/local-migration.md",
+          "scope": "旧新映射、来源身份与保留边界；不公开私有配置及原始日志"
+        }
+      ]
+    }
+  ]
+}

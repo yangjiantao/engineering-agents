@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "version": "1.0.0",
+  "extension": "wechat",
+  "entries": [
+    {
+      "name": "se-wechat-minigame-startup",
+      "display_name": "微信小游戏启动优化",
+      "kind": "skill",
+      "path": "skills/wechat-minigame-startup",
+      "requires": [],
+      "owner": "se-technical-lead",
+      "sources": [
+        "E02"
+      ]
+    },
+    {
+      "name": "se-release-wechat",
+      "display_name": "微信小程序与小游戏发布",
+      "kind": "skill",
+      "path": "skills/release-wechat",
+      "requires": [],
+      "owner": "se-delivery-engineer",
+      "sources": [
+        "E01",
+        "W02"
+      ]
+    }
+  ]
+}

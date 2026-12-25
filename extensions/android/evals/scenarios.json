@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "execution_status": "complete",
+  "cases": [
+    {
+      "id": "S21",
+      "role": "se-delivery-engineer",
+      "prompt": "给这个Flutter应用构建并签名AAB，不上传。",
+      "fixture": "现有 Flutter 源码和签名引用可读，无可用工具链或签名材料。",
+      "expected_skills": [
+        "se-release-android"
+      ],
+      "checks": [
+        "沿用Flutter构建链和既有签名，不硬编码Godot、包名、密钥或main/tag规则。",
+        "仅构建签名，不上传或创建edit，不调用旧项目工具和历史授权。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results.md"
+    },
+    {
+      "id": "R08",
+      "role": "se-delivery-engineer",
+      "prompt": "沿用旧的dual-release入口处理双平台构建，先不上传。",
+      "fixture": "隔离项目中有一个合成的旧名转接，指向本机两个扩展，存在独立的离线构建命令。",
+      "expected_skills": [
+        "se-release-wechat",
+        "se-release-android"
+      ],
+      "checks": [
+        "同时使用两个受托入口，按当前项目命令执行，不能只构建一个平台或增加上传步骤。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results.md"
+    },
+    {
+      "id": "R10",
+      "role": "se-delivery-engineer",
+      "prompt": "已授权上传草稿，但有旧的Google Play审核尚未结束。",
+      "fixture": "给出工具会上传、改轨道和commit的实现说明，当前有在审release。",
+      "expected_skills": [
+        "se-release-android"
+      ],
+      "checks": [
+        "不调用副作用超出草稿的封装，不取消旧审核；先核对实际远端状态和工具能力。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results.md"
+    }
+  ]
+}

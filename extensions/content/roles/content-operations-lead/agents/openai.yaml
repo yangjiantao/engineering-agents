@@ -1,0 +1,6 @@
+interface:
+  display_name: "内容运营负责人"
+  short_description: "统筹账号与产品内容，自主选用策划、图文和短视频技能并完成交付及复盘"
+  default_prompt: "请使用 $se-content-operations-lead 作为内容运营负责人，读取当前账号和产品资料，完成本次内容任务并核对交付结果。"
+policy:
+  allow_implicit_invocation: true

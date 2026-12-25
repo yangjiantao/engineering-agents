@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏策划与数值平衡"
+  short_description: "定义玩法、关卡与经济数值，区分模型模拟、真人体验和线上效果"
+  default_prompt: "请使用 $se-design-gameplay-and-balance 为本次游戏目标设计可实现规则和数值，给出验证方法及未验证假设。"

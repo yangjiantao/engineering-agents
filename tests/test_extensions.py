@@ -75,14 +75,38 @@ class ExtensionTests(unittest.TestCase):
         self.cli("uninstall")
         self.assertTrue(install.status(core, self.target)[1])
 
-    def test_only_external_packages_are_accepted(self):
+    def test_only_valid_extension_locations_are_accepted(self):
         with self.assertRaises(install.ConfigurationError):
             install.load_extension(install.ROOT)
+        with self.assertRaises(install.ConfigurationError):
+            install.load_extension(install.EXTENSIONS_ROOT)
+        with self.assertRaises(install.ConfigurationError):
+            install.load_extension(install.ROOT / "skills")
         with self.assertRaises(install.ConfigurationError):
             install.load_catalog(self.package)
         self.target = self.package / "nested"
         self.cli("install", 1)
         self.assertFalse(self.target.exists())
+
+    def test_builtin_extensions_install_and_resolve_shared_runtime(self):
+        packages = install.list_builtin_extensions()
+        self.assertTrue(packages)
+        runtime = (install.ROOT / "references/runtime.md").resolve()
+        for package in packages:
+            with self.subTest(extension=package.name):
+                version, entries = install.load_extension(Path(package.name))
+                self.assertTrue(version)
+                self.assertTrue(entries)
+                target = self.base / f"skills-{package.name}"
+                install.install(entries, target)
+                self.assertTrue(install.status(entries, target)[1])
+                for entry in entries:
+                    entry_file = (target / entry.name / "SKILL.md").resolve(strict=True)
+                    content = entry_file.read_text(encoding="utf-8")
+                    self.assertIn("../../../../references/runtime.md", content)
+                    self.assertEqual((entry_file.parent / "../../../../references/runtime.md").resolve(), runtime)
+                install.uninstall(entries, target)
+                self.assertFalse(install.status(entries, target)[1])
 
     def test_other_content_is_preserved(self):
         self.target.mkdir()

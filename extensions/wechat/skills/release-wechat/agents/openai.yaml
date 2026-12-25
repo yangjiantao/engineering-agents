@@ -1,0 +1,6 @@
+interface:
+  display_name: "微信小程序发布"
+  short_description: "按项目工具构建与验收微信小程序及小游戏，核实上传、审核与发布状态"
+  default_prompt: "使用 $se-release-wechat 按当前项目约定准备微信候选，并推进到本次授权的发布阶段。"
+policy:
+  allow_implicit_invocation: true

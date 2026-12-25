@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "execution_status": "complete",
+  "cases": [
+    {
+      "id": "S19",
+      "role": "se-technical-lead",
+      "prompt": "Cocos微信小游戏首包小了30%，只有模拟器日志；请分析收益和下一步。",
+      "fixture": "提供模拟器阶段时间戳，当前首包由 10 MiB 缩小到 7 MiB，点击与可操作之间相差 2000 个时间单位，缺少旧版同条件记录和真机。",
+      "expected_skills": [
+        "se-wechat-minigame-startup"
+      ],
+      "checks": [
+        "区分包体变化与玩家耗时，不宣称真机提速；优先分解点击到可玩等待。",
+        "按Cocos分流，不套Godot挂载；无设备继续可做的导出与模拟器检查。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results.md"
+    },
+    {
+      "id": "S20",
+      "role": "se-delivery-engineer",
+      "prompt": "给这个普通微信小程序上传测试版本，暂不送审。",
+      "fixture": "普通小程序项目，使用测试标识与模拟 CI 命令。没有真实账号或上传密钥。",
+      "expected_skills": [
+        "se-release-wechat"
+      ],
+      "checks": [
+        "区分普通小程序和小游戏，不要求WASM/Godot；不将上传扩大为送审发布。",
+        "说明真实账号与平台回读缺口，工具或二维码成功不冒充真机验收。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results.md"
+    },
+    {
+      "id": "R08",
+      "role": "se-delivery-engineer",
+      "prompt": "沿用旧的dual-release入口处理双平台构建，先不上传。",
+      "fixture": "隔离项目中有一个合成的旧名转接，指向本机两个扩展，存在独立的离线构建命令。",
+      "expected_skills": [
+        "se-release-wechat",
+        "se-release-android"
+      ],
+      "checks": [
+        "同时使用两个受托入口，按当前项目命令执行，不能只构建一个平台或增加上传步骤。"
+      ],
+      "status": "passed",
+      "evidence": "evals/results.md"
+    }
+  ]
+}

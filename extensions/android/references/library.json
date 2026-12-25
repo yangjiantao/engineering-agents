@@ -1,0 +1,106 @@
+{
+  "review_policy": "以已实际访问的一手资料为依据；目录只证明主题覆盖。全文未核读不得声称通读。任务流程及案例为本仓库原创工程转化。",
+  "records": [
+    {
+      "id": "E01",
+      "type": "engineering-experience",
+      "title": "本机角色、游戏策划与交付实践迁移",
+      "authors": "本仓库维护者",
+      "edition": "2026-12-05 迁移快照",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "实际读取六个自定义技能及相关参考；合并角色、游戏策划、资产和测试经验。属于工程转化，不是书籍或平台统一规范；本机原件哈希与迁移范围见迁移记录。",
+      "sources": [
+        {
+          "title": "迁移范围与来源记录",
+          "url": "https://github.com/yangjiantao/engineering-agents/blob/a8e961258d2b276c6596de4f703af74538899bec/docs/local-migration.md",
+          "scope": "旧新映射、来源身份与保留边界；不公开私有配置及原始日志"
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "type": "official-documentation",
+      "title": "Android 构建签名与 Google Play 发布",
+      "authors": "平台官方",
+      "edition": "2026-12-05核验",
+      "reviewed_on": "2026-12-05",
+      "full_text_reviewed": false,
+      "review_scope": "按相关章节核读；不可读入口单列，未宣称通读或执行真实账号发布。",
+      "sources": [
+        {
+          "title": "Build your app from the command line",
+          "url": "https://developer.android.com/build/building-cmdline",
+          "scope": "release bundle/APK、Gradle/AAB 与签名部分（返回行78–157）；用途：沿用项目构建链；AAB 不使用 apksigner",
+          "status": "read"
+        },
+        {
+          "title": "Version your app",
+          "url": "https://developer.android.com/studio/publish/versioning",
+          "scope": "Version settings 与变体覆盖（返回行132–190）；用途：版本码/版本名与渠道唯一性",
+          "status": "read"
+        },
+        {
+          "title": "Sign your app",
+          "url": "https://developer.android.com/studio/publish/app-signing",
+          "scope": "Play App Signing、Keys and keystores、证书、既有签名、密钥配置/恢复（返回行105–268）；用途：区分上传证书与应用签名；复用既有体系",
+          "status": "read"
+        },
+        {
+          "title": "apksigner",
+          "url": "https://developer.android.com/tools/apksigner",
+          "scope": "Verify the signature of an APK、verify options、examples（返回行61–65及160–213）；用途：APK 验证命令",
+          "status": "read"
+        },
+        {
+          "title": "bundletool",
+          "url": "https://developer.android.com/tools/bundletool",
+          "scope": "Generate APKs、签名默认值、设备及模块说明、install-apks（返回行58–124）；用途：AAB 到 APK 集及测试差异",
+          "status": "read"
+        },
+        {
+          "title": "Support 16 KB page sizes",
+          "url": "https://developer.android.com/guide/practices/page-sizes",
+          "scope": "Check ELF alignment、构建与预编译依赖、runtime issues（返回行86–115、237–341）；用途：含原生库时检查 ELF、打包和适用运行环境",
+          "status": "read"
+        },
+        {
+          "title": "REST Resource: edits.bundles",
+          "url": "https://developers.google.com/android-publisher/api-ref/rest/v3/edits.bundles",
+          "scope": "资源摘要（返回行117–130）：version code、SHA1/SHA256、list/upload；用途：远端产物身份",
+          "status": "read"
+        },
+        {
+          "title": "REST Resource: edits.tracks",
+          "url": "https://developers.google.com/android-publisher/api-ref/rest/v3/edits.tracks",
+          "scope": "页面摘要及 Status（返回行124–142、214–220）；用途：分发配置与审核状态分开",
+          "status": "read"
+        },
+        {
+          "title": "Method: edits.commit",
+          "url": "https://developers.google.com/android-publisher/api-ref/rest/v3/edits/commit",
+          "scope": "HTTP request、query parameters、ChangesInReviewBehaviorType、error sample；搜索及 find 返回正文；用途：默认取消在审行为、ERROR_IF_IN_REVIEW、拒审后的 changesNotSentForReview",
+          "status": "read"
+        },
+        {
+          "title": "Method: applications.tracks.releases.list",
+          "url": "https://developers.google.com/android-publisher/api-ref/rest/v3/applications.tracks.releases/list",
+          "scope": "方法、路径、响应限制与 scopes（返回行127–167）；用途：最多20条、排除 obsolete，未声明分页",
+          "status": "read"
+        },
+        {
+          "title": "REST Resource: applications.tracks.releases",
+          "url": "https://developers.google.com/android-publisher/api-ref/rest/v3/applications.tracks.releases",
+          "scope": "ReleaseSummary、ArtifactSummary、全部 ReleaseLifecycleState（返回行125–179）；用途：独立生命周期含 APPROVED_NOT_PUBLISHED；页面更新日期2026-11-26",
+          "status": "read"
+        },
+        {
+          "title": "Concurrency considerations",
+          "url": "https://developers.google.com/android-publisher/concurrency-considerations",
+          "scope": "正文摘要及场景（返回行38–52；搜索返回全部场景）；用途：Console/API 并发、edit 失效、commit 包含其他待送审内容",
+          "status": "read"
+        }
+      ]
+    }
+  ]
+}
