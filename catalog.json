@@ -1,12 +1,12 @@
 {
   "format_version": 1,
-  "version": "0.7.0",
+  "version": "0.8.0",
   "runtime": {
     "instructions": "references/runtime.md",
     "reasoning": "references/reasoning.md",
     "codex_defaults": ".codex/config.toml",
     "codex_selector": "adapters/codex/reasoning.py",
-    "sources": ["E05"]
+    "sources": ["E05", "E06"]
   },
   "entries": [
     {
@@ -246,7 +246,8 @@
       "sources": [
         "B02",
         "B05",
-        "B09"
+        "B09",
+        "E06"
       ]
     },
     {
@@ -275,7 +276,8 @@
         "B03",
         "B07",
         "E01",
-        "B02"
+        "B02",
+        "E06"
       ]
     },
     {
@@ -376,7 +378,8 @@
       "requires": [],
       "sources": [
         "E04",
-        "E05"
+        "E05",
+        "E06"
       ],
       "owner": "se-technical-lead"
     },
@@ -387,7 +390,8 @@
       "path": "skills/retrospective",
       "requires": [],
       "sources": [
-        "E04"
+        "E04",
+        "E06"
       ],
       "owner": "se-product-owner"
     }
