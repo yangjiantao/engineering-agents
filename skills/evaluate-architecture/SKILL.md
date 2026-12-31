@@ -5,7 +5,7 @@ description: 技术方案评审、系统架构导读或技术选择影响多个�
 
 # 架构与设计取舍
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：业务目标、现有实现、团队能力、规模和质量约束。
 

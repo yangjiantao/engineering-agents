@@ -5,7 +5,7 @@ description: 业务规则、范围或验收改变时，评估变化对界面、�
 
 # 需求变更与影响追踪
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：原需求、变更原因、验收、实现及发布状态。
 

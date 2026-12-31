@@ -5,7 +5,7 @@ description: 改动涉及并发、事务、重试、异步消息、复制或数�
 
 # 数据与一致性设计
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：读写路径、模型、业务约束、存储与消息版本、故障及兼容范围。
 

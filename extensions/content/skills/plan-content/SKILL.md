@@ -5,7 +5,7 @@ description: 为账号或产品制定内容定位、系列选题、渠道分工�
 
 # 内容策划与运营复盘
 
-先读[通用执行约定](../../../../references/runtime.md)。
+先读[通用执行约定](../../../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../../../references/runtime.md）。
 
 ## 先决定什么值得做
 

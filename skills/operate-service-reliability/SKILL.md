@@ -5,7 +5,7 @@ description: 服务缺少可观测性、告警不可操作、可靠性目标不�
 
 # 服务可靠性与事件响应
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：用户路径、服务目标、指标与日志、依赖、变更和运行权限。
 

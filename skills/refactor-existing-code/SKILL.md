@@ -5,7 +5,7 @@ description: 请求代码重构、代码可读性优化、收拢常量或工具�
 
 # 既有代码重构
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：实现、调用方、测试、业务约定和当前改动目标。
 

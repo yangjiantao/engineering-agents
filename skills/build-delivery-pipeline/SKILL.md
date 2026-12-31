@@ -5,7 +5,7 @@ description: 构建发布依赖手工步骤、反馈缓慢、环境不一致或�
 
 # 构建与交付流水线
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：项目构建命令、依赖、验证策略、环境和发布范围。
 

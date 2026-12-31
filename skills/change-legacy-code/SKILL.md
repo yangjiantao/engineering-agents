@@ -5,7 +5,7 @@ description: 需要改动存量旧模块、跨端兼容逻辑，或修改缺少�
 
 # 旧系统安全改动
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：当前行为、目标、调用方、依赖、运行条件和已知缺陷。
 

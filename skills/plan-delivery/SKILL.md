@@ -5,7 +5,7 @@ description: 组织多角色协作、任务跨模块、存在关键依赖、估�
 
 # 工作拆解与交付计划
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：目标与验收、实际进展、资源、依赖和时间约束。
 

@@ -5,7 +5,7 @@ description: 请求发布、升级、数据迁移或处理发布失败时，检�
 
 # 发布、迁移与恢复
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：目标环境、候选及质量证据、依赖与数据变化、发布范围。
 
