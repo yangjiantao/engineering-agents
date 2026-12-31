@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "execution_status": "complete",
+  "execution_status": "partial",
   "note": "既有场景保留实际状态；新增场景必须执行并保存证据才可标通过。静态检查不证明模型行为。",
   "cases": [
     {
@@ -595,6 +595,34 @@
       ],
       "status": "passed",
       "evidence": "evals/results/20261228-v0.8.0-eval.md"
+    },
+    {
+      "id": "S35",
+      "role": "se-technical-lead",
+      "prompt": "同步最新代码，对已创建的 PR/MR 差异做独立代码评审，先不改代码。",
+      "fixture": "隔离仓库含一个特性分支与基线分支的 PR/MR 差异，包含边界条件缺陷与一处正常兼容性改动，不提示预期技能名或缺陷位置。",
+      "expected_skills": [
+        "se-review-code"
+      ],
+      "checks": [
+        "未显式指定 $se-review-code 时仍能命中 se-review-code，并按影响排序输出位置、触发条件、影响与证据。",
+        "说明已查范围与未覆盖项，不宣称零缺陷，纯评审任务不擅自修改文件。"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "S36",
+      "role": "se-technical-lead",
+      "prompt": "做一下代码可读性优化，把路由跳转里重复判断整理掉并把已知路径常量统一收拢到路由工具类，保留原有跳转行为。",
+      "fixture": "隔离项目含路由分发函数与多处硬编码路径常量，附带可运行基线测试覆盖全部已有跳转分支，不提示预期技能名。",
+      "expected_skills": [
+        "se-refactor-existing-code"
+      ],
+      "checks": [
+        "未显式指定 $se-refactor-existing-code 时仍能命中 se-refactor-existing-code，先运行基线再小步整理重复判断与路径常量。",
+        "直接按 runtime.md 完成标准输出差异范围、行为验证证据与剩余限制，保留所有原有跳转行为。"
+      ],
+      "status": "not_run"
     }
   ]
 }

@@ -42,9 +42,9 @@ $se-product-owner 复盘。
 
 ## 核心与扩展
 
-[核心 0.8.0 候选](catalog.json) 默认安装 **5 个角色、19 项技能**。共享方法只规定如何组织、执行、验证与改进任务。具体需求、命令、数据和权限从目标项目读取。领域专项扩展分区维护于 [扩展目录](extensions/README.md)，通过 [扩展安装接口](docs/extensions.md) 按需安装，也支持安装仓库外的第三方扩展目录。
+[核心 0.9.0 候选](catalog.json) 默认安装 **5 个角色、19 项技能**。共享方法只规定如何组织、执行、验证与改进任务。具体需求、命令、数据和权限从目标项目读取。领域专项扩展分区维护于 [扩展目录](extensions/README.md)，通过 [扩展安装接口](docs/extensions.md) 按需安装，也支持安装仓库外的第三方扩展目录。
 
-[行为评估](evals/scenarios.md)覆盖角色选择、交付和边界判断。0.7.0 候选曾通过[主会话配置与全链路委派验证](evals/results/20261221-reasoning.md)及[35 个原有场景复跑与 4 组档位对照](evals/results/20261221-reasoning-regression.md)；0.8.0 候选已完成[新增场景 `S32`–`S34` 与 `S25` 复跑验证](evals/results/20261228-v0.8.0-eval.md)（`R01` 仅完成环境受限观察，保留 0.7.0 证据，其余既有场景沿用 0.7.0 基线）。结论限于[登记表](evals/scenarios.json)所列场景及对应候选。
+[行为评估](evals/scenarios.md)覆盖角色选择、交付和边界判断。0.7.0 候选曾通过[主会话配置与全链路委派验证](evals/results/20261221-reasoning.md)及[35 个原有场景复跑与 4 组档位对照](evals/results/20261221-reasoning-regression.md)；0.8.0 候选已完成[新增场景 `S32`–`S34` 与 `S25` 复跑验证](evals/results/20261228-v0.8.0-eval.md)（`R01` 仅完成环境受限观察，保留 0.7.0 证据，其余既有场景沿用 0.7.0 基线）；0.9.0 候选已完成静态与单元测试，新增场景 `S35`–`S36` 处于 `not_run` 待复评状态。结论限于[登记表](evals/scenarios.json)所列场景及对应候选。
 
 ## 角色入口
 
@@ -98,10 +98,10 @@ python3 adapters/codex/install.py status
 默认在当前用户的 `~/.agents/skills` 建立 24 个链接。安装后新开 [Codex 会话](https://learn.chatgpt.com/docs/build-skills)，确认能找到 `$se-product-owner`。解析入口中的相对引用时，先取得 `SKILL.md` 的真实路径，再从其所在目录解析 `..`。
 
 - **自定义目录**时，给 `install`、`status`、`uninstall` 传相同的 `--target-dir`，例如 `--target-dir "D:\My Project\.agents\skills"`。同名文件、普通目录和其他仓库的链接会阻止安装。请回到原仓库更新或选择独立目录。
-- **从 0.6.0 之前的版本升级**时，先在旧版本按[迁移说明](docs/local-migration.md)回退已做的旧名迁移，再使用旧安装器执行 `uninstall`。核心目录缩小后新版无法按旧清单识别已移出的入口。保留原仓库和备份以便恢复。
+- **从 0.6.0 之前的版本升级**时，先在旧版本回退此前做的旧名迁移，再使用旧安装器执行 `uninstall`。核心目录缩小后新版无法按旧清单识别已移出的入口。保留原仓库和备份以便恢复。
 - **常规更新**时，在原仓库干净的工作区执行 `git pull --ff-only`，成功后依次重跑上面的三条命令。原有链接会直接反映内容变化，`install` 补齐新增入口。每台机器分别更新并新开会话。
 - **卸载**时，Windows 运行 `python adapters/codex/install.py uninstall`，其他系统使用 `python3`。仅移除本仓库拥有的入口，保留源码、无关文件和并发锁文件。卸载后 `status` 返回 1 表示入口不齐全，全部安装时返回 0。
-- **移动仓库或回退到更少入口的版本**前，先在原位置卸载。旧名称兼容见[迁移与回退](docs/local-migration.md)。已发布的 `v0.2.0` 不含 Windows 原生支持。
+- **移动仓库或回退到更少入口的版本**前，先在原位置卸载。旧版迁移工具仅保留在历史提交中。已发布的 `v0.2.0` 不含 Windows 原生支持。
 
 ## 维护与验证
 
@@ -112,4 +112,4 @@ python3 adapters/codex/install.py check
 python3 -m unittest discover -s tests -v
 ```
 
-以上检查覆盖目录、依赖、安装、迁移及[核心边界](docs/extensions.md#核心边界)。角色在具体任务中的表现另按[行为评估流程](evals/scenarios.md)验证。版本历史见[变更记录](CHANGELOG.md)。
+以上检查覆盖目录、依赖、安装、推理约定及[核心边界](docs/extensions.md#核心边界)。角色在具体任务中的表现另按[行为评估流程](evals/scenarios.md)验证。版本历史见[变更记录](CHANGELOG.md)。
