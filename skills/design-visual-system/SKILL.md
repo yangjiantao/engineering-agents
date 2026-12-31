@@ -5,7 +5,7 @@ description: 建立产品的视觉体系、角色场景、UI、动画及资产�
 
 # 视觉体系与美术资产交付
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：已确认方向、受众、真实内容、组件、平台及素材来源。
 

@@ -84,8 +84,15 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertEqual(len(scenario_ids), len(set(scenario_ids)))
         covered = set()
         roles = set()
+        scopes = set()
         for case in self.scenarios:
             with self.subTest(scenario=case["id"]):
+                scope = case.get("scope", "")
+                self.assertTrue(
+                    scope == "core" or scope.startswith("adapter:"),
+                    f"Invalid scope: {scope!r}",
+                )
+                scopes.add(scope)
                 self.assertIn(case["role"], self.roles)
                 self.assertTrue(case["fixture"])
                 self.assertTrue(case["checks"])
@@ -96,6 +103,8 @@ class RepositoryContractTests(unittest.TestCase):
                     self.assertIn(skill, self.roles[case["role"]]["requires"])
                     covered.add(skill)
                 roles.add(case["role"])
+        self.assertIn("core", scopes)
+        self.assertIn("adapter:codex", scopes)
         self.assertEqual(covered, set(self.skills))
         self.assertEqual(roles, set(self.roles))
 
@@ -160,6 +169,7 @@ class RepositoryContractTests(unittest.TestCase):
                 ]
                 with self.subTest(entry=entry.name):
                     self.assertIn(runtime, destinations)
+                    self.assertIn("链接真实路径", content)
                     if entry.name == "se-initialize-project":
                         self.assertIn(hosts_guide, destinations)
                     for destination in destinations:

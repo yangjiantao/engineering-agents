@@ -5,7 +5,7 @@ description: 界面交付前、用户任务受阻或体验假设需要验证时�
 
 # 可用性与可访问性验证
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：用户、真实任务、界面或原型、验收、设备和输入方式。
 

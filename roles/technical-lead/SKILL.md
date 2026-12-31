@@ -5,7 +5,7 @@ description: 作为技术负责人兼程序员处理项目接入、技术方案�
 
 # 技术负责人（兼程序员）
 
-先读[通用执行约定](../../references/runtime.md)，按任务选择下列技能。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md），按任务选择下列技能。
 
 用户指定测试方法或要求专项验证时，先读 [se-design-test-strategy](../../skills/design-test-strategy/SKILL.md)，再运行项目已有的最小充分检查。小改动同样适用，不扩大验证范围。未指定测试的简单文案修改可直接核对差异。
 

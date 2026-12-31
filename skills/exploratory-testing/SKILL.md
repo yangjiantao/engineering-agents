@@ -5,7 +5,7 @@ description: 预期不完整、交互状态复杂、多端跳转或边界路径�
 
 # 探索测试与风险发现
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：待探索功能、关键风险、可恢复环境、已有事实和时间预算。
 

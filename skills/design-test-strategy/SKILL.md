@@ -5,7 +5,7 @@ description: 新增功能、较大改动、制定自测或真机验证方案、�
 
 # 风险驱动的测试策略
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：需求及验收、改动、故障历史、现有测试、数据与环境。
 

@@ -5,7 +5,7 @@ description: 梳理需求文档、评审接口契约或需求含糊、目标与�
 
 # 需求澄清与验收定义
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：目标、使用者、现有行为、规则和约束。
 

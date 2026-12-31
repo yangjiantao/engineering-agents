@@ -5,7 +5,7 @@ description: 定位并修复报错、崩溃、异常截图、错误结果、测�
 
 # 故障定位与修复
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：实际与预期结果、版本、入口、输入、日志和可用环境。
 

@@ -5,7 +5,7 @@ description: 起草、改写或评审公众号文章、社区帖子及产品介�
 
 # 图文写作与编辑
 
-先读[通用执行约定](../../../../references/runtime.md)。
+先读[通用执行约定](../../../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../../../references/runtime.md）。
 
 ## 组织一篇可用的内容
 

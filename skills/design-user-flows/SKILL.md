@@ -5,7 +5,7 @@ description: 需要新界面、交互流程、导航或复杂状态表达时，�
 
 # 用户流程与界面状态设计
 
-先读[通用执行约定](../../references/runtime.md)。
+先读[通用执行约定](../../references/runtime.md)（若经链接安装导致相对路径不存在，先解析当前 SKILL.md 所在目录的链接真实路径再取 ../../references/runtime.md）。
 
 输入：用户任务、规则、现有设计、平台、内容与技术约束。
 
