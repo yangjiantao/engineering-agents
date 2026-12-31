@@ -1,6 +1,6 @@
 # 变更记录
 
-## 1.0.0（候选）
+## 1.0.0
 
 - 核心方法论与具体 AI 工具彻底解耦：抽离通用安装器 `adapters/install.py`（支持 `--host agents|codex|claude` 与 `--target-dir`），保留 `adapters/codex/install.py` 作为薄兼容转发入口，并将 `agents/openai.yaml` 降级为可选展示元数据（保留现有文件以平滑兼容）。
 - 移除根目录 `.codex/config.toml` 并迁为 `adapters/codex/config.toml.example`，新增 `adapters/hosts.md` 多宿主接入说明与 `adapters/codex/README.md` 专属参数映射文档。
