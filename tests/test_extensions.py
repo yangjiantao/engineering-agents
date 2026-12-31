@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from adapters.codex import install
+from adapters import install
 
 
 class ExtensionTests(unittest.TestCase):
@@ -107,6 +107,13 @@ class ExtensionTests(unittest.TestCase):
                     self.assertEqual((entry_file.parent / "../../../../references/runtime.md").resolve(), runtime)
                 install.uninstall(entries, target)
                 self.assertFalse(install.status(entries, target)[1])
+
+    def test_extension_without_openai_yaml_is_valid(self):
+        (self.package / "skills" / "example" / "agents" / "openai.yaml").unlink()
+        self.cli("check")
+        self.cli("install")
+        self.cli("status")
+        self.cli("uninstall")
 
     def test_other_content_is_preserved(self):
         self.target.mkdir()

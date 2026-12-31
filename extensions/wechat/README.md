@@ -3,10 +3,10 @@
 使用本仓库安装器按需安装，在仓库根目录执行以下命令（也可传本包路径）：
 
 ```sh
-python adapters/codex/install.py check --extension wechat
-python adapters/codex/install.py install --extension wechat
-python adapters/codex/install.py status --extension wechat
-python adapters/codex/install.py uninstall --extension wechat
+python adapters/install.py check --extension wechat
+python adapters/install.py install --extension wechat
+python adapters/install.py status --extension wechat
+python adapters/install.py uninstall --extension wechat
 ```
 
 只安装本包，入口在新会话中按需显式调用。共享运行约定直接复用仓库根目录的[通用执行约定](../../references/runtime.md)。

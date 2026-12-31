@@ -1,5 +1,12 @@
 # 变更记录
 
+## 1.0.0（候选）
+
+- 核心方法论与具体 AI 工具彻底解耦：抽离通用安装器 `adapters/install.py`（支持 `--host agents|codex|claude` 与 `--target-dir`），保留 `adapters/codex/install.py` 作为薄兼容转发入口，并将 `agents/openai.yaml` 降级为可选展示元数据（保留现有文件以平滑兼容）。
+- 移除根目录 `.codex/config.toml` 并迁为 `adapters/codex/config.toml.example`，新增 `adapters/hosts.md` 多宿主接入说明与 `adapters/codex/README.md` 专属参数映射文档。
+- 将 `references/runtime.md`、`references/reasoning.md`、`skills/initialize-project/SKILL.md` 及 `catalog.json` 中的工具专属参数（如 `xhigh`、`ultra`、`fork_turns`、`.codex/config.toml`）替换为通用语义档位与隔离只读上下文不变量，并在单元测试中增加防回流契约校验。
+- `S35`–`S36` 保持 `not_run`，计划在 Phase 2 支持跨宿主评估记录后补跑。
+
 ## 0.9.0（候选）
 
 - 强化高频核心角色与技能的日常触发词（补齐 MR/PR 评审、代码可读性优化、常量收拢、异常截图、接口契约评审、真机验证方案等表达），并重写 15 个核心技能 `agents/openai.yaml` 中样板化的 `short_description`。

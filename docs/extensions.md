@@ -5,13 +5,13 @@
 以下命令均从仓库根目录运行。安装内置扩展时可直接传扩展名（如 `example`）或 `extensions/example`；安装外部扩展时传包目录路径。可为后三条命令指定同一个 `--target-dir`。
 
 ```sh
-python adapters/codex/install.py check --extension <name-or-path>
-python adapters/codex/install.py install --extension <name-or-path>
-python adapters/codex/install.py status --extension <name-or-path>
-python adapters/codex/install.py uninstall --extension <name-or-path>
+python adapters/install.py check --extension <name-or-path>
+python adapters/install.py install --extension <name-or-path>
+python adapters/install.py status --extension <name-or-path>
+python adapters/install.py uninstall --extension <name-or-path>
 ```
 
-不传 `--extension` 时只操作核心。安装后新开会话，用 `$se-example` 这样的入口名显式调用。保留包目录直到卸载。更新包之前用旧清单卸载，失败时可用旧版本重装。多个扩展分开操作，同名冲突不会覆盖已有内容。
+不传 `--extension` 时只操作核心。安装后新开宿主会话，按宿主语法显式调用入口名（如 Codex 中使用 `$se-example`）。保留包目录直到卸载。更新包之前用旧清单卸载，失败时可用旧版本重装。多个扩展分开操作，同名冲突不会覆盖已有内容。
 
 若新版核心与旧扩展重名，先用原扩展目录执行上面的卸载命令，再安装核心。卸载仍会核对链接指向，保留已由核心或其他来源接管的同名入口。
 
@@ -35,7 +35,7 @@ python adapters/codex/install.py uninstall --extension <name-or-path>
 }
 ```
 
-每个入口包含 `SKILL.md` 和 `agents/openai.yaml`，元数据中的 name 与清单一致。仓库内置扩展直接复用根目录 `references/runtime.md`，在各自扩展目录维护专用参考、来源与验证记录；仓库外独立包则随包自备所需参考。入口标识不能与核心重复，依赖只能指向同包入口。安装和卸载依照实际链接来源判断归属。
+每个入口必须包含 `SKILL.md`（元数据中的 `name` 与清单一致），`agents/openai.yaml` 为可选的 Codex 展示元数据。仓库内置扩展直接复用根目录 `references/runtime.md`，在各自扩展目录维护专用参考、来源与验证记录；仓库外独立包则随包自备所需参考。入口标识不能与核心重复，依赖只能指向同包入口。安装和卸载依照实际链接来源判断归属。
 
 ## 核心边界
 

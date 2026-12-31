@@ -5,7 +5,7 @@ import subprocess
 import unicodedata
 import unittest
 
-from adapters.codex.install import EXTENSIONS_ROOT, ROOT, list_builtin_extensions, load_catalog, load_extension
+from adapters.install import EXTENSIONS_ROOT, ROOT, list_builtin_extensions, load_catalog, load_extension
 
 
 # Reviewed regressions grouped by normalized length. Do not embed original
