@@ -1,5 +1,13 @@
 # 变更记录
 
+## 0.9.0（候选）
+
+- 强化高频核心角色与技能的日常触发词（补齐 MR/PR 评审、代码可读性优化、常量收拢、异常截图、接口契约评审、真机验证方案等表达），并重写 15 个核心技能 `agents/openai.yaml` 中样板化的 `short_description`。
+- 将交付流程与完成标准内聚到 `references/runtime.md`（删除独立的 `references/workflow.md` 与 `references/definition-of-done.md`），消除隐式单技能触发时因二跳引用漏读验收标准导致的收口断层，并补充与宿主专用技能的分工原则。
+- 移除日常未使用的选档脚本 `adapters/codex/reasoning.py`，将 `references/reasoning.md` 精简为纯文档规则（保留主会话 `xhigh`、风险分档表与高风险 `fork_turns="none"` 独立反例评审规则）。
+- 移除面向旧版本名称的 `adapters/codex/migrate.py`、`docs/local-migration.md` 与 `tests/test_migrate.py`。
+- 登记新增回归场景 `S35`–`S36`（状态为 `not_run`，尚未执行模型行为复评），静态检查与单元测试见 `tests/`。
+
 ## 0.8.0（候选）
 
 - 复盘引入确定性改进优先级阶梯：可程序化的重复纠正优先落为项目既有工具链的静态、构建或脚本检查，其次补自动化回归或验证路径，无法程序化的业务或权限约定才写入项目指令；删除失效手写规则须新检查已生效且经用户确认，疑似共享技能歧义仅在对话输出可脱敏线索。

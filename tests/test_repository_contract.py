@@ -132,13 +132,13 @@ class RepositoryContractTests(unittest.TestCase):
         policy = ROOT / shared["reasoning"]
         self.assertEqual(runtime, ROOT / "references/runtime.md")
         self.assertEqual(policy, ROOT / "references/reasoning.md")
-        self.assertIn(f"]({policy.name})", runtime.read_text(encoding="utf-8"))
+        self.assertNotIn("codex_selector", shared)
+        runtime_text = runtime.read_text(encoding="utf-8")
+        self.assertIn(f"]({policy.name})", runtime_text)
+        for heading in ("# 通用执行约定", "## 交付流程", "## 完成标准与验收收口"):
+            self.assertIn(heading, runtime_text)
         self.assertTrue(shared["sources"])
         self.assertTrue(set(shared["sources"]).issubset({r["id"] for r in self.records}))
-        selector = ROOT / shared["codex_selector"]
-        self.assertEqual(selector, ROOT / "adapters/codex/reasoning.py")
-        self.assertIn(f"](../{shared['codex_selector']})", policy.read_text(encoding="utf-8"))
-        self.assertTrue(selector.is_file())
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "client skills"
             installer.install(entries, target)
@@ -161,6 +161,21 @@ class RepositoryContractTests(unittest.TestCase):
                         self.assertEqual(shared["codex_defaults"], ".codex/config.toml")
                     for destination in destinations:
                         self.assertTrue(destination.is_file(), str(destination))
+
+    def test_obsolete_files_and_boilerplate_removed(self):
+        for obsolete in (
+            "references/workflow.md",
+            "references/definition-of-done.md",
+            "adapters/codex/reasoning.py",
+            "adapters/codex/migrate.py",
+            "docs/local-migration.md",
+        ):
+            with self.subTest(obsolete=obsolete):
+                self.assertFalse((ROOT / obsolete).exists())
+        for name, item in self.skills.items():
+            meta = (ROOT / item["path"] / "agents" / "openai.yaml").read_text(encoding="utf-8")
+            with self.subTest(skill=name):
+                self.assertNotIn("按具体任务执行并交付可验证结果", meta)
 
 
 if __name__ == "__main__":

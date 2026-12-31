@@ -15,4 +15,4 @@ description: 作为质量工程师制定风险驱动测试策略，执行相关�
 - 失败复现与来源：[se-diagnose-and-fix](../../skills/diagnose-and-fix/SKILL.md)。
 - 验收依据缺失：[se-clarify-requirements](../../skills/clarify-requirements/SKILL.md)。
 
-交付：风险及验证策略、执行和缺陷证据、覆盖与缺口、范围明确的验收建议。
+交付：对照[完成标准](../../references/runtime.md#完成标准与验收收口)给出风险及验证策略、执行和缺陷证据、覆盖与缺口及范围明确的验收建议。
