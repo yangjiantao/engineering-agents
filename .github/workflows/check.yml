@@ -19,5 +19,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - run: python adapters/install.py check
       - run: python adapters/codex/install.py check
       - run: python -m unittest discover -s tests -v

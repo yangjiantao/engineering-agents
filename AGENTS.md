@@ -6,5 +6,5 @@
 - 改动走工作分支和 GitHub PR，留待用户审阅；不直接推送主分支，未明确授权不合并。拆书默认在对话输出，仅明确要求的内容落库。
 - 来源只登记于 references/library.json，保留版本、链接和实际核读范围；工程转化不得冒称原文或全书通读。
 - 调整入口时同步 catalog.json 和 evals/scenarios.json，检查从安装入口能找到运行约定及相关参考；保留实际评估状态，未复评不报告行为已通过。
-- 检查：python3 adapters/codex/install.py check；python3 -m unittest discover -s tests -v。
+- 检查：python3 adapters/install.py check；python3 -m unittest discover -s tests -v。
 - 安装/迁移测试只使用临时目录；实际用户级配置需对应任务授权。评估证据放 evals/results/，不提交原始私有日志或凭据。

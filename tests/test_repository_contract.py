@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from urllib.parse import urlsplit, unquote
 
-from adapters.codex.install import ROOT
+from adapters.install import ROOT
 
 
 class RepositoryContractTests(unittest.TestCase):
@@ -124,21 +124,25 @@ class RepositoryContractTests(unittest.TestCase):
                     self.assertTrue((file.parent / path).is_file())
 
     def test_installed_entries_resolve_runtime_and_references(self):
-        from adapters.codex import install as installer
+        from adapters import install as installer
 
         _, entries = installer.load_catalog()
         shared = self.catalog["runtime"]
         runtime = ROOT / shared["instructions"]
         policy = ROOT / shared["reasoning"]
+        hosts_guide = ROOT / shared["hosts_guide"]
         self.assertEqual(runtime, ROOT / "references/runtime.md")
         self.assertEqual(policy, ROOT / "references/reasoning.md")
+        self.assertEqual(hosts_guide, ROOT / "adapters/hosts.md")
         self.assertNotIn("codex_selector", shared)
+        self.assertNotIn("codex_defaults", shared)
         runtime_text = runtime.read_text(encoding="utf-8")
         self.assertIn(f"]({policy.name})", runtime_text)
         for heading in ("# 通用执行约定", "## 交付流程", "## 完成标准与验收收口"):
             self.assertIn(heading, runtime_text)
         self.assertTrue(shared["sources"])
         self.assertTrue(set(shared["sources"]).issubset({r["id"] for r in self.records}))
+        self.assertTrue(hosts_guide.is_file())
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "client skills"
             installer.install(entries, target)
@@ -157,13 +161,27 @@ class RepositoryContractTests(unittest.TestCase):
                 with self.subTest(entry=entry.name):
                     self.assertIn(runtime, destinations)
                     if entry.name == "se-initialize-project":
-                        self.assertIn(ROOT / shared["codex_defaults"], destinations)
-                        self.assertEqual(shared["codex_defaults"], ".codex/config.toml")
+                        self.assertIn(hosts_guide, destinations)
                     for destination in destinations:
                         self.assertTrue(destination.is_file(), str(destination))
 
+    def test_core_methodology_is_tool_agnostic(self):
+        forbidden = re.compile(
+            r"codex|\bxhigh\b|\bultra\b|fork_turns|model_reasoning_effort|\.codex/config\.toml",
+            re.I,
+        )
+        targets = [
+            ROOT / "references/runtime.md",
+            ROOT / "references/reasoning.md",
+            *(ROOT / item["path"] / "SKILL.md" for item in self.entries.values()),
+        ]
+        for path in targets:
+            with self.subTest(file=str(path.relative_to(ROOT))):
+                self.assertIsNone(forbidden.search(path.read_text(encoding="utf-8")))
+
     def test_obsolete_files_and_boilerplate_removed(self):
         for obsolete in (
+            ".codex/config.toml",
             "references/workflow.md",
             "references/definition-of-done.md",
             "adapters/codex/reasoning.py",

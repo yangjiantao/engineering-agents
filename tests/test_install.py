@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from adapters.codex import install as installer
+from adapters import install as installer
 
 
 class SharedRepositoryTests(unittest.TestCase):
@@ -206,7 +206,7 @@ class SharedRepositoryTests(unittest.TestCase):
             installer.load_catalog(self.root)
 
     def test_cli_works_from_another_directory(self):
-        script = installer.ROOT / "adapters" / "codex" / "install.py"
+        script = installer.ROOT / "adapters" / "install.py"
         env = os.environ.copy()
         if os.name == "nt":
             env["PYTHONIOENCODING"] = "cp1252"
@@ -223,7 +223,7 @@ class SharedRepositoryTests(unittest.TestCase):
         self.assertFalse(any(os.path.lexists(self.target / entry.name) for entry in self.entries))
 
     def test_concurrent_installs_complete_without_conflicts(self):
-        script = installer.ROOT / "adapters" / "codex" / "install.py"
+        script = installer.ROOT / "adapters" / "install.py"
         command = [sys.executable, str(script), "install", "--target-dir", str(self.target)]
         processes = [subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8")
                      for _ in range(2)]
@@ -238,6 +238,29 @@ class SharedRepositoryTests(unittest.TestCase):
                     process.communicate()
         _, actual_entries = installer.load_catalog()
         self.assertTrue(installer.status(actual_entries, self.target)[1])
+
+    def test_host_presets_and_optional_openai_yaml(self):
+        home = Path.home()
+        self.assertEqual(installer.resolve_target_dir("agents"), home / ".agents" / "skills")
+        self.assertEqual(installer.resolve_target_dir("codex"), home / ".agents" / "skills")
+        self.assertEqual(installer.resolve_target_dir("claude"), home / ".claude" / "skills")
+        custom = self.base / "custom"
+        self.assertEqual(installer.resolve_target_dir("claude", custom), custom)
+
+        # Removing optional Codex metadata must still load and install cleanly.
+        (self.entries[0].source / "agents" / "openai.yaml").unlink()
+        _, reloaded = installer.load_catalog(self.root)
+        self.assertEqual(len(reloaded), len(self.entries))
+        installer.install(reloaded, self.target)
+        self.assertTrue(installer.status(reloaded, self.target)[1])
+
+    def test_codex_wrapper_cli_check(self):
+        wrapper = installer.ROOT / "adapters" / "codex" / "install.py"
+        result = subprocess.run(
+            [sys.executable, str(wrapper), "check"],
+            cwd=self.base, capture_output=True, encoding="utf-8", timeout=15, check=True,
+        )
+        self.assertIn("目录检查通过", result.stdout)
 
 
 if __name__ == "__main__":

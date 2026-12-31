@@ -16,8 +16,8 @@
 在仓库根目录传入内置扩展名（或传自定义外部扩展目录路径）：
 
 ```sh
-python adapters/codex/install.py check --extension android
-python adapters/codex/install.py install --extension android
-python adapters/codex/install.py status --extension android
-python adapters/codex/install.py uninstall --extension android
+python adapters/install.py check --extension android
+python adapters/install.py install --extension android
+python adapters/install.py status --extension android
+python adapters/install.py uninstall --extension android
 ```
